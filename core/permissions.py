@@ -1,0 +1,45 @@
+from rest_framework.permissions import BasePermission
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework import generics, filters
+from core.views import StandardPagination
+
+class IsAdmin(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.is_admin
+
+class IsSuperAdmin(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.is_superuser
+    
+
+class AdminAPIView(APIView):
+    permission_classes = [IsAdmin, IsAuthenticated]
+
+class SuperAdminAPIView(APIView):
+    permission_classes = [IsSuperAdmin, IsAuthenticated]
+
+class AllowAnyAPIView(APIView):
+    permission_classes = [AllowAny]
+
+class AuthenticatedAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+
+
+class GenericsAuthenticatedAPIView(generics.ListAPIView):
+    pagination_class = StandardPagination
+    permission_classes = [IsAuthenticated ]
+
+class GenericsAdminAPIView(generics.ListAPIView):
+    pagination_class = StandardPagination
+    permission_classes = [IsAdmin, IsAuthenticated]
+
+
+class GenericsSuperAdminAPIView(generics.ListAPIView):
+    pagination_class = StandardPagination
+    permission_classes = [IsSuperAdmin, IsAuthenticated]
+
+class GenericsAllowAnyAPIView(generics.ListAPIView):
+    pagination_class = StandardPagination
+    permission_classes = [AllowAny]
