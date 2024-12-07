@@ -1,12 +1,11 @@
-from users.views.decorator import EnableDisableDecorator
+from users.views.decorator import AdminEnableDisableDecorator, StaffEnableDisableDecorator
 from core.permissions import AdminAPIView, SuperAdminAPIView
 from users.models import Users
 
 
 class StaffShowView(AdminAPIView):
-    @EnableDisableDecorator()
-    def delete(self, request, user_id):
-        user = Users.objects.get(id=user_id)
+    @StaffEnableDisableDecorator()
+    def patch(self, request, user_id):
         return {
             "modified_by" :request.user.id ,
             "is_hidden": False
@@ -14,9 +13,8 @@ class StaffShowView(AdminAPIView):
     
 
 class AdminShowView(SuperAdminAPIView):
-    @EnableDisableDecorator()
-    def delete(self, request, user_id):
-        user = Users.objects.get(id=user_id)
+    @AdminEnableDisableDecorator()
+    def patch(self, request, user_id):
         return {
             "modified_by" :request.user.id ,
             "is_g¥hidden": False

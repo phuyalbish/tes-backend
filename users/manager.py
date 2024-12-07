@@ -49,15 +49,15 @@ class UserManager(BaseUserManager):
 
 class AdminManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter(is_admin=True, is_deleted=False, is_superuser=False)
+        return super().get_queryset().filter(is_admin=True, is_superuser=False)
 
 class SuperUserManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter(is_deleted=False, is_superuser=True)
+        return super().get_queryset().filter(is_superuser=True)
      
 class StaffManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter( is_deleted = False, is_superuser=False, is_admin=False)
+        return super().get_queryset().filter(is_superuser=False, is_admin=False)
 
 class AdminDeletedManager(models.Manager):
     def get_queryset(self):

@@ -32,7 +32,7 @@ class StaffUpdateView(AdminAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
     def patch(self, request, user_id):
         try:
-            user = Users.objects.get(id=user_id)
+            user = Users.staff.get(id=user_id)
         except Users.DoesNotExist:
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
         
@@ -53,7 +53,7 @@ class AdminUpdateView(SuperAdminAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
     def patch(self, request, user_id):
         try:
-            user = Users.objects.get(id=user_id)
+            user = Users.admin.get(id=user_id)
         except Users.DoesNotExist:
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
         

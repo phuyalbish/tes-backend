@@ -1,12 +1,12 @@
-from users.views.decorator import EnableDisableDecorator
+from users.views.decorator import StaffEnableDisableDecorator, AdminEnableDisableDecorator
 from core.permissions import SuperAdminAPIView, AdminAPIView
 from users.models import Users
 
 
 class AdminRecoverView(SuperAdminAPIView):
-    @EnableDisableDecorator()
+    @AdminEnableDisableDecorator()
     def delete(self, request, user_id):
-        user = Users.objects.get(id=user_id)
+        user = Users.admin.get(id=user_id)
         return {
             "modified_by" :request.user.id ,
             "is_deleted": False}
@@ -14,9 +14,9 @@ class AdminRecoverView(SuperAdminAPIView):
 
 
 class StaffRecoverView(AdminAPIView):
-    @EnableDisableDecorator()
+    @StaffEnableDisableDecorator()
     def delete(self, request, user_id):
-        user = Users.objects.get(id=user_id)
+        user = Users.staff.get(id=user_id)
         return {
             "modified_by" :request.user.id ,
             "is_deleted": False}

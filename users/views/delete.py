@@ -1,9 +1,9 @@
-from users.views.decorator import EnableDisableDecorator
+from users.views.decorator import StaffEnableDisableDecorator, AdminEnableDisableDecorator
 from core.permissions import AdminAPIView, SuperAdminAPIView
 
 
 class AdminDeleteView(SuperAdminAPIView):
-    @EnableDisableDecorator()
+    @AdminEnableDisableDecorator()
     def delete(self, request, user_id):
         return {
             "modified_by" :request.user.id ,
@@ -11,7 +11,7 @@ class AdminDeleteView(SuperAdminAPIView):
 
 
 class StaffDeleteView(AdminAPIView):
-    @EnableDisableDecorator()
+    @StaffEnableDisableDecorator()
     def delete(self, request, user_id):
         return {
             "is_deleted": True,
