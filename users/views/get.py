@@ -58,7 +58,7 @@ class StaffDeletedListView(GenericsAdminAPIView):
     filter_backends = (filters.SearchFilter,)
     search_fields = ('firstname', 'lastname','email','gender',)
     def get_queryset(self):
-        return Users.staff.all()
+        return Users.staffdeleted.all()
 
 
 
