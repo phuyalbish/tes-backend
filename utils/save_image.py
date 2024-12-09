@@ -1,0 +1,15 @@
+import os
+import secrets
+from django.core.files.storage import FileSystemStorage
+from django.utils.deconstruct import deconstructible
+from django.conf import settings
+
+def generate_unique_filename(filename):
+    base, extension = os.path.splitext(filename)
+    random_string = secrets.token_hex(8)  
+    unique_filename = f"{random_string}{extension}"
+    return unique_filename
+
+def save_to_user_media(instance, filename):
+    unique_filename = generate_unique_filename(filename)
+    return os.path.join("user_images", unique_filename)
