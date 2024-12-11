@@ -7,7 +7,6 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = '__all__'
         
 class ProductSerializer(serializers.ModelSerializer):
-    category_detail = Categories(source='category', required=False, read_only=True)
     class Meta:
         model = Products
         fields = '__all__'
