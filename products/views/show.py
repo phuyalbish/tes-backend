@@ -1,7 +1,7 @@
 from rest_framework import status
 from rest_framework.response import Response
 from products.serializers import ProductSerializer
-from users.models import Product
+from products.models import Products
 from core.permissions import  AuthenticatedAPIView
 
 
@@ -9,8 +9,8 @@ from core.permissions import  AuthenticatedAPIView
 class ProductShowView(AuthenticatedAPIView):
     def patch(self, request, product_id):
         try:
-            product = Product.objects.get(id=product_id)
-        except Product.DoesNotExist:
+            product = Products.objects.get(id=product_id)
+        except Products.DoesNotExist:
             return Response({"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND)
         data = {
             "modified_by" :request.user.id,

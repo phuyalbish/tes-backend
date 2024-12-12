@@ -22,8 +22,8 @@ class Products(models.Model):
         ('limited', 'Limited'),
     )
     name = models.CharField(max_length=100, blank=False, null=False)
-    price = models.CharField(max_length=100, blank=False, null=False)
-    no_of_items = models.CharField(max_length=100, blank=False, null=False)
+    price = models.IntegerField(blank=False, null=False)
+    no_of_items = models.IntegerField(default=1)
     heading = models.CharField(max_length=100, blank=False, null=False)
     sub_heading = models.CharField(max_length=100, blank=False, null=False) 
     status = models.CharField(max_length=20, choices=STATUS_CHOICES)
