@@ -54,9 +54,10 @@ class ProductSpecifications(models.Model):
 
     def __str__(self):
         return f"{self.id}: {self.heading} for {self.product}"
-
+    
 class ProductImages(models.Model):
     product = models.ForeignKey(Products, on_delete=models.CASCADE, related_name="product_images")
+    caption = models.CharField(max_length=200, blank=False, null=False)
     other_images = models.ImageField(upload_to=save_to_product_media, null=True, blank=True, default='/default/default_image.png')
     
     class Meta:

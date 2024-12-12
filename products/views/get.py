@@ -1,7 +1,7 @@
 from rest_framework import filters
 from rest_framework.response import Response
-from products.serializers import ProductSerializer, CategorySerializer
-from products.models import Products, Categories
+from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer
+from products.models import Products, Categories, ProductSpecifications, ProductImages
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class ProductDetailView(AllowAnyAPIView):
@@ -12,7 +12,27 @@ class ProductDetailView(AllowAnyAPIView):
         except:
             return Response({"detail" : "No Product Found"}, status=404)
         return Response(serializer.data)
-          
+
+class ProductSpecificationListView(AllowAnyAPIView):
+   def get(self, request, product_id):
+        try:
+            data = ProductSpecifications.objects.get(product=product_id)
+            serializer = ProductSpecificationSerializer(data)
+        except:
+            return Response({"detail" : "No Product Specifications Found"}, status=404)
+        return Response(serializer.data)
+
+
+class ProductImageListView(AllowAnyAPIView):
+   def get(self, request, product_id):
+        try:
+            data = ProductImages.objects.get(product=product_id)
+            serializer = ProductImageSerializer(data)
+        except:
+            return Response({"detail" : "No Product Images Found"}, status=404)
+        return Response(serializer.data)
+   
+
 class ProductAllListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
     filter_backends = (filters.SearchFilter,)
