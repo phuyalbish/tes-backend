@@ -4,9 +4,6 @@ from .manager import UserManager, AdminManager,  AdminDeletedManager, SuperUserM
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, Group, Permission
 from utils.save_image import save_to_user_media
 
-
-
-
 class Users(AbstractBaseUser, PermissionsMixin):
     email = models.CharField(max_length=50, null=False, unique=True)
     fullname = models.CharField(max_length=50)
@@ -23,12 +20,12 @@ class Users(AbstractBaseUser, PermissionsMixin):
 
     groups = models.ManyToManyField(
         Group,
-        related_name='staff_permission',  # Use unique related_name
+        related_name='staff_permission', 
         blank=True
     )
     user_permissions = models.ManyToManyField(
         Permission,
-        related_name='staff_permission',  # Use unique related_name
+        related_name='staff_permission',
         blank=True
     )
     objects = UserManager()
