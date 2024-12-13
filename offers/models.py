@@ -9,7 +9,7 @@ class Offers(models.Model):
     sub_heading = models.CharField(max_length=100, blank=False, null=False) 
     banner_img = models.ImageField(upload_to=save_to_offer_media, null=True, blank=True, default='/default/default_image.png')
     is_hidden = models.BooleanField(default=False)
-
+    background_color = models.CharField(max_length=20, default="#FFFFFF")
     button_text = models.CharField(max_length=25, blank=False, null=False)
     button_link = models.CharField(max_length=200, blank=False, null=False)
     created_by = models.IntegerField(null=True)
