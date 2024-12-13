@@ -1,5 +1,7 @@
 from django.db import models
 from django.utils import timezone
+
+from django.utils.text import slugify
 from utils.save_image import save_to_product_media, save_to_category_media
 from products.manager import AllProductManager, HiddenProductManager, ShownProductManager, CategoryManager
 
@@ -22,6 +24,7 @@ class Products(models.Model):
         ('limited', 'Limited'),
     )
     name = models.CharField(max_length=100, blank=False, null=False)
+    slug = models.SlugField(unique=True, null=False, blank=True)
     price = models.IntegerField(blank=False, null=False)
     no_of_items = models.IntegerField(default=1)
     heading = models.CharField(max_length=100, blank=False, null=False)
@@ -37,6 +40,12 @@ class Products(models.Model):
     objects = AllProductManager()
     hidden = HiddenProductManager()
     shown = ShownProductManager()
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
 
     class Meta:
         db_table = "products"
