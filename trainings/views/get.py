@@ -1,0 +1,50 @@
+from rest_framework import filters
+from rest_framework.response import Response
+from trainings.serializers import TrainingSerializer, TrainingImageSerializer
+from trainings.models import Trainings, TrainingImages
+from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
+
+class TrainingDetailView(AllowAnyAPIView):
+    def get(self, request, training_id):
+        try:
+            data = Trainings.objects.get(pk=training_id)
+            serializer = TrainingSerializer(data, many=False)
+        except:
+            return Response({"detail" : "No Training Found"}, status=404)
+        return Response(serializer.data)
+
+class TrainingAllListView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Trainings.objects.all()
+    
+          
+class TrainingShownListView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Trainings.shown.all()
+    
+
+class TrainingHiddenListView(GenericsAuthenticatedAPIView):
+    serializer_class = TrainingSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Trainings.hidden.all()
+    
+
+
+
+class TrainingImageListView(AllowAnyAPIView):
+   def get(self, request, training_id):
+        try:
+            data = TrainingImages.objects.get(training=training_id)
+            serializer = TrainingImageSerializer(data)
+        except:
+            return Response({"detail" : "No Training Images Found"}, status=404)
+        return Response(serializer.data)
+   
