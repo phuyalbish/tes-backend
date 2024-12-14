@@ -18,6 +18,7 @@ urlpatterns = [
     path('api/', include('offers.urls')),
     path('api/', include('trainings.urls')),
     path('api/', include('students.urls')),
+    path('api/', include('certifications.urls')),
 ]
 
 if settings.DEBUG:
