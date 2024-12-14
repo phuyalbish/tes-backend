@@ -24,3 +24,9 @@ def save_to_category_media(instance, filename):
 def save_to_product_media(instance, filename):
     unique_filename = generate_unique_filename(filename)
     return os.path.join("product_images", unique_filename)
+
+
+
+def save_to_offer_media(instance, filename):
+    unique_filename = generate_unique_filename(filename)
+    return os.path.join("offer_images", unique_filename)
