@@ -1,0 +1,24 @@
+from rest_framework import filters
+from rest_framework.response import Response
+from certifications.serializers import CertificationSerializer
+from certifications.models import Certifications
+from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
+
+class CertificationDetailView(AllowAnyAPIView):
+    def get(self, request, certification_id):
+        try:
+            data = Certifications.objects.get(pk=certification_id)
+            serializer = CertificationSerializer(data, many=False)
+        except:
+            return Response({"detail" : "No Certification Found"}, status=404)
+        return Response(serializer.data)
+
+class CertificationListView(GenericsAllowAnyAPIView):
+    serializer_class = CertificationSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Certifications.objects.all()
+    
+          
+    

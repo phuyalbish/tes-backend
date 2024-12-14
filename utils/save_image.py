@@ -41,3 +41,7 @@ def save_to_training_media(instance, filename):
 def save_to_student_media(instance, filename):
     unique_filename = generate_unique_filename(filename)
     return os.path.join("student_images", unique_filename)
+
+def save_to_certification_media(instance, filename):
+    unique_filename = generate_unique_filename(filename)
+    return os.path.join("certification_images", unique_filename)
