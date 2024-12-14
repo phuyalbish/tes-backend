@@ -71,7 +71,8 @@ INSTALLED_APPS = [
     'products',
     'users',
     'offers',
-    'trainings'
+    'trainings',
+    'students'
 ]
 
 MIDDLEWARE = [
