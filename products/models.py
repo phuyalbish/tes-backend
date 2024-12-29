@@ -19,9 +19,9 @@ class Categories(models.Model):
 
 class Products(models.Model):
     STATUS_CHOICES = (
-        ('out_of_stock', 'Out of Stock'),
-        ('available', 'Available'),
-        ('limited', 'Limited'),
+        ('Out of Stock', 'Out of Stock'),
+        ('Available', 'Available'),
+        ('Limited', 'Limited'),
     )
     name = models.CharField(max_length=100, blank=False, null=False)
     slug = models.SlugField(unique=True, null=False, blank=True)
