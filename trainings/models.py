@@ -7,10 +7,9 @@ from trainings.manager import AllTrainingManager, HiddenTrainingManager, ShownTr
 
 class Trainings(models.Model):
     name = models.CharField(max_length=100, blank=False, null=False)
-    description = models.CharField(max_length=100, blank=False, null=False) 
+    description = models.CharField(max_length=1000, blank=False, null=False) 
     duration = models.CharField(max_length=20, blank=False, null=False) 
     price = models.IntegerField(default=0, null=False) 
-    description = models.CharField(max_length=100, blank=False, null=False) 
     slug = models.SlugField(unique=True, null=False, blank=True)
     main_img = models.ImageField(upload_to=save_to_training_media, null=True, blank=True, default='/default/default_image.png')
     is_hidden = models.BooleanField(default=False)
