@@ -5,9 +5,9 @@ from trainings.models import Trainings, TrainingImages
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class TrainingDetailView(AllowAnyAPIView):
-    def get(self, request, training_id):
+    def get(self, request, training_slug):
         try:
-            data = Trainings.objects.get(pk=training_id)
+            data = Trainings.objects.get(slug=training_slug)
             serializer = TrainingSerializer(data, many=False)
         except:
             return Response({"detail" : "No Training Found"}, status=404)
