@@ -6,7 +6,7 @@ class UserManager(BaseUserManager):
 
     use_in_migration = True
 
-    def create_user(self, email, password=None, **extra_fields):
+    def create_user(self, email, password=None,  **extra_fields):
         if not email:
             raise ValueError('Email is Required')
         if not password:
@@ -24,7 +24,7 @@ class UserManager(BaseUserManager):
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('Admin must have is_superuser = True')
 
-        return self.create_user(email, password, **extra_fields)
+        return self.create_user(email, password,  **extra_fields)
     
 
     def create_admin(self, email, password, **kwargs):
