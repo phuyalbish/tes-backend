@@ -6,11 +6,28 @@ from trainings.manager import AllTrainingManager, HiddenTrainingManager, ShownTr
 
 
 class Trainings(models.Model):
+    LEVEL_CHOICES = (
+        ('basic', 'Basic'),
+        ('intermediate', 'Intermediate'),
+        ('advance', 'Advance'),
+    )
+    CERTIFICATE_CHOICES = (
+        ('provided', 'Providec'),
+        ('not_provided', 'Not Provided'),
+        ('exam_based', 'Exam Based'),
+    )
+    
     name = models.CharField(max_length=100, blank=False, null=False)
     description = models.CharField(max_length=1000, blank=False, null=False) 
     duration = models.CharField(max_length=20, blank=False, null=False) 
     price = models.IntegerField(default=0, null=False) 
     slug = models.SlugField(unique=True, null=False, blank=True)
+    start_date = models.DateTimeField(default=timezone.now)
+    end_date = models.DateTimeField(default=timezone.now)
+    level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default='basic')
+    certificated = models.CharField(max_length=20, choices=LEVEL_CHOICES, default='provided')
+    eligibility = models.CharField(max_length=200, blank=False, null=False)
+    seats = models.IntegerField(default=0, null=False) 
     main_img = models.ImageField(upload_to=save_to_training_media, null=True, blank=True, default='/default/default_image.png')
     is_hidden = models.BooleanField(default=False)
     created_by = models.IntegerField(null=True)
