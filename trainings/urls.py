@@ -9,8 +9,8 @@ urlpatterns = [
     path("training/", TrainingShownListView.as_view(), name='trainings-list'),
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
-    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
-    path("training/create/", TrainingCreateView.as_view(), name='trainings-create'),
+    path("training/create/", TrainingCreateView.as_view(), name='trainings-create-1'),
+
     path("training/update/<int:training_id>/", TrainingUpdateView.as_view(), name='trainings-update'),
     path("training/delete/<int:training_id>/", TrainingDeleteView.as_view(), name='trainings-delete'),
     path("training/hide/<int:training_id>/", TrainingHideView.as_view(), name='trainings-hide'),
@@ -22,4 +22,7 @@ urlpatterns = [
     path("training/image/create/<int:training_id>/", TrainingImageCreateView.as_view(), name='trainingimage-create'),
     path("training/image/update/<int:training_image_id>/", TrainingImageUpdateView.as_view(), name='training-image-update'),
     path("training/image/delete/<int:training_image_id>/", TrainingImageDeleteView.as_view(), name='training-image-delete'),
+
+
+    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
 ]

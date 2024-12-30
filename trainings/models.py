@@ -17,7 +17,6 @@ class Trainings(models.Model):
         ('Not Provided', 'Not Provided'),
         ('Exam Based', 'Exam Based'),
     )
-    
     name = models.CharField(max_length=100, blank=False, null=False)
     description = models.CharField(max_length=1000, blank=False, null=False) 
     duration = models.CharField(max_length=20, blank=False, null=False) 
