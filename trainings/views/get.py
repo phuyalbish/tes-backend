@@ -13,10 +13,13 @@ class TrainingDetailView(AllowAnyAPIView):
             return Response({"detail" : "No Training Found"}, status=404)
         return Response(serializer.data)
 
+
+
+
 class TrainingAllListView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = ('name',)
     def get_queryset(self):
         return Trainings.objects.all()
     
@@ -24,15 +27,23 @@ class TrainingAllListView(GenericsAllowAnyAPIView):
 class TrainingShownListView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = ('name',)
     def get_queryset(self):
         return Trainings.shown.all()
+    
+class TrainingProductCategoryListView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name',)
+    def get_queryset(self):
+        return Trainings.shown.all()
+
     
 
 class TrainingHiddenListView(GenericsAuthenticatedAPIView):
     serializer_class = TrainingSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = ('name',)
     def get_queryset(self):
         return Trainings.hidden.all()
     
