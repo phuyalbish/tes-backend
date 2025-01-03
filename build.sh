@@ -1,7 +1,4 @@
 #!/bin/bash
-echo "pyproject.toml to requirements.txt"
-poetry export -f requirements.txt --output requirements.txt
-
 echo "Installing dependencies"
 pip3 install -r requirements.txt
 
