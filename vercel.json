@@ -20,5 +20,5 @@
       "dest": "core/wsgi.py"
     }
   ],
-  "outputDirectory": "static"
+  "outputDirectory": "staticfiles"
 }
