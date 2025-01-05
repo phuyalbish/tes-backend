@@ -17,14 +17,8 @@ class UserManager(BaseUserManager):
         return user
 
     def create_superuser(self, email, password, **extra_fields):
-        extra_fields.setdefault('is_admin', True)
         extra_fields.setdefault('is_staff', True)
         extra_fields.setdefault('is_superuser', True)
-        if extra_fields.get('is_admin') is not True and extra_fields.get('is_staff') is not True:
-            raise ValueError('Admin must have is_admin = True')
-        if extra_fields.get('is_superuser') is not True:
-            raise ValueError('Admin must have is_superuser = True')
-
         return self.create_user(email, password,  **extra_fields)
     
 
@@ -33,8 +27,6 @@ class UserManager(BaseUserManager):
                 raise ValueError("Email is required")
             if not password:
                 raise ValueError('Password is Required')
-            
-            kwargs.setdefault("is_admin", True)
             kwargs.setdefault("is_staff", True)
             user = self.model(email=email, **kwargs)
             user.set_password(password)
@@ -43,7 +35,7 @@ class UserManager(BaseUserManager):
 
     def getAdmin(self):
             try:
-                res = super().get_queryset().filter(is_admin=True).filter(is_deleted=False, is_disabled=False)
+                res = super().get_queryset().filter(is_staff=True).filter(is_deleted=False, is_disabled=False)
             except:
                 return "No Data Found"
             return res
@@ -51,7 +43,7 @@ class UserManager(BaseUserManager):
 
 class AdminManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter(is_admin=True, is_superuser=False)
+        return super().get_queryset().filter(is_staff=True, is_superuser=False)
 
 class SuperUserManager(models.Manager):
     def get_queryset(self):
@@ -59,13 +51,13 @@ class SuperUserManager(models.Manager):
      
 class StaffManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter(is_superuser=False, is_admin=False)
+        return super().get_queryset().filter(is_superuser=False, is_staff=False)
 
 class AdminDeletedManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter(is_admin=True, is_deleted=True, is_superuser=False)
+        return super().get_queryset().filter(is_staff=True, is_deleted=True, is_superuser=False)
     
 
 class StaffDeletedManager(models.Manager):
     def get_queryset(self):
-        return super().get_queryset().filter( is_deleted=True, is_superuser=False, is_admin=False)
+        return super().get_queryset().filter( is_deleted=True, is_superuser=False, is_staff=False)

@@ -9,7 +9,6 @@ class Users(AbstractBaseUser, PermissionsMixin):
     fullname = models.CharField(max_length=50)
     position = models.CharField(max_length=100)
     img_profile = models.ImageField(upload_to=save_to_user_media, null=True, blank=True, default='/default/default_image.png')
-    is_admin = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
     is_superuser = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)

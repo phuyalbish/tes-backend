@@ -30,7 +30,7 @@ class AdminCreateView(SuperAdminAPIView):
         except:
             request.data["created_by"] = request.user.id
             request.data["modified_by"] = request.user.id
-            request.data['is_admin'] = True
+            request.data['is_staff'] = True
             serializer = UserSerializer(data=request.data)
             if serializer.is_valid():
                 serializer.save()

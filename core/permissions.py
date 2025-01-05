@@ -6,8 +6,8 @@ from core.views import StandardPagination
 
 class IsAdmin(BasePermission):
     def has_permission(self, request, view):
-        return request.user.is_admin
-
+        return request.user.is_staff
+    
 class IsSuperAdmin(BasePermission):
     def has_permission(self, request, view):
         return request.user.is_superuser
@@ -16,8 +16,11 @@ class IsSuperAdmin(BasePermission):
 class AdminAPIView(APIView):
     permission_classes = [IsAdmin, IsAuthenticated]
 
-class SuperAdminAPIView(APIView):
+class SuperAPIView(APIView):
     permission_classes = [IsSuperAdmin, IsAuthenticated]
+
+class SuperAdminAPIView(APIView):
+    permission_classes = [IsSuperAdmin, IsAdmin, IsAuthenticated]
 
 class AllowAnyAPIView(APIView):
     permission_classes = [AllowAny]
@@ -37,6 +40,11 @@ class GenericsAdminAPIView(generics.ListAPIView):
 
 
 class GenericsSuperAdminAPIView(generics.ListAPIView):
+    pagination_class = StandardPagination
+    permission_classes = [IsSuperAdmin, IsAdmin, IsAuthenticated]
+
+
+class GenericsSuperAPIView(generics.ListAPIView):
     pagination_class = StandardPagination
     permission_classes = [IsSuperAdmin, IsAuthenticated]
 
