@@ -1,11 +1,11 @@
 #!/bin/bash
 pip3 install -r requirements.txt
 
-python manage.py makemigrations
+python3 manage.py makemigrations
 
-python manage.py migrate
+python3 manage.py migrate
 
-python manage.py create_default_superuser
+python3 manage.py create_default_superuser
 
-python manage.py collectstatic --noinput  
+python3 manage.py collectstatic --noinput  
 
