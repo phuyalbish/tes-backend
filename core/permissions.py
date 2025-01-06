@@ -11,7 +11,7 @@ class IsAdmin(BasePermission):
 class IsSuperAdmin(BasePermission):
     def has_permission(self, request, view):
         return request.user.is_superuser
-    
+
 
 class AdminAPIView(APIView):
     permission_classes = [IsAdmin, IsAuthenticated]
@@ -20,7 +20,7 @@ class SuperAPIView(APIView):
     permission_classes = [IsSuperAdmin, IsAuthenticated]
 
 class SuperAdminAPIView(APIView):
-    permission_classes = [IsSuperAdmin, IsAdmin, IsAuthenticated]
+    permission_classes = [IsSuperAdmin | IsAdmin, IsAuthenticated]
 
 class AllowAnyAPIView(APIView):
     permission_classes = [AllowAny]
@@ -32,7 +32,7 @@ class AuthenticatedAPIView(APIView):
 
 class GenericsAuthenticatedAPIView(generics.ListAPIView):
     pagination_class = StandardPagination
-    permission_classes = [IsAuthenticated ]
+    permission_classes = [IsAuthenticated]
 
 class GenericsAdminAPIView(generics.ListAPIView):
     pagination_class = StandardPagination
@@ -41,7 +41,7 @@ class GenericsAdminAPIView(generics.ListAPIView):
 
 class GenericsSuperAdminAPIView(generics.ListAPIView):
     pagination_class = StandardPagination
-    permission_classes = [IsSuperAdmin, IsAdmin, IsAuthenticated]
+    permission_classes = [IsSuperAdmin | IsAdmin, IsAuthenticated]
 
 
 class GenericsSuperAPIView(generics.ListAPIView):
