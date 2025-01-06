@@ -1,11 +1,11 @@
 #!/bin/bash
-echo "Installing dependencies"
 pip3 install -r requirements.txt
 
-echo "Collecting static files"
-python3 manage.py collectstatic --no-input
+python manage.py makemigrations
 
+python manage.py migrate
 
-echo "migrating database"
-python3 manage.py makemigrations catalog
-python3 manage.py migrate
+python manage.py create_default_superuser
+
+python manage.py collectstatic --noinput  
+
