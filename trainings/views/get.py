@@ -59,3 +59,14 @@ class TrainingImageListView(AllowAnyAPIView):
             return Response({"detail" : "No Training Images Found"}, status=404)
         return Response(serializer.data)
    
+
+   
+class TrainingSimilarLevelListView(AllowAnyAPIView):
+    def get(self, request, level_name, training_id):
+        trainings = Trainings.objects.filter(level=level_name).exclude(id=training_id).order_by('-created_at')[:5]
+        
+        if not trainings.exists():
+            return Response({"detail": "No Similar Training Found"}, status=404)
+        
+        serializer = TrainingSerializer(trainings, many=True)
+        return Response(serializer.data)
