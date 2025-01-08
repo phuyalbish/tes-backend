@@ -10,7 +10,7 @@ urlpatterns = [
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
 
-    path("training/similar/<str:level_name>/<int:training_id>", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
+    path("training/similar/<int:training_id>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
 
     path("training/create/", TrainingCreateView.as_view(), name='trainings-create-1'),
