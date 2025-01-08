@@ -67,7 +67,7 @@ class TrainingImageListView(GenericsAllowAnyAPIView):
         return TrainingImages.objects.filter(training=search_training.id)
        
    
-class TrainingSyllabusListView(GenericsAuthenticatedAPIView):
+class TrainingSyllabusListView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSyllabusSerializer
     
     def get_queryset(self):
