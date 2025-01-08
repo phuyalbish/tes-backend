@@ -73,6 +73,7 @@ INSTALLED_APPS = [
     'trainings',
     'students',
     'certifications',
+    'faqs',
     'features',
 ]
 
