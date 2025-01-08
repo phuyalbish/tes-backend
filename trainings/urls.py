@@ -1,7 +1,7 @@
 from django.urls import path
 from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView
 from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView
-from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView
+from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView
 from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView
 
 from trainings.views.hide import TrainingHideView
