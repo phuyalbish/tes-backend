@@ -3,12 +3,17 @@ from trainings.views.create import TrainingCreateView, TrainingImageCreateView, 
 from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView
 from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView
 from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView
+
 from trainings.views.hide import TrainingHideView
 from trainings.views.show import TrainingShowView
 urlpatterns = [
     path("training/", TrainingShownListView.as_view(), name='trainings-list'),
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
+
+    path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
+
+
     path("training/create/", TrainingCreateView.as_view(), name='trainings-create-1'),
 
     path("training/update/<int:training_id>/", TrainingUpdateView.as_view(), name='trainings-update'),
@@ -18,7 +23,7 @@ urlpatterns = [
 
 
 
-    path("training/image/<int:training_id>/", TrainingImageListView.as_view(), name='training-image-list'),
+    path("training/image/<slug:training_slug>/", TrainingImageListView.as_view(), name='training-image-list'),
     path("training/image/create/<int:training_id>/", TrainingImageCreateView.as_view(), name='trainingimage-create'),
     path("training/image/update/<int:training_image_id>/", TrainingImageUpdateView.as_view(), name='training-image-update'),
     path("training/image/delete/<int:training_image_id>/", TrainingImageDeleteView.as_view(), name='training-image-delete'),
