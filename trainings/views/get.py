@@ -60,25 +60,17 @@ class TrainingImageListView(AllowAnyAPIView):
         return Response(serializer.data)
    
 
-class TrainingSimilarLevelListView(AllowAnyAPIView):
-    def get(self, request, training_id):
+class TrainingSimilarLevelListView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+        training_slug = self.kwargs.get('training_slug')
         try:
-            # Fetch the training object by ID
-            search_training = Trainings.objects.get(pk=training_id)
+            search_training = Trainings.objects.get(slug=training_slug)
         except Trainings.DoesNotExist:
-            return Response({"detail": "Training not found"}, status=404)
-        
-        # Find similar trainings with the same level, excluding the current one
-        trainings = (
+            return Response({"detail" : "No Training Found"}, status=404)
+        return (
             Trainings.objects
             .filter(level=search_training.level)
             .exclude(pk=search_training.pk)
-            .order_by('-created_at')[:5]
+            .order_by('-created_at')[:4]
         )
-        
-        if not trainings:
-            return Response({"detail": "No Similar Training Found"}, status=404)
-        
-        # Serialize the results
-        serializer = TrainingSerializer(trainings, many=True)
-        return Response(serializer.data)
