@@ -1,8 +1,9 @@
 from django.urls import path
-from trainings.views.create import TrainingCreateView, TrainingImageCreateView
-from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView
-from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSimilarLevelListView
-from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView
+from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView
+from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView
+from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView
+from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView
+
 from trainings.views.hide import TrainingHideView
 from trainings.views.show import TrainingShowView
 urlpatterns = [
@@ -29,4 +30,19 @@ urlpatterns = [
 
 
     path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
+
+
+
+
+
+
+    path("training/syllabus/<slug:training_slug>/", TrainingSyllabusListView.as_view(), name='training-syllabus-list'),
+    path("training/syllabus/create/<int:training_id>/", TrainingSyllabusCreateView.as_view(), name='trainingsyllabus-create'),
+    path("training/syllabus/update/<int:syllabus_id>/", TrainingSyllabusUpdateView.as_view(), name='training-syllabus-update'),
+    path("training/syllabus/delete/<int:syllabus_id>/", TrainingSyllabusDeleteView.as_view(), name='training-syllabus-delete'),
+
+
+
+
+
 ]

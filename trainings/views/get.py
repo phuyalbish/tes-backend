@@ -2,8 +2,8 @@ from rest_framework import filters
 from rest_framework.response import Response
 
 from rest_framework.exceptions import NotFound
-from trainings.serializers import TrainingSerializer, TrainingImageSerializer
-from trainings.models import Trainings, TrainingImages
+from trainings.serializers import TrainingSerializer, TrainingImageSerializer, TrainingSyllabusSerializer
+from trainings.models import Trainings, TrainingImages, TrainingSyllabus
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class TrainingDetailView(AllowAnyAPIView):
@@ -67,6 +67,17 @@ class TrainingImageListView(GenericsAllowAnyAPIView):
         return TrainingImages.objects.filter(training=search_training.id)
        
    
+class TrainingSyllabusListView(GenericsAuthenticatedAPIView):
+    serializer_class = TrainingSyllabusSerializer
+    
+    def get_queryset(self):
+        training_slug = self.kwargs.get('training_slug')
+        try:
+            search_training = Trainings.objects.get(slug=training_slug)
+        except Trainings.DoesNotExist:
+            raise NotFound({"detail": "Training not found"})
+        return TrainingSyllabus.objects.filter(training=search_training).order_by('id')
+
 
 class TrainingSimilarLevelListView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer
