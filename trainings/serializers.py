@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from trainings.models import Trainings, TrainingImages
+from trainings.models import Trainings, TrainingImages, TrainingSyllabus
 
 
 
@@ -13,3 +13,16 @@ class TrainingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Trainings
         fields = '__all__'
+
+
+
+class TrainingSyllabusSerializer(serializers.ModelSerializer):
+    subheadings = serializers.SerializerMethodField()
+
+    class Meta:
+        model = TrainingSyllabus
+        fields = ['id', 'title', 'description', 'parent', 'subheadings', 'training']
+
+    def get_subheadings(self, obj):
+        subheadings = obj.subheadings.all()
+        return TrainingSyllabusSerializer(subheadings, many=True).data
