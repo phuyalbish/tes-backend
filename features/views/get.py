@@ -1,0 +1,2 @@
+class ListAllFeatureView:
+    pass

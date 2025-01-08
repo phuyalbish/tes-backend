@@ -1,0 +1,2 @@
+class UpdateFeatureView:
+    pass
