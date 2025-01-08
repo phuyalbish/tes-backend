@@ -22,7 +22,7 @@ urlpatterns = [
 
 
 
-    path("training/image/<int:training_id>/", TrainingImageListView.as_view(), name='training-image-list'),
+    path("training/image/<slug:training_slug>/", TrainingImageListView.as_view(), name='training-image-list'),
     path("training/image/create/<int:training_id>/", TrainingImageCreateView.as_view(), name='trainingimage-create'),
     path("training/image/update/<int:training_image_id>/", TrainingImageUpdateView.as_view(), name='training-image-update'),
     path("training/image/delete/<int:training_image_id>/", TrainingImageDeleteView.as_view(), name='training-image-delete'),

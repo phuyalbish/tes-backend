@@ -1,5 +1,7 @@
 from rest_framework import filters
 from rest_framework.response import Response
+
+from rest_framework.exceptions import NotFound
 from trainings.serializers import TrainingSerializer, TrainingImageSerializer
 from trainings.models import Trainings, TrainingImages
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
@@ -50,14 +52,20 @@ class TrainingHiddenListView(GenericsAuthenticatedAPIView):
 
 
 
-class TrainingImageListView(AllowAnyAPIView):
-   def get(self, request, training_id):
+class TrainingImageListView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingImageSerializer
+
+    def get_queryset(self):
+        training_slug = self.kwargs.get('training_slug')
         try:
-            data = TrainingImages.objects.get(training=training_id)
-            serializer = TrainingImageSerializer(data)
-        except:
-            return Response({"detail" : "No Training Images Found"}, status=404)
-        return Response(serializer.data)
+            # Fetch the training object by slug
+            search_training = Trainings.objects.get(slug=training_slug)
+        except Trainings.DoesNotExist:
+            raise NotFound({"detail": "No Training Images Found"})
+        
+        # Return the queryset of related images
+        return TrainingImages.objects.filter(training=search_training.id)
+       
    
 
 class TrainingSimilarLevelListView(GenericsAllowAnyAPIView):
@@ -67,7 +75,7 @@ class TrainingSimilarLevelListView(GenericsAllowAnyAPIView):
         try:
             search_training = Trainings.objects.get(slug=training_slug)
         except Trainings.DoesNotExist:
-            return Response({"detail" : "No Training Found"}, status=404)
+            return NotFound({"detail" : "No Training Found"}, status=404)
         return (
             Trainings.objects
             .filter(level=search_training.level)
