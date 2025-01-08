@@ -59,3 +59,25 @@ class TrainingImages(models.Model):
 
     def __str__(self):
         return f"{self.id}: {self.training}"
+    
+
+class TrainingSyllabus(models.Model):
+    training = models.ForeignKey(
+        'Trainings',
+        on_delete=models.CASCADE,
+        related_name="training_syllabus"
+    )
+    parent = models.ForeignKey(
+        'self',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="subheadings"
+    )
+    title = models.CharField(max_length=100, blank=False, null=False)
+    description = models.TextField(blank=True, null=True)
+    class Meta:
+        db_table = "training_syllabus"
+
+    def __str__(self):
+        return f"{self.title} (ID: {self.id})"
