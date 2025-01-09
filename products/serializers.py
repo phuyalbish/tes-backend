@@ -22,8 +22,6 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class ProductSerializer(serializers.ModelSerializer):
-    product_specifications = ProductSpecificationSerializer(many=True, read_only=True)
-    product_images = ProductImageSerializer(many=True, read_only=True)
     class Meta:
         model = Products
         fields = '__all__'

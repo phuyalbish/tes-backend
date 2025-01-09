@@ -29,12 +29,11 @@ class ProductSpecificationListView(GenericsAllowAnyAPIView):
 
 
 class ProductImageListView(GenericsAllowAnyAPIView):
-    serializer_class = ProductSpecificationSerializer
+    serializer_class = ProductImageSerializer
 
     def get_queryset(self):
         product_slug = self.kwargs.get('product_slug')
         try:
-            # Fetch the training object by slug
             search_product = Products.objects.get(slug=product_slug)
         except Products.DoesNotExist:
             raise NotFound({"detail": "No Product Specification Found"})

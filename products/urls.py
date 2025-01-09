@@ -25,10 +25,10 @@ urlpatterns = [
 
 
 
-    path("specifications/<slug:product_slug>/", ProductSpecificationListView.as_view(), name='specification-list'),
-    path("specifications/create/<int:product_id>/", ProductSpecificationCreateView.as_view(), name='specification-create'),
-    path("specifications/update/<int:product_specification_id>/", ProductSpecificationUpdateView.as_view(), name='specification-update'),
-    path("specifications/delete/<int:product_specification_id>/", ProductSpecificationDeleteView.as_view(), name='specification-delete'),
+    path("product/specifications/<slug:product_slug>/", ProductSpecificationListView.as_view(), name='specification-list'),
+    path("product/specifications/create/<int:product_id>/", ProductSpecificationCreateView.as_view(), name='specification-create'),
+    path("product/specifications/update/<int:product_specification_id>/", ProductSpecificationUpdateView.as_view(), name='specification-update'),
+    path("product/specifications/delete/<int:product_specification_id>/", ProductSpecificationDeleteView.as_view(), name='specification-delete'),
 
 
 
