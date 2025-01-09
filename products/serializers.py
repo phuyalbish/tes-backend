@@ -22,8 +22,8 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class ProductSerializer(serializers.ModelSerializer):
-    product_specifications = ProductSpecificationSerializer(many=True, read_only=True)
-    product_images = ProductImageSerializer(many=True, read_only=True)
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    category_slug = serializers.CharField(source='category.slug', read_only=True)
     class Meta:
         model = Products
         fields = '__all__'

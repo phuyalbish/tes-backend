@@ -7,9 +7,16 @@ from products.manager import AllProductManager, HiddenProductManager, ShownProdu
 
 class Categories(models.Model):
     name = models.CharField(max_length=100, blank=False, null=False)
+    slug = models.SlugField(unique=True, null=False, blank=True)
     back_img = models.ImageField(upload_to=save_to_category_media, null=True, blank=True, default='/default/default_image.png')
    
     objects = CategoryManager()
+
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
 
     class Meta:
         db_table = "categories"
@@ -31,7 +38,6 @@ class Products(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES)
     category = models.ForeignKey(Categories, on_delete=models.SET_NULL, null=True, related_name="product_categories")
     main_img = models.ImageField(upload_to=save_to_product_media, null=True, blank=True, default='/default/default_image.png')
-    main_img_caption = models.CharField(max_length=200, blank=False, null=False)
     is_hidden = models.BooleanField(default=False)
     created_by = models.IntegerField(null=True)
     created_at = models.DateTimeField(default=timezone.now)
@@ -67,7 +73,7 @@ class ProductSpecifications(models.Model):
 class ProductImages(models.Model):
     product = models.ForeignKey(Products, on_delete=models.CASCADE, related_name="product_images")
     caption = models.CharField(max_length=200, blank=False, null=False)
-    other_images = models.ImageField(upload_to=save_to_product_media, null=True, blank=True, default='/default/default_image.png')
+    img = models.ImageField(upload_to=save_to_product_media, null=True, blank=True, default='/default/default_image.png')
     
     class Meta:
         db_table = "product_images"

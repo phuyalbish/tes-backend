@@ -1,36 +1,45 @@
 from rest_framework import filters
+from rest_framework import status
 from rest_framework.response import Response
+from rest_framework.exceptions import NotFound
 from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer
 from products.models import Products, Categories, ProductSpecifications, ProductImages
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class ProductDetailView(AllowAnyAPIView):
-    def get(self, request, product_id):
+    def get(self, request, product_slug):
         try:
-            data = Products.objects.get(pk=product_id)
+            data = Products.objects.get(slug=product_slug)
             serializer = ProductSerializer(data, many=False)
         except:
             return Response({"detail" : "No Product Found"}, status=404)
         return Response(serializer.data)
 
-class ProductSpecificationListView(AllowAnyAPIView):
-   def get(self, request, product_id):
+class ProductSpecificationListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductSpecificationSerializer
+
+    def get_queryset(self):
+        product_slug = self.kwargs.get('product_slug')
         try:
-            data = ProductSpecifications.objects.get(product=product_id)
-            serializer = ProductSpecificationSerializer(data)
-        except:
-            return Response({"detail" : "No Product Specifications Found"}, status=404)
-        return Response(serializer.data)
+            # Fetch the product object by slug
+            search_product = Products.objects.get(slug=product_slug)
+        except Products.DoesNotExist:
+            raise NotFound({"detail": "No Product Specification Found"})
+        
+        return ProductSpecifications.objects.filter(product=search_product.id)
 
 
-class ProductImageListView(AllowAnyAPIView):
-   def get(self, request, product_id):
+class ProductImageListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductImageSerializer
+
+    def get_queryset(self):
+        product_slug = self.kwargs.get('product_slug')
         try:
-            data = ProductImages.objects.get(product=product_id)
-            serializer = ProductImageSerializer(data)
-        except:
-            return Response({"detail" : "No Product Images Found"}, status=404)
-        return Response(serializer.data)
+            search_product = Products.objects.get(slug=product_slug)
+        except Products.DoesNotExist:
+            raise NotFound({"detail": "No Product Specification Found"})
+        
+        return ProductImages.objects.filter(product=search_product.id)
    
 
 class ProductAllListView(GenericsAllowAnyAPIView):
@@ -58,9 +67,9 @@ class ProductHiddenListView(GenericsAuthenticatedAPIView):
     
 
 class CategoryDetailView(AllowAnyAPIView):
-    def get(self, request, category_id):
+    def get(self, request, category_slug):
         try:
-            data = Categories.objects.get(pk=category_id)
+            data = Categories.objects.get(slug=category_slug)
             serializer = CategorySerializer(data, many=False)
         except:
             return Response({"detail" : "No Category Found"}, status=404)
@@ -73,3 +82,19 @@ class CategoryAllListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         return Categories.objects.all()
     
+
+
+class ProductSimilarCategoryListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductSerializer
+    def get_queryset(self):
+        product_slug = self.kwargs.get('product_slug')
+        try:
+            search_product = Products.objects.get(slug=product_slug)
+        except Products.DoesNotExist:
+            return NotFound({"detail" : "No Product Found"})
+        return (
+            Products.objects
+            .filter(category=search_product.category)
+            .exclude(pk=search_product.pk)
+            .order_by('-created_at')[:4]
+        )

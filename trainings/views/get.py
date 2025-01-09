@@ -1,6 +1,6 @@
 from rest_framework import filters
 from rest_framework.response import Response
-
+from rest_framework import status
 from rest_framework.exceptions import NotFound
 from trainings.serializers import TrainingSerializer, TrainingImageSerializer, TrainingSyllabusSerializer, TrainingFAQSerializer
 from trainings.models import Trainings, TrainingImages, TrainingSyllabus, TrainingFAQ
@@ -102,7 +102,7 @@ class TrainingSimilarLevelListView(GenericsAllowAnyAPIView):
         try:
             search_training = Trainings.objects.get(slug=training_slug)
         except Trainings.DoesNotExist:
-            return NotFound({"detail" : "No Training Found"}, status=404)
+            return NotFound({"detail" : "No Training Found"})
         return (
             Trainings.objects
             .filter(level=search_training.level)

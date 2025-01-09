@@ -11,7 +11,6 @@ urlpatterns = [
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
     path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
-    path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
 
     path("training/create/", TrainingCreateView.as_view(), name='trainings-create-1'),
@@ -44,6 +43,7 @@ urlpatterns = [
     path("training/syllabus/delete/<int:syllabus_id>/", TrainingSyllabusDeleteView.as_view(), name='training-syllabus-delete'),
 
 
+    path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
 
 
