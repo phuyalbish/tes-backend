@@ -1,4 +1,5 @@
 from rest_framework import filters
+from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.exceptions import NotFound
 from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer
@@ -20,7 +21,7 @@ class ProductSpecificationListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         product_slug = self.kwargs.get('product_slug')
         try:
-            # Fetch the training object by slug
+            # Fetch the product object by slug
             search_product = Products.objects.get(slug=product_slug)
         except Products.DoesNotExist:
             raise NotFound({"detail": "No Product Specification Found"})
@@ -81,3 +82,19 @@ class CategoryAllListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         return Categories.objects.all()
     
+
+
+class ProductSimilarCategoryListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductSerializer
+    def get_queryset(self):
+        product_slug = self.kwargs.get('product_slug')
+        try:
+            search_product = Products.objects.get(slug=product_slug)
+        except Products.DoesNotExist:
+            return NotFound({"detail" : "No Product Found"})
+        return (
+            Products.objects
+            .filter(category=search_product.category)
+            .exclude(pk=search_product.pk)
+            .order_by('-created_at')[:4]
+        )

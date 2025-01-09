@@ -1,7 +1,7 @@
 from django.urls import path
 from products.views.create import ProductCreateView, CategoryCreateView, ProductSpecificationCreateView, ProductImageCreateView
 from products.views.edit import ProductUpdateView, CategoryUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView
-from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryDetailView, CategoryAllListView, ProductSpecificationListView, ProductImageListView
+from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryDetailView, CategoryAllListView, ProductSpecificationListView, ProductImageListView, ProductSimilarCategoryListView
 from products.views.delete import ProductDeleteView, CategoryDeleteView, ProductSpecificationDeleteView, ProductImageDeleteView
 from products.views.hide import ProductHideView
 from products.views.show import ProductShowView
@@ -39,4 +39,6 @@ urlpatterns = [
 
     path("product/<slug:product_slug>/", ProductDetailView.as_view(), name='products-detail'),
     path("product/image/<slug:product_slug>/", ProductImageListView.as_view(), name='product-image-list'),
+
+    path("product/similar/<slug:product_slug>/", ProductSimilarCategoryListView.as_view(), name='trainings-similar-list-by-level'),
 ]
