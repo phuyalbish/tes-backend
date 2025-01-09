@@ -21,18 +21,25 @@ class OfferAllListView(GenericsAllowAnyAPIView):
         return Offers.objects.all()
     
           
-class OfferShownListView(GenericsAllowAnyAPIView):
+class OfferHomeListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
     search_fields = ('name')
     def get_queryset(self):
-        return Offers.shown.all()
+        return Offers.home.all()
     
 
-class OfferHiddenListView(GenericsAuthenticatedAPIView):
+class OfferTrainingListView(GenericsAuthenticatedAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
     search_fields = ('name')
     def get_queryset(self):
-        return Offers.hidden.all()
+        return Offers.training.all()
     
+
+class OfferProductListView(GenericsAuthenticatedAPIView):
+    serializer_class = OfferSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Offers.product.all()

@@ -1,23 +1,16 @@
 from django.db import models
 from django.utils import timezone
 from utils.save_image import save_to_offer_media
-from offers.manager import AllOfferManager, HiddenOfferManager, ShownOfferManager
+from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManager, TrainingOfferManager
 
 
 class Offers(models.Model):
-    PAGE_CHOICES = (
-        ('All', 'All'),
-        ('Home', 'Home'),
-        ('Product', 'Product'),
-        ('Training', 'Training'),
-        ('Home and Product', 'Home and Product'),
-        ('Home and Training', 'Home and Training'),
-    )
     heading = models.CharField(max_length=100, blank=False, null=False)
     sub_heading = models.CharField(max_length=100, blank=False, null=False) 
     banner_img = models.ImageField(upload_to=save_to_offer_media, null=True, blank=True, default='/default/default_image.png')
-    is_hidden = models.BooleanField(default=False)
-    page = models.CharField(max_length=20, default="All", choices=PAGE_CHOICES)
+    shown_in_home_page  = models.BooleanField(default=True)
+    shown_in_product_page  = models.BooleanField(default=False)
+    shown_in_training_page  = models.BooleanField(default=False)
     background_color = models.CharField(max_length=20, default="#FFFFFF")
     button_text = models.CharField(max_length=25, blank=False, null=False)
     button_link = models.CharField(max_length=200, blank=False, null=False)
@@ -26,8 +19,9 @@ class Offers(models.Model):
     modified_by = models.IntegerField(null=True)
 
     objects = AllOfferManager()
-    hidden = HiddenOfferManager()
-    shown = ShownOfferManager()
+    home = HomeOfferManager()
+    product = ProductOfferManager()
+    training = TrainingOfferManager()
 
     class Meta:
         db_table = "offers"
