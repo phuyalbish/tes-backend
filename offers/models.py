@@ -12,9 +12,11 @@ class Offers(models.Model):
     shown_in_product_page  = models.BooleanField(default=False)
     shown_in_training_page  = models.BooleanField(default=False)
     background_color = models.CharField(max_length=20, default="#FFFFFF")
+    font_color = models.CharField(max_length=20, default="#000000")
     button_text = models.CharField(max_length=25, blank=False, null=False)
     button_link = models.CharField(max_length=200, blank=False, null=False)
     created_by = models.IntegerField(null=True)
+    deadline = models.DateTimeField(default=timezone.now)
     created_at = models.DateTimeField(default=timezone.now)
     modified_by = models.IntegerField(null=True)
 
@@ -27,4 +29,4 @@ class Offers(models.Model):
         db_table = "offers"
 
     def __str__(self):
-        return f"{self.id}: {self.name}"
+        return f"{self.id}: {self.heading}"
