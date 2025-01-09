@@ -9,7 +9,7 @@ urlpatterns = [
     path("product/", ProductShownListView.as_view(), name='products-list'),
     path("product/all/", ProductAllListView.as_view(), name='products-all-list'),
     path("product/hidden/", ProductHiddenListView.as_view(), name='products-hidden-list'),
-    path("product/<int:product_id>/", ProductDetailView.as_view(), name='products-detail'),
+    path("product/<slug:product_slug>/", ProductDetailView.as_view(), name='products-detail'),
     path("product/create/", ProductCreateView.as_view(), name='products-create'),
     path("product/update/<int:product_id>/", ProductUpdateView.as_view(), name='products-update'),
     path("product/delete/<int:product_id>/", ProductDeleteView.as_view(), name='products-delete'),
@@ -18,21 +18,21 @@ urlpatterns = [
 
 
     path("category/", CategoryAllListView.as_view(), name='category-list'),
-    path("category/<int:category_id>/", CategoryDetailView.as_view(), name='categor-detail'),
+    path("category/<slug:category_slug>/", CategoryDetailView.as_view(), name='categor-detail'),
     path("category/create/", CategoryCreateView.as_view(), name='category-create'),
     path("category/update/<int:category_id>/", CategoryUpdateView.as_view(), name='category-update'),
     path("category/delete/<int:category_id>/", CategoryDeleteView.as_view(), name='category-delete'),
 
 
 
-    path("specifications/<int:product_id>/", ProductSpecificationListView.as_view(), name='specification-list'),
+    path("specifications/<slug:product_slug>/", ProductSpecificationListView.as_view(), name='specification-list'),
     path("specifications/create/<int:product_id>/", ProductSpecificationCreateView.as_view(), name='specification-create'),
     path("specifications/update/<int:product_specification_id>/", ProductSpecificationUpdateView.as_view(), name='specification-update'),
     path("specifications/delete/<int:product_specification_id>/", ProductSpecificationDeleteView.as_view(), name='specification-delete'),
 
 
 
-    path("product/image/<int:product_id>/", ProductImageListView.as_view(), name='product-image-list'),
+    path("product/image/<slug:product_slug>/", ProductImageListView.as_view(), name='product-image-list'),
     path("product/image/create/<int:product_id>/", ProductImageCreateView.as_view(), name='productimage-create'),
     path("product/image/update/<int:product_image_id>/", ProductImageUpdateView.as_view(), name='productimage-update'),
     path("product/image/delete/<int:product_image_id>/", ProductImageDeleteView.as_view(), name='product-image-delete'),
