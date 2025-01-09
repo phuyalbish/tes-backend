@@ -21,7 +21,7 @@ class TrainingSyllabusSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = TrainingSyllabus
-        fields = ['id', 'title', 'description', 'parent', 'subheadings', 'training']
+        fields = ['id', 'title', 'description', 'parent', 'subheadings', 'training', 'hours']
 
     def get_subheadings(self, obj):
         subheadings = obj.subheadings.all()

@@ -74,6 +74,7 @@ class TrainingSyllabus(models.Model):
         blank=True,
         related_name="subheadings"
     )
+    hours = models.IntegerField(default=0, blank=False, null=False) 
     title = models.CharField(max_length=100, blank=False, null=False)
     description = models.TextField(blank=True, null=True)
     class Meta:
