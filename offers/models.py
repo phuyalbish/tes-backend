@@ -6,7 +6,7 @@ from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManage
 
 class Offers(models.Model):
     heading = models.CharField(max_length=100, blank=False, null=False)
-    sub_heading = models.CharField(max_length=100, blank=False, null=False) 
+    sub_heading = models.CharField(max_length=300, blank=False, null=False) 
     banner_img = models.ImageField(upload_to=save_to_offer_media, null=True, blank=True, default='/default/default_image.png')
     shown_in_home_page  = models.BooleanField(default=True)
     shown_in_product_page  = models.BooleanField(default=False)
