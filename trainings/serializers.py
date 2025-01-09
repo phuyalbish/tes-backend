@@ -9,10 +9,19 @@ class TrainingImageSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class TrainingSerializer(serializers.ModelSerializer):
-    # training_images = TrainingImageSerializer(many=True, read_only=True)
     class Meta:
         model = Trainings
         fields = '__all__'
+
+class TrainingSearchSerializer(serializers.ModelSerializer):
+    type = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Trainings
+        fields = ['id', 'name', 'slug', 'description', 'main_img', 'type']
+
+    def get_type(self, obj):
+        return "Training" 
 
 
 
