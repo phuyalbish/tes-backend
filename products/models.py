@@ -7,9 +7,16 @@ from products.manager import AllProductManager, HiddenProductManager, ShownProdu
 
 class Categories(models.Model):
     name = models.CharField(max_length=100, blank=False, null=False)
+    slug = models.SlugField(unique=True, null=False, blank=True)
     back_img = models.ImageField(upload_to=save_to_category_media, null=True, blank=True, default='/default/default_image.png')
    
     objects = CategoryManager()
+
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
 
     class Meta:
         db_table = "categories"

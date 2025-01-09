@@ -66,9 +66,9 @@ class ProductHiddenListView(GenericsAuthenticatedAPIView):
     
 
 class CategoryDetailView(AllowAnyAPIView):
-    def get(self, request, category_id):
+    def get(self, request, category_slug):
         try:
-            data = Categories.objects.get(pk=category_id)
+            data = Categories.objects.get(slug=category_slug)
             serializer = CategorySerializer(data, many=False)
         except:
             return Response({"detail" : "No Category Found"}, status=404)
