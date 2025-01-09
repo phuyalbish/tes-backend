@@ -1,8 +1,8 @@
 from django.urls import path
-from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView
-from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView
-from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView
-from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView
+from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView, TrainingFAQCreateView
+from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView, TrainingFAQUpdateView
+from trainings.views.get import TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
+from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView, TrainingFAQDeleteView
 
 from trainings.views.hide import TrainingHideView
 from trainings.views.show import TrainingShowView
@@ -10,7 +10,7 @@ urlpatterns = [
     path("training/", TrainingShownListView.as_view(), name='trainings-list'),
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
-
+    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
     path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
 
@@ -23,16 +23,18 @@ urlpatterns = [
 
 
 
+
     path("training/image/<slug:training_slug>/", TrainingImageListView.as_view(), name='training-image-list'),
-    path("training/image/create/<int:training_id>/", TrainingImageCreateView.as_view(), name='trainingimage-create'),
+    path("training/image/create/<int:training_id>/", TrainingImageCreateView.as_view(), name='training-image-create'),
     path("training/image/update/<int:training_image_id>/", TrainingImageUpdateView.as_view(), name='training-image-update'),
     path("training/image/delete/<int:training_image_id>/", TrainingImageDeleteView.as_view(), name='training-image-delete'),
 
 
-    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
 
-
-
+    path("training/faq/<slug:training_slug>/", TrainingFAQListView.as_view(), name='training-faq-list'),
+    path("training/faq/create/<int:training_id>/", TrainingFAQCreateView.as_view(), name='training-faq-create'),
+    path("training/faq/update/<int:training_faq_id>/", TrainingFAQUpdateView.as_view(), name='training-faq-update'),
+    path("training/faq/delete/<int:training_faq_id>/", TrainingFAQDeleteView.as_view(), name='training-faq-delete'),
 
 
 
