@@ -29,7 +29,7 @@ class OfferHomeListView(GenericsAllowAnyAPIView):
         return Offers.home.all()
     
 
-class OfferTrainingListView(GenericsAuthenticatedAPIView):
+class OfferTrainingListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
     search_fields = ('name')
@@ -37,7 +37,7 @@ class OfferTrainingListView(GenericsAuthenticatedAPIView):
         return Offers.training.all()
     
 
-class OfferProductListView(GenericsAuthenticatedAPIView):
+class OfferProductListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
     search_fields = ('name')
