@@ -1,9 +1,15 @@
 from rest_framework import filters
+from django.db.models import Q
+from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+
+from random import shuffle
 from rest_framework.exceptions import NotFound
-from trainings.serializers import TrainingSerializer, TrainingImageSerializer, TrainingSyllabusSerializer, TrainingFAQSerializer
+from trainings.serializers import TrainingSerializer, TrainingSearchSerializer, TrainingImageSerializer, TrainingSyllabusSerializer, TrainingFAQSerializer
 from trainings.models import Trainings, TrainingImages, TrainingSyllabus, TrainingFAQ
+from products.models import Products
+from products.serializers import ProductSearchSerializer
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class TrainingDetailView(AllowAnyAPIView):
@@ -15,7 +21,41 @@ class TrainingDetailView(AllowAnyAPIView):
             return Response({"detail" : "No Training Found"}, status=404)
         return Response(serializer.data)
 
+class SearchListView(APIView):
+    
+    def get(self, request, search_name):
+        # First filter: Get Trainings and Products where name starts with the search term
+        trainings_results_start = Trainings.objects.filter(
+            Q(name__istartswith=search_name)
+        )
+        products_results_start = Products.objects.filter(
+            Q(name__istartswith=search_name)
+        )
 
+        trainings_results_contain = Trainings.objects.filter(
+            Q(name__icontains=search_name)
+        ).exclude(id__in=trainings_results_start.values('id')) 
+
+        products_results_contain = Products.objects.filter(
+            Q(name__icontains=search_name)
+        ).exclude(id__in=products_results_start.values('id'))
+
+        training_serializer_start = TrainingSearchSerializer(trainings_results_start, many=True)
+        product_serializer_start = ProductSearchSerializer(products_results_start, many=True)
+
+
+        training_serializer_contain = TrainingSearchSerializer(trainings_results_contain, many=True)
+        product_serializer_contain = ProductSearchSerializer(products_results_contain, many=True)
+
+        result_start = training_serializer_start.data + product_serializer_start.data
+        result_contain = training_serializer_contain.data + product_serializer_contain.data
+        shuffle(result_start)
+        shuffle(result_contain)
+
+        all_results = result_start + result_contain
+
+        # Return the mixed results as a response
+        return Response(all_results, status=status.HTTP_200_OK)
 
 
 class TrainingAllListView(GenericsAllowAnyAPIView):
