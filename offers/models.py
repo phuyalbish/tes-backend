@@ -1,7 +1,24 @@
 from django.db import models
 from django.utils import timezone
 from utils.save_image import save_to_offer_media
-from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManager, TrainingOfferManager
+from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManager, TrainingOfferManager,AllOfferDisplayManager,  HomeOfferDisplayManager, ProductOfferDisplayManager, TrainingOfferDisplayManager
+
+
+class OfferDisplay(models.Model):
+    shown_in_home_page  = models.BooleanField(default=True)
+    shown_in_product_page  = models.BooleanField(default=False)
+    shown_in_training_page  = models.BooleanField(default=False)
+    display = models.BooleanField(default=True)
+
+    objects = AllOfferDisplayManager()
+    home = HomeOfferDisplayManager()
+    product = ProductOfferDisplayManager()
+    training = TrainingOfferDisplayManager()
+    class Meta:
+        db_table = "offer_display"
+
+    def __str__(self):
+        return f"{self.id}: {self.display}"
     
 
 class Offers(models.Model):
