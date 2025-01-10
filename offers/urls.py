@@ -17,4 +17,5 @@ urlpatterns = [
     path("offer/training/<int:offer_id>/", OfferTrainingView.as_view(), name='offers-training'),
     path("offer/product/<int:offer_id>/", OfferProductView.as_view(), name='offers-product'),
 
+
 ]

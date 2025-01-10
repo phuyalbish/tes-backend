@@ -2,7 +2,7 @@ from django.db import models
 from django.utils import timezone
 from utils.save_image import save_to_offer_media
 from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManager, TrainingOfferManager
-
+    
 
 class Offers(models.Model):
     LINK_CHOICES = (

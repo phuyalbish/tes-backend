@@ -2,7 +2,7 @@ from rest_framework import filters
 from rest_framework.response import Response
 from offers.serializers import OfferSerializer
 from offers.models import Offers
-from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
+from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView
 
 class OfferDetailView(AllowAnyAPIView):
     def get(self, request, offer_id):
@@ -43,3 +43,4 @@ class OfferProductListView(GenericsAllowAnyAPIView):
     search_fields = ('name')
     def get_queryset(self):
         return Offers.product.all()
+

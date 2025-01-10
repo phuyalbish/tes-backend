@@ -21,3 +21,4 @@ class OfferCreateView(AuthenticatedAPIView):
             else:
                 return Response(serializer.errors, status=422)
             
+

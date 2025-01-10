@@ -18,3 +18,4 @@ class HomeOfferManager(models.Manager):
 class ProductOfferManager(models.Manager):
     def get_queryset(self):
         return super().get_queryset().filter(shown_in_product_page=True)
+    
