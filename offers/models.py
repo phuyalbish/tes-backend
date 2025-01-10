@@ -1,25 +1,10 @@
 from django.db import models
 from django.utils import timezone
+
 from utils.save_image import save_to_offer_media
-from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManager, TrainingOfferManager,AllOfferDisplayManager,  HomeOfferDisplayManager, ProductOfferDisplayManager, TrainingOfferDisplayManager
+from utils.generate_random_number import generate_random_with_timestamp
+from offers.manager import AllOfferManager, HomeOfferManager, ProductOfferManager, TrainingOfferManager
 
-
-class OfferDisplay(models.Model):
-    shown_in_home_page  = models.BooleanField(default=True)
-    shown_in_product_page  = models.BooleanField(default=False)
-    shown_in_training_page  = models.BooleanField(default=False)
-    display = models.BooleanField(default=True)
-
-    objects = AllOfferDisplayManager()
-    home = HomeOfferDisplayManager()
-    product = ProductOfferDisplayManager()
-    training = TrainingOfferDisplayManager()
-    class Meta:
-        db_table = "offer_display"
-
-    def __str__(self):
-        return f"{self.id}: {self.display}"
-    
 
 class Offers(models.Model):
     LINK_CHOICES = (
@@ -35,7 +20,7 @@ class Offers(models.Model):
     shown_in_training_page  = models.BooleanField(default=False)
     background_color = models.CharField(max_length=20, default="#FFFFFF")
     font_color = models.CharField(max_length=20, default="#000000"),
-    
+    display_id = models.BigIntegerField(default=generate_random_with_timestamp)
     link_style  = models.CharField(max_length=20, default="Route", choices=LINK_CHOICES)
     button_text = models.CharField(max_length=25, blank=False, null=False)
     button_link = models.CharField(max_length=200, blank=False, null=False)
