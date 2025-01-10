@@ -5,7 +5,7 @@ from offers.views.get import OfferAllListView, OfferDetailView, OfferHomeListVie
 from offers.views.delete import OfferDeleteView
 from offers.views.hide import OfferHomeView, OfferTrainingView,  OfferProductView, OfferDisplayView
 urlpatterns = [
-    path("offer/", OfferAllListView.as_view(), name='offers-list'),
+    path("offer/all/", OfferAllListView.as_view(), name='offers-list'),
     path("offer/home/", OfferHomeListView.as_view(), name='offers-home-list'),
     path("offer/training/", OfferTrainingListView.as_view(), name='offers-home-list'),
     path("offer/product/", OfferProductListView.as_view(), name='offers-home-list'),
