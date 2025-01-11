@@ -1,8 +1,8 @@
-from rest_framework import filters
+from rest_framework import filters, status
 from rest_framework.response import Response
 from offers.serializers import OfferSerializer
 from offers.models import Offers
-from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
+from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView
 
 class OfferDetailView(AllowAnyAPIView):
     def get(self, request, offer_id):
@@ -21,18 +21,26 @@ class OfferAllListView(GenericsAllowAnyAPIView):
         return Offers.objects.all()
     
           
-class OfferShownListView(GenericsAllowAnyAPIView):
+class OfferHomeListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
     search_fields = ('name')
     def get_queryset(self):
-        return Offers.shown.all()
+        return Offers.home.all()
     
 
-class OfferHiddenListView(GenericsAuthenticatedAPIView):
+class OfferTrainingListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
     search_fields = ('name')
     def get_queryset(self):
-        return Offers.hidden.all()
+        return Offers.training.all()
     
+
+class OfferProductListView(GenericsAllowAnyAPIView):
+    serializer_class = OfferSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Offers.product.all()
+
