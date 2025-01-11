@@ -35,6 +35,7 @@ class Products(models.Model):
     price = models.IntegerField(blank=False, null=False)
     stock = models.IntegerField(default=1)
     description = models.CharField(max_length=500, blank=False, null=False) 
+    sales = models.IntegerField(default=0)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES)
     category = models.ForeignKey(Categories, on_delete=models.SET_NULL, null=True, related_name="product_categories")
     main_img = models.ImageField(upload_to=save_to_product_media, null=True, blank=True, default='/default/default_image.png')

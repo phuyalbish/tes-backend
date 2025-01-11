@@ -1,7 +1,7 @@
 from django.urls import path
 from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView, TrainingFAQCreateView
 from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView, TrainingFAQUpdateView
-from trainings.views.get import SearchListView, TrainingAllListView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
+from trainings.views.get import SearchListView, TrainingAllListView, TrainingIDView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
 from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView, TrainingFAQDeleteView
 
 from trainings.views.hide import TrainingHideView
@@ -16,6 +16,7 @@ urlpatterns = [
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
     path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
+    path("training/id/<slug:training_slug>/", TrainingIDView.as_view(), name='trainings-detail'),
 
 
     path("training/create/", TrainingCreateView.as_view(), name='trainings-create-1'),

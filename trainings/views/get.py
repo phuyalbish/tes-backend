@@ -21,6 +21,17 @@ class TrainingDetailView(AllowAnyAPIView):
             return Response({"detail" : "No Training Found"}, status=404)
         return Response(serializer.data)
 
+
+class TrainingIDView(AllowAnyAPIView):
+    def get(self, request, training_slug):
+        try:
+            data = Trainings.objects.get(slug=training_slug)
+            serializer = TrainingSerializer(data, many=False)
+        except:
+            return Response({"detail" : "No Training Found"}, status=404)
+        return Response(serializer.data["id"])
+
+
 class SearchListView(APIView):
     
     def get(self, request, search_name):
