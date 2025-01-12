@@ -26,6 +26,40 @@ class ProductUpdateView(AuthenticatedAPIView):
                 return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
+class ProductSalesIncreaseView(AuthenticatedAPIView):
+    def patch(self, request, product_id):
+        try:
+            product = Products.objects.get(id=product_id)
+        except Products.DoesNotExist:
+            return Response({"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND)
+        data = {
+            "modified_by" :request.user.id,
+            "sales": product.sales + 1
+        }
+        serializer = ProductSerializer(instance=product, data=data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+class ProductSalesDecreaseView(AuthenticatedAPIView):
+    def patch(self, request, product_id):
+        try:
+            product = Products.objects.get(id=product_id)
+        except Products.DoesNotExist:
+            return Response({"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND)
+        if product.sales > 0:
+            data = {
+                "modified_by" :request.user.id,
+                "sales": product.sales - 1
+            }
+            serializer = ProductSerializer(instance=product, data=data, partial=True)
+            if serializer.is_valid():
+                serializer.save()
+                return Response(serializer.data, status=status.HTTP_200_OK)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"msg":"Product has 0 sales"}, status=status.HTTP_200_OK)
+    
 
 class ProductSpecificationUpdateView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
