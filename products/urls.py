@@ -1,7 +1,7 @@
 from django.urls import path
 from products.views.create import ProductCreateView, CategoryCreateView, ProductSpecificationCreateView, ProductImageCreateView
-from products.views.edit import ProductUpdateView, CategoryUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView
-from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryDetailView, CategoryAllListView, ProductSpecificationListView, ProductImageListView, ProductSimilarCategoryListView
+from products.views.edit import ProductUpdateView, CategoryUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView, ProductSalesDecreaseView, ProductSalesIncreaseView
+from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryDetailView, CategoryAllListView, ProductSpecificationListView, ProductImageListView, ProductSimilarCategoryListView, ProductMostSellingListView
 from products.views.delete import ProductDeleteView, CategoryDeleteView, ProductSpecificationDeleteView, ProductImageDeleteView
 from products.views.hide import ProductHideView
 from products.views.show import ProductShowView
@@ -15,6 +15,12 @@ urlpatterns = [
     path("product/hide/<int:product_id>/", ProductHideView.as_view(), name='products-hide'),
     path("product/show/<int:product_id>/", ProductShowView.as_view(), name='products-show'),
 
+
+
+    path("product/increase/<int:product_id>/", ProductSalesIncreaseView.as_view(), name='products-increase'),
+    path("product/decrease/<int:product_id>/", ProductSalesDecreaseView.as_view(), name='products-decrease'),
+
+    path("product/most-selling/", ProductMostSellingListView.as_view(), name='products-most-selling-list'),
 
     path("category/", CategoryAllListView.as_view(), name='category-list'),
     path("category/create/", CategoryCreateView.as_view(), name='category-create'),
