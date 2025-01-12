@@ -80,6 +80,19 @@ class SearchListView(APIView):
         # Return the mixed results as a response
         return Response(all_results, status=status.HTTP_200_OK)
 
+class UpcomingTrainingView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+            now = timezone.now()
+            return Trainings.objects.filter(start_date__gt=now)
+    # def get(self, request):
+    #     try:
+    #         serializer = TrainingSerializer(data, many=True)
+    #     except Exception as e:
+    #         print(e)
+    #         return Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    #     return Response(data=serializer.data, status=status.HTTP_200_OK)
+
 
 class TrainingAllListView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer
