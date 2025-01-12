@@ -15,12 +15,10 @@ urlpatterns = [
     path("training/upcoming/", UpcomingTrainingView.as_view(), name="upcoming-trainings"),
     path("training/all/", TrainingAllListView.as_view(), name='trainings-all-list'),
     path("training/hidden/", TrainingHiddenListView.as_view(), name='trainings-hidden-list'),
+
     
     path("training/create/", TrainingCreateView.as_view(), name='trainings-create-1'),
     
-    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
-    path("training/id/<slug:training_slug>/", TrainingIDView.as_view(), name='trainings-detail'),
-
 
 
     path("training/update/<int:training_id>/", TrainingUpdateView.as_view(), name='trainings-update'),
@@ -31,26 +29,33 @@ urlpatterns = [
 
 
 
-    path("training/image/<slug:training_slug>/", TrainingImageListView.as_view(), name='training-image-list'),
     path("training/image/create/<int:training_id>/", TrainingImageCreateView.as_view(), name='training-image-create'),
     path("training/image/update/<int:training_image_id>/", TrainingImageUpdateView.as_view(), name='training-image-update'),
     path("training/image/delete/<int:training_image_id>/", TrainingImageDeleteView.as_view(), name='training-image-delete'),
 
 
 
-    path("training/faq/<slug:training_slug>/", TrainingFAQListView.as_view(), name='training-faq-list'),
     path("training/faq/create/<int:training_id>/", TrainingFAQCreateView.as_view(), name='training-faq-create'),
     path("training/faq/update/<int:training_faq_id>/", TrainingFAQUpdateView.as_view(), name='training-faq-update'),
     path("training/faq/delete/<int:training_faq_id>/", TrainingFAQDeleteView.as_view(), name='training-faq-delete'),
 
 
 
-    path("training/syllabus/<slug:training_slug>/", TrainingSyllabusListView.as_view(), name='training-syllabus-list'),
     path("training/syllabus/create/<int:training_id>/", TrainingSyllabusCreateView.as_view(), name='trainingsyllabus-create'),
     path("training/syllabus/update/<int:syllabus_id>/", TrainingSyllabusUpdateView.as_view(), name='training-syllabus-update'),
     path("training/syllabus/delete/<int:syllabus_id>/", TrainingSyllabusDeleteView.as_view(), name='training-syllabus-delete'),
 
 
+    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
+    path("training/id/<slug:training_slug>/", TrainingIDView.as_view(), name='trainings-detail'),
+
+  
+  
+    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
+    path("training/id/<slug:training_slug>/", TrainingIDView.as_view(), name='trainings-detail'),
+    path("training/image/<slug:training_slug>/", TrainingImageListView.as_view(), name='training-image-list'),
+    path("training/faq/<slug:training_slug>/", TrainingFAQListView.as_view(), name='training-faq-list'),
+    path("training/syllabus/<slug:training_slug>/", TrainingSyllabusListView.as_view(), name='training-syllabus-list'),
     path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
 

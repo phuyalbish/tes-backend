@@ -50,6 +50,14 @@ class ProductAllListView(GenericsAllowAnyAPIView):
         return Products.objects.all()
     
           
+class ProductMostSellingListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Products.objects.all().order_by('-sales')[:5]
+
+          
 class ProductShownListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
     filter_backends = (filters.SearchFilter,)
