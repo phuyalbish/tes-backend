@@ -1,12 +1,15 @@
 from django.urls import path
 from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView, TrainingFAQCreateView
 from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView, TrainingFAQUpdateView
-from trainings.views.get import TrainingFilterLevelView, UpcomingTrainingView, SearchListView, TrainingAllListView, TrainingIDView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
+from trainings.views.get import TrainingLevelView, TrainingFilterLevelView, UpcomingTrainingView, SearchListView, TrainingAllListView, TrainingIDView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
 from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView, TrainingFAQDeleteView
 
 from trainings.views.hide import TrainingHideView
 from trainings.views.show import TrainingShowView
 urlpatterns = [
+
+    path('training/levels/', TrainingLevelView.as_view(), name='training-level'),
+    path('training/filter/level/', TrainingFilterLevelView.as_view(), name="training-filter-by-view"),
     
     path("search/<str:search_name>/", SearchListView.as_view(), name='trainings-list'),
 
@@ -58,7 +61,7 @@ urlpatterns = [
     path("training/syllabus/<slug:training_slug>/", TrainingSyllabusListView.as_view(), name='training-syllabus-list'),
     path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
-    path('training/filter/level/', TrainingFilterLevelView.as_view(), name="training-filter-by-view"),
+   
 
     
     
