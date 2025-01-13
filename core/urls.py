@@ -23,6 +23,7 @@ urlpatterns = [
     path('api/', include('faqs.urls')),
     path('api/', include('features.urls')),
     path('api/', include('survey.urls')),
+    path('api/', include('inquiry.urls')),
 ]
 
 if settings.DEBUG:
