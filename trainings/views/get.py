@@ -92,8 +92,7 @@ class TrainingFilterLevelView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer
     def get_queryset(self):
         level = self.request.query_params.get('levels', None)
-        level = level.split(',')
-        print(level)
+        level = [level.strip() for level in level.split(',')]
         if level:
             return Trainings.objects.filter(level__in=level)
         return Trainings.objects.all()
