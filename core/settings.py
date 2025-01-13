@@ -75,6 +75,7 @@ INSTALLED_APPS = [
     'certifications',
     'faqs',
     'features',
+    'inquiry',
 ]
 
 MIDDLEWARE = [

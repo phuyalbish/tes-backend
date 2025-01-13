@@ -10,11 +10,15 @@ from django.conf import settings
 
 # Create your views here.
 
+def mailer(subject, message, to):
+    send_mail(subject, message, settings.EMAIL_HOST_USER, [to])
+    # send_mail("TES Consultation Email Acknowledgement", "", settings.EMAIL_HOST_USER, [to])
+    pass
+
 class SendContactAcknowledgedMail(AllowAnyAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
 
     def post(self, request):
         print(request.data)
         to = request.data["email"]
-        send_mail("TES Consultation Email Acknowledgement", "", settings.EMAIL_HOST_USER, [to])
         return Response({"messge": "mail sent"}, status.HTTP_200_OK)
