@@ -33,6 +33,7 @@ class Products(models.Model):
     name = models.CharField(max_length=100, blank=False, null=False)
     slug = models.SlugField(unique=True, null=False, blank=True)
     price = models.IntegerField(blank=False, null=False)
+    discount_percent = models.IntegerField(blank=False, default=0, null=False)
     stock = models.IntegerField(default=1)
     description = models.CharField(max_length=500, blank=False, null=False) 
     sales = models.IntegerField(default=0)
