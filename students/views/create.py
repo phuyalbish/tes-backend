@@ -31,7 +31,7 @@ class StudentCreateRegisterView(AllowAnyAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
     def post(self, request):
         try:
-            Students.objects.get(email=request.data['email'], phone=request.data['phone'])
+            Students.objects.get(email=request.data['email'])
             return Response("Email  already used.", status=status.HTTP_400_BAD_REQUEST)
         except:
             try:
@@ -53,6 +53,6 @@ class StudentCreateRegisterView(AllowAnyAPIView):
                 serializer = StudentSerializer(data=request.data)
                 if serializer.is_valid():
                     serializer.save()
-                    return Response(serializer.data)
+                    return Response("Registered Successfully")
                 else:
                     return Response(serializer.errors, status=422)

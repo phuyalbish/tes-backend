@@ -29,4 +29,4 @@ class SendVerifiedAcknowledgedMail(AllowAnyAPIView):
         print(request.data)
         to = request.data["email"]
         send_mail("TES Course Registration Verified", "", settings.EMAIL_HOST_USER, [to])
-        return Response({"messge": "mail sent"}, status.HTTP_200_OK)
+        return Response("Mail sent to your Email", status.HTTP_200_OK)
