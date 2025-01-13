@@ -12,7 +12,6 @@ from django.conf import settings
 
 def mailer(subject, message, to):
     send_mail(subject, message, settings.EMAIL_HOST_USER, [to])
-    # send_mail("TES Consultation Email Acknowledgement", "", settings.EMAIL_HOST_USER, [to])
     pass
 
 class SendContactAcknowledgedMail(AllowAnyAPIView):

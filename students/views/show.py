@@ -5,6 +5,7 @@ from students.models import Students
 from core.permissions import  AuthenticatedAPIView
 
 
+from mail.views import mailer
 
 class StudentShowView(AuthenticatedAPIView):
     def patch(self, request, student_id):
@@ -37,6 +38,8 @@ class StudentVerificationView(AuthenticatedAPIView):
         }
         serializer = StudentSerializer(instance=student, data=data, partial=True)
         if serializer.is_valid():
+
+            mailer("TES Course Registration Verified", "Thank You for the verification", student["email"]) 
             serializer.save()
             return Response(serializer.data, status=status.HTTP_200_OK)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

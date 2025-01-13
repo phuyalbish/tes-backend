@@ -5,7 +5,6 @@ from students.views.get import StudentAllListView, StudentDetailView, StudentHid
 from students.views.delete import StudentDeleteView
 from students.views.hide import StudentHideView, StudentRemoveVerificationView
 from students.views.show import StudentShowView, StudentVerificationView
-from students.views.send_mail import SendRegisterAcknowledgedMail, SendVerifiedAcknowledgedMail
 urlpatterns = [
     path("student/", StudentShownListView.as_view(), name='students-list'),
     path("student/all/", StudentAllListView.as_view(), name='students-all-list'),
@@ -20,9 +19,6 @@ urlpatterns = [
     path("student/hide/<int:student_id>/", StudentHideView.as_view(), name='students-hide'),
     path("student/show/<int:student_id>/", StudentShowView.as_view(), name='students-show'),
     path("student/verify/<int:student_id>/", StudentVerificationView.as_view(), name='students-verify'),
-    path("student/remove/verification/<int:student_id>/", StudentRemoveVerificationView.as_view(), name='students-remove-verification'),
-
-    path('student/register/acknowledged/', SendRegisterAcknowledgedMail.as_view(), name="register-ack"),
-    path('student/register/verified/acknowledged/', SendVerifiedAcknowledgedMail.as_view(), name="verified-ack"),
+    path("student/remove/verification/<int:student_id>/", StudentRemoveVerificationView.as_view(), name='students-remove-verification')
 
 ]

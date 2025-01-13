@@ -5,6 +5,8 @@ from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 from students.models import Students
 from core.permissions import  AuthenticatedAPIView, AllowAnyAPIView
 
+from mail.views import mailer
+
 class StudentCreateView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
     def post(self, request):
@@ -52,6 +54,8 @@ class StudentCreateRegisterView(AllowAnyAPIView):
                 request.data["modified_by"] = request.user.id
                 serializer = StudentSerializer(data=request.data)
                 if serializer.is_valid():
+
+                    mailer("TES Course Registration Completed.", "Please wait for the verification", request.data["email"]) 
                     serializer.save()
                     return Response("Registered Successfully")
                 else:
