@@ -1,7 +1,7 @@
 from django.urls import path
 from trainings.views.create import TrainingCreateView, TrainingImageCreateView, TrainingSyllabusCreateView, TrainingFAQCreateView
 from trainings.views.edit import TrainingUpdateView, TrainingImageUpdateView, TrainingSyllabusUpdateView, TrainingFAQUpdateView
-from trainings.views.get import UpcomingTrainingView, SearchListView, TrainingAllListView, TrainingIDView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
+from trainings.views.get import TrainingFilterLevelView, UpcomingTrainingView, SearchListView, TrainingAllListView, TrainingIDView, TrainingDetailView, TrainingHiddenListView, TrainingShownListView, TrainingImageListView, TrainingSyllabusListView, TrainingSimilarLevelListView, TrainingFAQListView
 from trainings.views.delete import TrainingDeleteView, TrainingImageDeleteView,  TrainingSyllabusDeleteView, TrainingFAQDeleteView
 
 from trainings.views.hide import TrainingHideView
@@ -58,6 +58,18 @@ urlpatterns = [
     path("training/syllabus/<slug:training_slug>/", TrainingSyllabusListView.as_view(), name='training-syllabus-list'),
     path("training/similar/<slug:training_slug>/", TrainingSimilarLevelListView.as_view(), name='trainings-similar-list-by-level'),
 
+    path('training/filter/level/', TrainingFilterLevelView.as_view(), name="training-filter-by-view"),
 
+    
+    
+    
+    # The issue here due to URL pattern matching order in Django. Django evaluates URL patterns from top to bottom,
+    # and the first pattern that matches the incoming request is executed.
+    # If a more generic pattern (e.g., path("training/<slug:training_slug>/")) appears before a more specific one 
+    # (e.g., path('training/filter_by_level/')), the generic pattern will match first, 
+    # preventing the specific one from being accessed.
+    
+    path("training/<slug:training_slug>/", TrainingDetailView.as_view(), name='trainings-detail'),
+    path("training/id/<slug:training_slug>/", TrainingIDView.as_view(), name='trainings-detail'),
 
 ]

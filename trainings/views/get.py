@@ -80,6 +80,24 @@ class SearchListView(APIView):
         # Return the mixed results as a response
         return Response(all_results, status=status.HTTP_200_OK)
 
+class UpcomingTrainingView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+            now = timezone.now()
+            return Trainings.objects.filter(start_date__gt=now)
+
+
+
+class TrainingFilterLevelView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+        level = self.request.query_params.get('levels', None)
+        level = [level.strip() for level in level.split(',')]
+        if level:
+            return Trainings.objects.filter(level__in=level)
+        return Trainings.objects.all()
+
+
 
 class TrainingAllListView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer
