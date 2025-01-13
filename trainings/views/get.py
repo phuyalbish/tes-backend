@@ -85,13 +85,19 @@ class UpcomingTrainingView(GenericsAllowAnyAPIView):
     def get_queryset(self):
             now = timezone.now()
             return Trainings.objects.filter(start_date__gt=now)
-    # def get(self, request):
-    #     try:
-    #         serializer = TrainingSerializer(data, many=True)
-    #     except Exception as e:
-    #         print(e)
-    #         return Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-    #     return Response(data=serializer.data, status=status.HTTP_200_OK)
+
+
+
+class TrainingFilterLevelView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+        level = self.request.query_params.get('levels', None)
+        level = level.split(',')
+        print(level)
+        if level:
+            return Trainings.objects.filter(level__in=level)
+        return Trainings.objects.all()
+
 
 
 class TrainingAllListView(GenericsAllowAnyAPIView):
