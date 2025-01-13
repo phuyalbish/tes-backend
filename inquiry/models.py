@@ -11,4 +11,4 @@ class Inquiry(models.Model):
         return f"{self.id}: {self.email}"
 
     class Meta:
-        db_tables = "inquiries"
+        db_table = "inquiries"
