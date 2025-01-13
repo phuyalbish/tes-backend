@@ -36,3 +36,21 @@ class StudentHiddenListView(GenericsAuthenticatedAPIView):
     def get_queryset(self):
         return Students.hidden.all()
     
+
+
+class StudentVerifiedListView(GenericsAuthenticatedAPIView):
+    serializer_class = StudentSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Students.verified.all()
+    
+
+
+
+class StudentNotVerifiedListView(GenericsAuthenticatedAPIView):
+    serializer_class = StudentSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Students.not_verified.all()

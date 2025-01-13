@@ -13,3 +13,11 @@ class HiddenStudentManager(models.Manager):
 class ShownStudentManager(models.Manager):
     def get_queryset(self):
         return super().get_queryset().filter(is_hidden=False)
+
+class VerifiedStudentManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(is_verified=True)
+
+class NotVerifiedStudentManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(is_verified=True)
