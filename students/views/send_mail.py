@@ -16,7 +16,9 @@ from django.conf import settings
 class SendRegisterAcknowledgedMail(AllowAnyAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
     def post(self, request):
-        print(request.data)
+        print("######################")
+        print(request.data["email"])
+        print("######################")
         to = request.data["email"]
         send_mail("TES Course Registration Completed. Please wait for the verification", "", settings.EMAIL_HOST_USER, [to])
         return Response({"messge": "mail sent"}, status.HTTP_200_OK)
@@ -26,7 +28,9 @@ class SendVerifiedAcknowledgedMail(AllowAnyAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
 
     def post(self, request):
-        print(request.data)
+        print("######################")
+        print(request.data["email"])
+        print("######################")
         to = request.data["email"]
         send_mail("TES Course Registration Verified", "", settings.EMAIL_HOST_USER, [to])
         return Response("Mail sent to your Email", status.HTTP_200_OK)
