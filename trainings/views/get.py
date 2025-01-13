@@ -86,7 +86,10 @@ class UpcomingTrainingView(GenericsAllowAnyAPIView):
             now = timezone.now()
             return Trainings.objects.filter(start_date__gt=now)
 
-
+class TrainingLevelView(AllowAnyAPIView):
+    def get(self, request):
+        return Response(Trainings.get_levels().keys(), status=status.HTTP_200_OK)
+    # pass
 
 class TrainingFilterLevelView(GenericsAllowAnyAPIView):
     serializer_class = TrainingSerializer

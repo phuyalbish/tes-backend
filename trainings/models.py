@@ -48,6 +48,11 @@ class Trainings(models.Model):
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
+
+    @classmethod
+    def get_levels(self):   
+        return dict(self.LEVEL_CHOICES)
+
    
 class TrainingImages(models.Model):
     training = models.ForeignKey(Trainings, on_delete=models.CASCADE, related_name="training_images")
