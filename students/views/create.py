@@ -3,21 +3,56 @@ from rest_framework.response import Response
 from students.serializers import StudentSerializer
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 from students.models import Students
-from core.permissions import  AuthenticatedAPIView
+from core.permissions import  AuthenticatedAPIView, AllowAnyAPIView
 
 class StudentCreateView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
     def post(self, request):
         try:
-            Students.objects.get(name=request.data['name'])
-            return Response("Student name already used.", status=status.HTTP_400_BAD_REQUEST)
+            Students.objects.get(email=request.data['email'], phone=request.data['phone'])
+            return Response("Email  already used.", status=status.HTTP_400_BAD_REQUEST)
         except:
-            request.data["created_by"] = request.user.id
-            request.data["modified_by"] = request.user.id
-            serializer = StudentSerializer(data=request.data)
-            if serializer.is_valid():
-                serializer.save()
-                return Response(serializer.data)
-            else:
-                return Response(serializer.errors, status=422)
+            try:
+                Students.objects.get(phone=request.data['phone'])
+                return Response("Phone number already used.", status=status.HTTP_400_BAD_REQUEST)
+            except:
+                request.data["created_by"] = request.user.id
+                request.data["modified_by"] = request.user.id
+                serializer = StudentSerializer(data=request.data)
+                if serializer.is_valid():
+                    serializer.save()
+                    return Response(serializer.data)
+                else:
+                    return Response(serializer.errors, status=422)
             
+
+
+class StudentCreateRegisterView(AllowAnyAPIView):
+    parser_classes = (JSONParser, MultiPartParser, FormParser)
+    def post(self, request):
+        try:
+            Students.objects.get(email=request.data['email'], phone=request.data['phone'])
+            return Response("Email  already used.", status=status.HTTP_400_BAD_REQUEST)
+        except:
+            try:
+                Students.objects.get(phone=request.data['phone'])
+                return Response("Phone number already used.", status=status.HTTP_400_BAD_REQUEST)
+            except:
+                
+                request.data["is_verified"] = False
+                request.data["is_hidden"] = True
+                request.data["testimonial_heading"] = ""
+                request.data["testimonial_body"] = ""
+                request.data["bio"] = ""
+                request.data["education"] = ""
+                request.data["qualifications"] = ""
+                request.data["testimonial_body"] = ""
+                
+                request.data["created_by"] = request.user.id
+                request.data["modified_by"] = request.user.id
+                serializer = StudentSerializer(data=request.data)
+                if serializer.is_valid():
+                    serializer.save()
+                    return Response(serializer.data)
+                else:
+                    return Response(serializer.errors, status=422)

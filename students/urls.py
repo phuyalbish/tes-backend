@@ -1,5 +1,5 @@
 from django.urls import path
-from students.views.create import StudentCreateView
+from students.views.create import StudentCreateView,  StudentCreateRegisterView
 from students.views.edit import StudentUpdateView
 from students.views.get import StudentAllListView, StudentDetailView, StudentHiddenListView, StudentShownListView, StudentVerifiedListView, StudentNotVerifiedListView
 from students.views.delete import StudentDeleteView
@@ -14,6 +14,7 @@ urlpatterns = [
     path("student/verified/", StudentVerifiedListView.as_view(), name='students-verified-list'),
     path("student/<int:student_id>/", StudentDetailView.as_view(), name='students-detail'),
     path("student/create/", StudentCreateView.as_view(), name='students-create'),
+    path("student/create/register/", StudentCreateRegisterView.as_view(), name='students-create-register'),
     path("student/update/<int:student_id>/", StudentUpdateView.as_view(), name='students-update'),
     path("student/delete/<int:student_id>/", StudentDeleteView.as_view(), name='students-delete'),
     path("student/hide/<int:student_id>/", StudentHideView.as_view(), name='students-hide'),
