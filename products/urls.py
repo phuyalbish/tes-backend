@@ -1,7 +1,7 @@
 from django.urls import path
 from products.views.create import ProductCreateView, CategoryCreateView, BrandCreateView, ProductSpecificationCreateView, ProductImageCreateView
 from products.views.edit import ProductUpdateView, CategoryUpdateView, BrandUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView, ProductSalesDecreaseView, ProductSalesIncreaseView
-from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryAllListView, BrandAllListView, CategoryDetailView, BrandDetailView, ProductSpecificationListView, ProductImageListView, ProductSimilarListView, ProductMostSellingListView, ProductDiscountedListView
+from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryAllListView, BrandAllListView, CategoryDetailView, BrandDetailView, ProductSpecificationListView, ProductImageListView, ProductSimilarListView, ProductMostSellingListView, ProductDiscountedListView, MostProductCategoryListView, MostProductBrandListView
 from products.views.delete import ProductDeleteView, CategoryDeleteView, BrandDeleteView, ProductSpecificationDeleteView, ProductImageDeleteView
 from products.views.hide import ProductHideView
 from products.views.show import ProductShowView
@@ -20,6 +20,8 @@ urlpatterns = [
     path("product/increase/<int:product_id>/", ProductSalesIncreaseView.as_view(), name='products-increase'),
     path("product/decrease/<int:product_id>/", ProductSalesDecreaseView.as_view(), name='products-decrease'),
 
+
+
     path("product/most-selling/", ProductMostSellingListView.as_view(), name='products-most-selling-list'),
     path("product/discounted/", ProductDiscountedListView.as_view(), name='products-discounted-list'),
 
@@ -32,12 +34,14 @@ urlpatterns = [
 
 
 
+    path("category/most-product/", MostProductCategoryListView.as_view(), name='products-most-selling-list'),
 
     path("brand/", BrandAllListView.as_view(), name='brand-list'),
     path("brand/create/", BrandCreateView.as_view(), name='brand-create'),
     path("brand/update/<int:brand_id>/", BrandUpdateView.as_view(), name='brand-update'),
     path("brand/delete/<int:brand_id>/", BrandDeleteView.as_view(), name='brand-delete'),
 
+    path("brand/most-product/", MostProductBrandListView.as_view(), name='products-most-selling-list'),
 
 
     path("product/specifications/create/<int:product_id>/", ProductSpecificationCreateView.as_view(), name='specification-create'),

@@ -2,6 +2,7 @@ from rest_framework import filters
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.exceptions import NotFound
+from django.db.models import Count
 from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer,  BrandSerializer
 from products.models import Products, Categories, ProductSpecifications, ProductImages, Brands
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
@@ -111,6 +112,22 @@ class BrandAllListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         return Brands.objects.all()
     
+
+class MostProductBrandListView(GenericsAllowAnyAPIView):
+    serializer_class = BrandSerializer
+    def get_queryset(self):
+        return Brands.objects.annotate(
+            total_product=Count('product_brands') 
+        ).order_by('-total_product')[:5]
+
+
+class MostProductCategoryListView(GenericsAllowAnyAPIView):
+    serializer_class = CategorySerializer
+
+    def get_queryset(self):
+        return Categories.objects.annotate(
+            total_product=Count('product_categories') 
+        ).order_by('-total_product')[:5]
 
 class ProductSimilarListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
