@@ -2,8 +2,8 @@ from rest_framework import filters
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.exceptions import NotFound
-from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer
-from products.models import Products, Categories, ProductSpecifications, ProductImages
+from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer,  BrandSerializer
+from products.models import Products, Categories, ProductSpecifications, ProductImages, Brands
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class ProductDetailView(AllowAnyAPIView):
@@ -52,12 +52,15 @@ class ProductAllListView(GenericsAllowAnyAPIView):
           
 class ProductMostSellingListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
-    filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
     def get_queryset(self):
         return Products.objects.all().order_by('-sales')[:5]
 
-          
+
+class ProductDiscountedListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductSerializer
+    def get_queryset(self):
+        return Products.objects.all().order_by('-discount_percent')[:5]
+    
 class ProductShownListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
     filter_backends = (filters.SearchFilter,)
@@ -75,9 +78,9 @@ class ProductHiddenListView(GenericsAuthenticatedAPIView):
     
 
 class CategoryDetailView(AllowAnyAPIView):
-    def get(self, request, category_slug):
+    def get(self, request, category_id):
         try:
-            data = Categories.objects.get(slug=category_slug)
+            data = Categories.objects.get(pk=category_id)
             serializer = CategorySerializer(data, many=False)
         except:
             return Response({"detail" : "No Category Found"}, status=404)
@@ -92,7 +95,24 @@ class CategoryAllListView(GenericsAllowAnyAPIView):
     
 
 
-class ProductSimilarCategoryListView(GenericsAllowAnyAPIView):
+class BrandDetailView(AllowAnyAPIView):
+    def get(self, request, brand_id):
+        try:
+            data = Brands.objects.get(pk=brand_id)
+            serializer = BrandSerializer(data, many=False)
+        except:
+            return Response({"detail" : "No Brand Found"}, status=404)
+        return Response(serializer.data)
+          
+class BrandAllListView(GenericsAllowAnyAPIView):
+    serializer_class = BrandSerializer
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('name')
+    def get_queryset(self):
+        return Brands.objects.all()
+    
+
+class ProductSimilarListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
     def get_queryset(self):
         product_slug = self.kwargs.get('product_slug')
@@ -102,7 +122,9 @@ class ProductSimilarCategoryListView(GenericsAllowAnyAPIView):
             return NotFound({"detail" : "No Product Found"})
         return (
             Products.objects
-            .filter(category=search_product.category)
+            .filter(
+                category=search_product.category, 
+                brand=search_product.brand)
             .exclude(pk=search_product.pk)
             .order_by('-created_at')[:4]
         )

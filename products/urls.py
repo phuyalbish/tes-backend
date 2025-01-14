@@ -1,8 +1,8 @@
 from django.urls import path
-from products.views.create import ProductCreateView, CategoryCreateView, ProductSpecificationCreateView, ProductImageCreateView
-from products.views.edit import ProductUpdateView, CategoryUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView, ProductSalesDecreaseView, ProductSalesIncreaseView
-from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryDetailView, CategoryAllListView, ProductSpecificationListView, ProductImageListView, ProductSimilarCategoryListView, ProductMostSellingListView
-from products.views.delete import ProductDeleteView, CategoryDeleteView, ProductSpecificationDeleteView, ProductImageDeleteView
+from products.views.create import ProductCreateView, CategoryCreateView, BrandCreateView, ProductSpecificationCreateView, ProductImageCreateView
+from products.views.edit import ProductUpdateView, CategoryUpdateView, BrandUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView, ProductSalesDecreaseView, ProductSalesIncreaseView
+from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryAllListView, BrandAllListView, CategoryDetailView, BrandDetailView, ProductSpecificationListView, ProductImageListView, ProductSimilarListView, ProductMostSellingListView, ProductDiscountedListView
+from products.views.delete import ProductDeleteView, CategoryDeleteView, BrandDeleteView, ProductSpecificationDeleteView, ProductImageDeleteView
 from products.views.hide import ProductHideView
 from products.views.show import ProductShowView
 urlpatterns = [
@@ -21,6 +21,9 @@ urlpatterns = [
     path("product/decrease/<int:product_id>/", ProductSalesDecreaseView.as_view(), name='products-decrease'),
 
     path("product/most-selling/", ProductMostSellingListView.as_view(), name='products-most-selling-list'),
+    path("product/discounted/", ProductDiscountedListView.as_view(), name='products-discounted-list'),
+
+
 
     path("category/", CategoryAllListView.as_view(), name='category-list'),
     path("category/create/", CategoryCreateView.as_view(), name='category-create'),
@@ -29,7 +32,15 @@ urlpatterns = [
 
 
 
-    path("product/specifications/<slug:product_slug>/", ProductSpecificationListView.as_view(), name='specification-list'),
+
+    path("brand/", BrandAllListView.as_view(), name='brand-list'),
+    path("brand/create/", BrandCreateView.as_view(), name='brand-create'),
+    path("brand/update/<int:brand_id>/", BrandUpdateView.as_view(), name='brand-update'),
+    path("brand/delete/<int:brand_id>/", BrandDeleteView.as_view(), name='brand-delete'),
+
+
+
+    path("product/specifications/create/<int:product_id>/", ProductSpecificationCreateView.as_view(), name='specification-create'),
     path("product/specifications/update/<int:product_specification_id>/", ProductSpecificationUpdateView.as_view(), name='specification-update'),
     path("product/specifications/delete/<int:product_specification_id>/", ProductSpecificationDeleteView.as_view(), name='specification-delete'),
 
@@ -40,11 +51,10 @@ urlpatterns = [
     path("product/image/delete/<int:product_image_id>/", ProductImageDeleteView.as_view(), name='product-image-delete'),
 
 
-    path("category/<slug:category_slug>/", CategoryDetailView.as_view(), name='categor-detail'),
-    path("product/specifications/create/<int:product_id>/", ProductSpecificationCreateView.as_view(), name='specification-create'),
-
     path("product/<slug:product_slug>/", ProductDetailView.as_view(), name='products-detail'),
+    path("category/<int:category_id>/", CategoryDetailView.as_view(), name='category-detail'),
+    path("brand/<int:brand_id>/", BrandDetailView.as_view(), name='brand-detail'),
     path("product/image/<slug:product_slug>/", ProductImageListView.as_view(), name='product-image-list'),
-
-    path("product/similar/<slug:product_slug>/", ProductSimilarCategoryListView.as_view(), name='trainings-similar-list-by-level'),
+    path("product/specifications/<slug:product_slug>/", ProductSpecificationListView.as_view(), name='specification-list'),
+    path("product/similar/<slug:product_slug>/", ProductSimilarListView.as_view(), name='trainings-similar-list-by-level'),
 ]
