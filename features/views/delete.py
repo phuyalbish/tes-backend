@@ -2,7 +2,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 
-from features.models import Features, SlideImage
+from features.models import Features, SlideImage, SlideProductImage
 from core.permissions import  AuthenticatedAPIView
 
 class DeleteFeatureView(AuthenticatedAPIView):
@@ -29,3 +29,16 @@ class DeleteSlideImageView(AuthenticatedAPIView):
 
         slideimage.delete()
         return Response({"msg": "SlideImage deleted!"}, status=status.HTTP_204_NO_CONTENT)
+
+
+class DeleteSlideProductImageView(AuthenticatedAPIView):
+    parser_classes = (JSONParser, MultiPartParser, FormParser)
+    
+    def delete(self, request, slideproductimage_id):
+        try:
+            slideimage = SlideImage.objects.get(id=slideproductimage_id)
+        except SlideProductImage.DoesNotExist:
+            return Response({"msg": "Slide Image not found!"}, status=status.HTTP_404_NOT_FOUND)
+
+        slideimage.delete()
+        return Response({"msg": "Slide Image deleted!"}, status=status.HTTP_204_NO_CONTENT)
