@@ -120,7 +120,7 @@ class MostProductBrandListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         return Brands.objects.annotate(
             total_product=Count('product_brands') 
-        ).order_by('-total_product')[:5]
+        ).order_by('-total_product')[:6]
 
 
 class MostProductCategoryListView(GenericsAllowAnyAPIView):
@@ -129,7 +129,7 @@ class MostProductCategoryListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         return Categories.objects.annotate(
             total_product=Count('product_categories') 
-        ).order_by('-total_product')[:5]
+        ).order_by('-total_product')[:6]
 
 class ProductSimilarListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
