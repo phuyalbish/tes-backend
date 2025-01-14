@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Products, Categories, ProductSpecifications, ProductImages
+from .models import Products, Categories, ProductSpecifications, ProductImages, Brands
 
 class CategorySerializer(serializers.ModelSerializer):
 
@@ -10,6 +10,18 @@ class CategorySerializer(serializers.ModelSerializer):
 
     def get_total_product(self, obj):
         return obj.product_categories.count()
+
+
+class BrandSerializer(serializers.ModelSerializer):
+
+    total_product = serializers.SerializerMethodField()
+    class Meta:
+        model = Brands
+        fields = '__all__'
+
+    def get_total_product(self, obj):
+        return obj.product_brands.count()
+    
 
 class ProductSpecificationSerializer(serializers.ModelSerializer):
     class Meta:
@@ -23,7 +35,7 @@ class ProductImageSerializer(serializers.ModelSerializer):
 
 class ProductSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
-    category_slug = serializers.CharField(source='category.slug', read_only=True)
+    brand_name = serializers.CharField(source='brand.name', read_only=True)
     class Meta:
         model = Products
         fields = '__all__'

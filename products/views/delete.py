@@ -1,7 +1,6 @@
 from rest_framework import status
 from rest_framework.response import Response
-from products.models import Products, Categories, ProductImages
-from products.serializers import ProductSpecifications, ProductImageSerializer
+from products.models import Products, Categories, ProductImages, Brands, ProductSpecifications
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 from core.permissions import  AuthenticatedAPIView
 
@@ -49,4 +48,16 @@ class CategoryDeleteView(AuthenticatedAPIView):
             return Response({"msg": "Category not found!"}, status=status.HTTP_404_NOT_FOUND)
 
         category.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response({"msg": "Category Deleted"},status=status.HTTP_204_NO_CONTENT)
+    
+
+class BrandDeleteView(AuthenticatedAPIView):
+    parser_classes = (JSONParser, MultiPartParser, FormParser)
+    def delete(self, request, brand_id):
+        try:
+            brand = Brands.objects.get(id=brand_id)
+        except Brands.DoesNotExist:
+            return Response({"msg": "Brand not found!"}, status=status.HTTP_404_NOT_FOUND)
+
+        brand.delete()
+        return Response({"msg": "Brand Deleted"},status=status.HTTP_204_NO_CONTENT)
