@@ -19,6 +19,7 @@ class Offers(models.Model):
     shown_in_product_page  = models.BooleanField(default=False)
     shown_in_training_page  = models.BooleanField(default=False)
     background_color = models.CharField(max_length=20, default="#FFFFFF")
+    text_color = models.CharField(max_length=20, default="#000000")
     font_color = models.CharField(max_length=20, default="#000000"),
     display_id = models.BigIntegerField(default=generate_random_with_timestamp)
     link_style  = models.CharField(max_length=20, default="Route", choices=LINK_CHOICES)

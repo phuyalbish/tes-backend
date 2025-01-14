@@ -1,0 +1,4001 @@
+[
+  {
+    "model": "trainings.trainings",
+    "pk": 1,
+    "fields": {
+      "name": "Core Level Hardware Repair Training",
+      "description": "The Basic Computer Course is designed for beginners to develop essential computer skills and build a strong foundation in digital literacy. This course covers fundamental topics such as understanding computer hardware and software, using Microsoft Office applications like Word, Excel, and PowerPoint, and navigating the internet safely and efficiently. Participants will also learn typing techniques to improve speed and accuracy, as well as basic troubleshooting to solve common computer issues. Ideal for students, job seekers, and anyone looking to enhance their technological skills, this course provides practical, hands-on training to confidently use computers in daily life and work environments. No prior knowledge is required, making it accessible to all.",
+      "duration": "13.5 hours",
+      "price": 0,
+      "slug": "core-level-training-hardware-thic",
+      "start_date": "2025-01-25T00:00:00Z",
+      "end_date": "2025-01-14T11:32:01Z",
+      "level": "Core",
+      "certificated": "Exam Based",
+      "eligibility": "+2 Required",
+      "seats": 0,
+      "main_img": "training_images/f926f109ef9c7259.png",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:32:01Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainings",
+    "pk": 2,
+    "fields": {
+      "name": "Advanced Computer Hardware and Assembly",
+      "description": "This advanced course is designed for individuals who wish to gain expertise in computer hardware assembly and troubleshooting. Participants will learn how to assemble a computer from scratch, including selecting compatible components, installing hardware, and configuring the system. The course also covers advanced hardware troubleshooting techniques, performance optimization, and upgrading. Ideal for aspiring IT professionals, technicians, and anyone interested in mastering computer hardware.",
+      "duration": "25 hours",
+      "price": 12000,
+      "slug": "advanced-computer-hardware-and-assembly",
+      "start_date": "2025-02-01T00:00:00Z",
+      "end_date": "2025-01-14T11:32:37Z",
+      "level": "Advanced",
+      "certificated": "Provided",
+      "eligibility": "Intermediate Knowledge of Computers",
+      "seats": 20,
+      "main_img": "training_images/1185ddb1cf6684b2.jpg",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:32:37Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainings",
+    "pk": 3,
+    "fields": {
+      "name": "Introduction to Computer Networking",
+      "description": "This course provides a comprehensive introduction to the fundamentals of computer networking. Participants will learn about the different types of networks, such as LAN, WAN, and VPN, along with network protocols, IP addressing, and network security. Hands-on training will include setting up a simple network, configuring routers and switches, and troubleshooting common networking issues. Ideal for beginners and those looking to pursue a career in networking.",
+      "duration": "18 hours",
+      "price": 8000,
+      "slug": "introduction-to-computer-networking",
+      "start_date": "2025-03-15T00:00:00Z",
+      "end_date": "2025-01-14T11:33:38Z",
+      "level": "Basic",
+      "certificated": "Provided",
+      "eligibility": "No Prior Knowledge Required",
+      "seats": 30,
+      "main_img": "training_images/a09ddb9eb361b25a.jpg",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:33:38Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainings",
+    "pk": 4,
+    "fields": {
+      "name": "Network Security Essentials",
+      "description": "In this intermediate-level course, participants will gain a deep understanding of network security concepts and techniques to protect data, systems, and networks. Topics include firewalls, VPNs, encryption, intrusion detection systems, and best practices for securing network infrastructure. Hands-on training will allow participants to implement security measures, configure security tools, and perform vulnerability assessments. This course is ideal for those looking to enhance their knowledge of network security.",
+      "duration": "22 hours",
+      "price": 10000,
+      "slug": "network-security-essentials",
+      "start_date": "2025-04-05T00:00:00Z",
+      "end_date": "2025-01-14T11:33:56Z",
+      "level": "Intermediate",
+      "certificated": "Exam Based",
+      "eligibility": "Basic Networking Knowledge",
+      "seats": 15,
+      "main_img": "training_images/a265f90137914219.png",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:33:56Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainings",
+    "pk": 5,
+    "fields": {
+      "name": "Wireless Networking and Configuration",
+      "description": "This course covers the essentials of wireless networking, including setting up and configuring wireless routers, access points, and troubleshooting connectivity issues. Participants will learn about different wireless standards (Wi-Fi, Bluetooth, Zigbee), security protocols, and the best practices for optimizing wireless network performance. The course will also cover how to extend the range and improve the stability of wireless networks.",
+      "duration": "20 hours",
+      "price": 9000,
+      "slug": "wireless-networking-and-configuration",
+      "start_date": "2025-05-10T00:00:00Z",
+      "end_date": "2025-01-14T11:34:02Z",
+      "level": "Intermediate",
+      "certificated": "Provided",
+      "eligibility": "Basic Networking Knowledge",
+      "seats": 25,
+      "main_img": "training_images/87b010fed9a8d9c1.jpg",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:34:02Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainings",
+    "pk": 6,
+    "fields": {
+      "name": "Server Installation and Configuration",
+      "description": "This advanced course focuses on the installation, configuration, and management of server hardware and software. Participants will learn how to set up different types of servers, including file servers, web servers, and database servers. Topics covered include server hardware selection, operating systems installation, network configuration, and performance tuning. This course is ideal for IT professionals and those aiming to work as system administrators or network engineers.",
+      "duration": "30 hours",
+      "price": 15000,
+      "slug": "server-installation-and-configuration",
+      "start_date": "2025-06-01T00:00:00Z",
+      "end_date": "2025-01-14T11:34:28Z",
+      "level": "Advanced",
+      "certificated": "Exam Based",
+      "eligibility": "Intermediate Knowledge of Computer Networking",
+      "seats": 10,
+      "main_img": "training_images/d02ac408f763c4ec.jpeg",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:34:28Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainings",
+    "pk": 7,
+    "fields": {
+      "name": "Linux for Network Administrators",
+      "description": "This course is tailored for those who want to learn how to use Linux for network administration tasks. It covers Linux commands, shell scripting, configuring network services like DNS and DHCP, and managing user access. The course also introduces network troubleshooting tools and techniques available in the Linux environment. Perfect for individuals aiming to use Linux systems for network administration and management.",
+      "duration": "28 hours",
+      "price": 13000,
+      "slug": "linux-for-network-administrators",
+      "start_date": "2025-07-10T00:00:00Z",
+      "end_date": "2025-01-14T11:34:37Z",
+      "level": "Intermediate",
+      "certificated": "Exam Based",
+      "eligibility": "Basic Networking and Computer Knowledge",
+      "seats": 18,
+      "main_img": "training_images/3d37c940cd08c764.webp",
+      "is_hidden": false,
+      "created_by": 1,
+      "created_at": "2025-01-14T11:34:37Z",
+      "modified_by": 1
+    }
+  },
+  {
+    "model": "trainings.trainingimages",
+    "pk": 1,
+    "fields": {
+      "training": 1,
+      "caption": "Core Hardware Training Glimpses",
+      "other_images": "training_images/1cafcb30a7fb2bd3.jpg"
+    }
+  },
+  {
+    "model": "trainings.trainingimages",
+    "pk": 2,
+    "fields": {
+      "training": 1,
+      "caption": "Core Hardware Training Glimpse",
+      "other_images": "training_images/5c331ba07b74cfc9.jpg"
+    }
+  },
+  {
+    "model": "trainings.trainingimages",
+    "pk": 3,
+    "fields": {
+      "training": 1,
+      "caption": "Core Hardware Training Glimpse",
+      "other_images": "training_images/9aeeb688bf31a0b4.jpg"
+    }
+  },
+  {
+    "model": "trainings.trainingimages",
+    "pk": 4,
+    "fields": {
+      "training": 2,
+      "caption": "Advanced Computer Hardware Assembly Glimpse",
+      "other_images": "training_images/96d928b01917da99.webp"
+    }
+  },
+  {
+    "model": "trainings.trainingimages",
+    "pk": 5,
+    "fields": {
+      "training": 2,
+      "caption": "Advanced Computer Hardware Assembly Glimpse",
+      "other_images": "training_images/8f779d070000ffa9.webp"
+    }
+  },
+  {
+    "model": "trainings.trainingimages",
+    "pk": 6,
+    "fields": {
+      "training": 2,
+      "caption": "Advanced Computer Hardware Assembly Glimpse",
+      "other_images": "training_images/3a17a827564ee2f5.webp"
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 1,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Wireless Networking",
+      "description": "Overview of wireless networking concepts, types of wireless networks, and the key components that make up a wireless network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 2,
+    "fields": {
+      "training": 4,
+      "parent": 1,
+      "hours": 1,
+      "title": "Wireless Network Standards and Protocols",
+      "description": "Introduction to the different wireless standards (Wi-Fi, Bluetooth, Zigbee) and their applications. Overview of the frequency bands, channels, and the technologies that support these standards."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 3,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Setting Up Wireless Routers and Access Points",
+      "description": "Step-by-step guide to setting up wireless routers and access points, configuring SSID, encryption settings, and connecting devices to the network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 4,
+    "fields": {
+      "training": 4,
+      "parent": 3,
+      "hours": 1,
+      "title": "Router Configuration and Security Setup",
+      "description": "Learn how to configure routers for optimal performance, set up WPA2/WPA3 security protocols, and prevent unauthorized access."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 5,
+    "fields": {
+      "training": 4,
+      "parent": 3,
+      "hours": 2,
+      "title": "Access Point Placement and Optimization",
+      "description": "Best practices for access point placement in a wireless network, including signal coverage, reducing interference, and optimizing range and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 6,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Troubleshooting Wireless Connectivity Issues",
+      "description": "Techniques for diagnosing and troubleshooting common wireless connectivity problems, including weak signals, interference, and bandwidth limitations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 7,
+    "fields": {
+      "training": 4,
+      "parent": 6,
+      "hours": 1,
+      "title": "Interference and Signal Issues",
+      "description": "Learn to identify and resolve common sources of interference, such as other wireless networks, physical obstructions, and electronic devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 8,
+    "fields": {
+      "training": 4,
+      "parent": 6,
+      "hours": 1,
+      "title": "Bandwidth and Latency Optimization",
+      "description": "Learn how to optimize bandwidth, reduce latency, and improve the overall performance of your wireless network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 9,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Wireless Security Protocols",
+      "description": "In-depth study of wireless security protocols including WPA2, WPA3, WEP, and methods to secure wireless networks from threats like man-in-the-middle attacks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 10,
+    "fields": {
+      "training": 4,
+      "parent": 9,
+      "hours": 1,
+      "title": "Implementing WPA3 Security",
+      "description": "Hands-on training on how to implement WPA3 security on routers and access points, and the benefits over older security protocols."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 11,
+    "fields": {
+      "training": 4,
+      "parent": 9,
+      "hours": 1,
+      "title": "Wireless Network Monitoring and Auditing",
+      "description": "Learn how to monitor wireless networks for potential security breaches, performance issues, and unauthorized devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 12,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Wireless Network Configuration",
+      "description": "Advanced configuration techniques for complex wireless networks, including mesh networks and wireless backhaul setups."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 13,
+    "fields": {
+      "training": 4,
+      "parent": 12,
+      "hours": 1,
+      "title": "Mesh Network Setup and Troubleshooting",
+      "description": "Understand how mesh networks work, configure them properly, and troubleshoot common issues such as signal drops and performance degradation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 14,
+    "fields": {
+      "training": 4,
+      "parent": 12,
+      "hours": 2,
+      "title": "Wireless Backhaul Networks",
+      "description": "Techniques for setting up wireless backhaul networks to extend network coverage across larger areas, improving range and reliability."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 15,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Extending Wireless Network Range",
+      "description": "Techniques to extend the range of wireless networks, including the use of repeaters, range extenders, and other technologies."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 16,
+    "fields": {
+      "training": 4,
+      "parent": 15,
+      "hours": 1,
+      "title": "Using Wi-Fi Range Extenders",
+      "description": "Learn how to set up and configure Wi-Fi range extenders to increase the coverage of your wireless network in larger areas."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 17,
+    "fields": {
+      "training": 4,
+      "parent": 15,
+      "hours": 1,
+      "title": "Advanced Antenna Placement and Configuration",
+      "description": "Optimize antenna placement for maximizing wireless signal strength and coverage. Understand antenna types and their impact on signal quality."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 18,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Bluetooth and Zigbee Networking",
+      "description": "Learn about Bluetooth and Zigbee standards, their use in low-power, short-range communication, and configuring Bluetooth devices in a network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 19,
+    "fields": {
+      "training": 4,
+      "parent": 18,
+      "hours": 1,
+      "title": "Bluetooth Network Configuration and Troubleshooting",
+      "description": "Hands-on training in configuring Bluetooth devices for network communication, including troubleshooting pairing issues and signal interference."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 20,
+    "fields": {
+      "training": 4,
+      "parent": 18,
+      "hours": 2,
+      "title": "Zigbee Network Setup and Optimization",
+      "description": "Learn how to set up and optimize Zigbee networks, focusing on smart home applications and low-energy communication."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 21,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Building a High-Performance PC",
+      "description": "Step-by-step guide to assembling a custom PC with an emphasis on high-performance parts for gaming or workstations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 22,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 1,
+      "title": "PC Assembly Preparation",
+      "description": "Preparing all components and workspace for a smooth PC assembly process."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 23,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 2,
+      "title": "Assembling and Wiring the PC",
+      "description": "Detailed guide to assembling the components and connecting cables for a fully functional PC."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 24,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 1,
+      "title": "Testing and Troubleshooting the Build",
+      "description": "Testing the completed PC build and troubleshooting any issues with hardware or connectivity."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 25,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Troubleshooting and Diagnostics",
+      "description": "Learn how to identify and resolve complex hardware issues, including RAM, motherboard, and processor failures."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 26,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Identifying Hardware Failures",
+      "description": "How to diagnose hardware failures in various components like RAM, CPU, and motherboard."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 27,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Diagnostic Tools and Software",
+      "description": "Overview of the best diagnostic tools and software for testing hardware integrity."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 28,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Troubleshooting Memory Issues",
+      "description": "Methods to troubleshoot and resolve common RAM issues that could impact system performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 29,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Overclocking and Performance Tuning",
+      "description": "Understanding overclocking techniques for CPUs, GPUs, and RAM to maximize performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 30,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Overclocking CPU",
+      "description": "Learn techniques to safely overclock your CPU and push performance beyond the standard clock speeds."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 31,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Overclocking GPU",
+      "description": "Techniques for safely overclocking your graphics card for better gaming and rendering performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 32,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Optimizing RAM for Performance",
+      "description": "Steps to optimize and overclock RAM to improve overall system performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 33,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Firmware, BIOS, and UEFI",
+      "description": "Explore the functions of firmware, BIOS, and UEFI, and how to configure them for hardware optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 34,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "BIOS Configuration",
+      "description": "Step-by-step guide to configuring BIOS settings for hardware optimization and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 35,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "Updating Firmware",
+      "description": "Learn how to update firmware for various components to ensure the latest features and stability."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 36,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "UEFI vs BIOS",
+      "description": "Comparing the differences between UEFI and BIOS and their impact on system booting and configuration."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 37,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Assembling Custom Workstations",
+      "description": "Detailed instructions on assembling custom workstations for specialized tasks such as video editing, 3D rendering, or software development."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 38,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Selecting Components for Workstations",
+      "description": "How to choose the best components for building a high-performance workstation tailored to specific tasks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 39,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Installing Workstation Components",
+      "description": "Step-by-step guide for installing workstation components like CPUs, GPUs, and storage."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 40,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Configuring and Optimizing Workstation",
+      "description": "Instructions for setting up and optimizing the workstation for maximum productivity and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 41,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Networking Hardware Integration",
+      "description": "Understanding how to integrate and configure network hardware such as routers, switches, and network adapters within your PC setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 42,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Selecting Network Hardware",
+      "description": "Choosing the right network hardware based on your needs, such as routers and switches for home or enterprise networks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 43,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Setting Up Network Connections",
+      "description": "How to set up wired and wireless network connections between your PC and other devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 44,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Troubleshooting Network Issues",
+      "description": "Methods for diagnosing and solving common network connection problems in a PC setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 45,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Final Project: Assembling a Complete PC Build",
+      "description": "A hands-on project to assemble a fully functioning PC from scratch using the knowledge gained throughout the course."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 46,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 3,
+      "title": "PC Assembly and Wiring",
+      "description": "Assemble and wire all components of the PC, ensuring that each part is properly connected and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 47,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 1,
+      "title": "System Testing and Optimization",
+      "description": "Test the system to ensure all components are functioning correctly, followed by optimization for performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 48,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 1,
+      "title": "Final Review and Presentation",
+      "description": "Review the completed PC build, prepare a presentation, and submit the project."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 49,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Server Architecture",
+      "description": "Overview of server architecture, including hardware components, server types, and the role of servers in enterprise environments."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 50,
+    "fields": {
+      "training": 6,
+      "parent": 1,
+      "hours": 1,
+      "title": "Understanding Server Hardware",
+      "description": "Learn about different server hardware components, including CPUs, memory, storage, and network interfaces. Selecting the right hardware for specific server needs."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 51,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Installing Server Operating Systems",
+      "description": "Step-by-step guide to installing server operating systems (Windows Server, Linux, etc.), including partitioning, file systems, and boot configurations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 52,
+    "fields": {
+      "training": 6,
+      "parent": 3,
+      "hours": 2,
+      "title": "Linux Server Installation and Setup",
+      "description": "Detailed instructions on installing and configuring Linux-based server operating systems, including CentOS, Ubuntu Server, and Red Hat."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 53,
+    "fields": {
+      "training": 6,
+      "parent": 3,
+      "hours": 1,
+      "title": "Windows Server Installation and Setup",
+      "description": "Instructions for installing and configuring Windows Server, including Active Directory, DNS, and DHCP services."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 54,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 2,
+      "title": "Server Network Configuration",
+      "description": "Configuring server network interfaces, IP addressing, and routing. Setting up network services such as DNS and NTP for synchronization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 55,
+    "fields": {
+      "training": 6,
+      "parent": 6,
+      "hours": 1,
+      "title": "Configuring Static and Dynamic IP Addressing",
+      "description": "Understanding and configuring static and dynamic IP addressing in server environments, including DHCP server setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 56,
+    "fields": {
+      "training": 6,
+      "parent": 6,
+      "hours": 1,
+      "title": "Setting Up DNS and NTP Services",
+      "description": "Hands-on training on configuring DNS and NTP services to ensure proper name resolution and time synchronization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 57,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Configuring and Managing File Servers",
+      "description": "Learn how to set up and manage file servers, including configuring shared folders, permissions, and network access control."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 58,
+    "fields": {
+      "training": 6,
+      "parent": 9,
+      "hours": 1,
+      "title": "Configuring File Sharing and Permissions",
+      "description": "Configuring file sharing options and setting up permissions to control access to files and folders on a file server."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 59,
+    "fields": {
+      "training": 6,
+      "parent": 9,
+      "hours": 2,
+      "title": "Advanced File Server Management",
+      "description": "Explore advanced topics such as configuring DFS (Distributed File System), managing network shares, and file auditing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 60,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Web Server Installation and Configuration",
+      "description": "Detailed instructions for installing and configuring web servers like Apache, Nginx, and IIS. Setting up virtual hosts and SSL configurations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 61,
+    "fields": {
+      "training": 6,
+      "parent": 12,
+      "hours": 2,
+      "title": "Setting Up Apache and Nginx Web Servers",
+      "description": "Learn how to configure Apache and Nginx web servers, including installing them, configuring virtual hosts, and managing web traffic."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 62,
+    "fields": {
+      "training": 6,
+      "parent": 12,
+      "hours": 1,
+      "title": "Configuring SSL for Secure Web Servers",
+      "description": "Learn to configure SSL certificates for secure communication on web servers, ensuring encrypted traffic for web applications."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 63,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Database Server Installation and Configuration",
+      "description": "Cover the setup and configuration of database servers, including MySQL, PostgreSQL, and SQL Server. Learn about data storage, indexing, and query optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 64,
+    "fields": {
+      "training": 6,
+      "parent": 15,
+      "hours": 1,
+      "title": "MySQL and PostgreSQL Setup",
+      "description": "Hands-on training on installing MySQL and PostgreSQL database servers, creating databases, and configuring users."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 65,
+    "fields": {
+      "training": 6,
+      "parent": 15,
+      "hours": 2,
+      "title": "SQL Server Setup and Configuration",
+      "description": "Learn how to install and configure Microsoft SQL Server, including database creation, security, and performance tuning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 66,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Server Performance Tuning and Optimization",
+      "description": "Learn how to optimize server performance, including adjusting system settings, managing system resources, and applying tuning techniques for specific server workloads."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 67,
+    "fields": {
+      "training": 6,
+      "parent": 18,
+      "hours": 1,
+      "title": "CPU and Memory Tuning",
+      "description": "Techniques for optimizing CPU and memory utilization to improve server performance and prevent bottlenecks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 68,
+    "fields": {
+      "training": 6,
+      "parent": 18,
+      "hours": 2,
+      "title": "Disk and Network Performance Optimization",
+      "description": "Learn how to optimize disk performance and network throughput to ensure that your server can handle high traffic loads and large datasets efficiently."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 69,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Hardware Components",
+      "description": "Overview of core hardware components such as the motherboard, CPU, RAM, and storage devices. Understanding their roles and interconnections."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 70,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Identifying and Diagnosing Hardware Failures",
+      "description": "Learn the methods for diagnosing common hardware failures, including issues with the motherboard, CPU, RAM, and storage devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 71,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Motherboard Repair and Replacement",
+      "description": "In-depth study of motherboard repairs, including identifying common faults, soldering techniques, and replacing faulty components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 72,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 1,
+      "title": "Understanding CPU Architecture",
+      "description": "A deep dive into CPU components, architecture, and functions. Learn how to assess CPU issues and repair or replace as necessary."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 73,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "RAM Troubleshooting and Replacement",
+      "description": "Learn the techniques for diagnosing RAM failures, testing memory modules, and replacing faulty RAM in various systems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 74,
+    "fields": {
+      "training": 1,
+      "parent": 5,
+      "hours": 2,
+      "title": "RAM Diagnostics Tools",
+      "description": "An overview of the best tools for testing and diagnosing RAM issues, including software and hardware-based solutions."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 75,
+    "fields": {
+      "training": 1,
+      "parent": 5,
+      "hours": 1,
+      "title": "Installing and Replacing RAM",
+      "description": "Step-by-step guide on installing new RAM modules, ensuring proper seating, and preventing common installation mistakes."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 76,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Storage Device Repair and Replacement",
+      "description": "Focus on diagnosing issues with hard drives, SSDs, and other storage devices. Techniques for repair, data recovery, and replacement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 77,
+    "fields": {
+      "training": 1,
+      "parent": 8,
+      "hours": 1,
+      "title": "Hard Drive Diagnostics",
+      "description": "Methods to diagnose hard drive issues, identify bad sectors, and recover data before performing repairs or replacements."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 78,
+    "fields": {
+      "training": 1,
+      "parent": 8,
+      "hours": 1,
+      "title": "SSD vs HDD: Troubleshooting Differences",
+      "description": "Learn the key differences between SSDs and HDDs and the specific methods to troubleshoot, repair, or replace each type."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 79,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Power Supply Testing and Replacement",
+      "description": "Understanding the role of power supply units (PSU) and how to test for faults, repair, or replace power supplies safely."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 80,
+    "fields": {
+      "training": 1,
+      "parent": 11,
+      "hours": 1,
+      "title": "Choosing the Right PSU for Repairs",
+      "description": "Learn the criteria for selecting a compatible PSU for different systems and how to ensure it meets the necessary wattage and efficiency standards."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 81,
+    "fields": {
+      "training": 1,
+      "parent": 11,
+      "hours": 1,
+      "title": "PSU Troubleshooting Techniques",
+      "description": "In-depth troubleshooting methods for power supply failures, including voltage checks, continuity tests, and component replacements."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 82,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Component-Level Repairs",
+      "description": "Learn how to repair and replace components at the individual level, such as capacitors, resistors, and other motherboard elements."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 83,
+    "fields": {
+      "training": 1,
+      "parent": 14,
+      "hours": 1,
+      "title": "Soldering and Reworking Components",
+      "description": "Techniques for soldering and desoldering components on the motherboard, including tools and safety precautions."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 84,
+    "fields": {
+      "training": 1,
+      "parent": 14,
+      "hours": 2,
+      "title": "Motherboard Component Replacement",
+      "description": "In-depth training on replacing faulty motherboard components like capacitors, chips, and resistors."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 85,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Peripheral Device Repairs",
+      "description": "Learn to diagnose and repair peripheral devices such as keyboards, mice, monitors, printers, and scanners."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 86,
+    "fields": {
+      "training": 1,
+      "parent": 17,
+      "hours": 1,
+      "title": "Printer and Scanner Troubleshooting",
+      "description": "Diagnostic techniques for identifying common faults in printers and scanners, followed by repair or component replacement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 87,
+    "fields": {
+      "training": 1,
+      "parent": 17,
+      "hours": 1,
+      "title": "Monitor Display Issues Repair",
+      "description": "How to repair common display issues with monitors, including screen flickering, dead pixels, and power failures."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 88,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Hardware Testing and Quality Assurance",
+      "description": "Learn the methods and tools for testing repaired hardware to ensure it meets the required standards and is functioning correctly."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 89,
+    "fields": {
+      "training": 1,
+      "parent": 20,
+      "hours": 1,
+      "title": "Testing Methods for Repaired Devices",
+      "description": "Introduction to the different types of hardware testing methods for devices that have undergone repair."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 90,
+    "fields": {
+      "training": 1,
+      "parent": 20,
+      "hours": 2,
+      "title": "Functional Testing for High-Performance Systems",
+      "description": "Learn to conduct stress tests and performance benchmarks to ensure that repaired systems meet the required specifications."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 91,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Final Project: Core Hardware Repair",
+      "description": "Hands-on project to apply the skills learned by repairing a faulty computer system, including motherboard, CPU, and other components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 92,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Understanding BIOS and Firmware",
+      "description": "Introduction to BIOS/UEFI and firmware settings, including troubleshooting boot issues and updating firmware."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 93,
+    "fields": {
+      "training": 1,
+      "parent": 24,
+      "hours": 1,
+      "title": "BIOS Diagnostics and Recovery",
+      "description": "Learn how to troubleshoot and recover from BIOS-related issues, including clearing CMOS and resetting the BIOS settings."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 94,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Graphics Card Repair and Replacement",
+      "description": "Techniques for diagnosing issues with graphics cards, including image distortion, overheating, and driver-related problems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 95,
+    "fields": {
+      "training": 1,
+      "parent": 26,
+      "hours": 1,
+      "title": "Troubleshooting GPU Overheating",
+      "description": "Understand common causes of GPU overheating and how to resolve them by cleaning, thermal paste application, and fan replacement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 96,
+    "fields": {
+      "training": 1,
+      "parent": 26,
+      "hours": 2,
+      "title": "GPU Repair and Reflow Techniques",
+      "description": "Learn how to reflow solder joints on GPUs and repair common hardware failures such as GPU chip damage."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 97,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Laptop Hardware Repair",
+      "description": "Specific techniques for diagnosing and repairing common laptop hardware issues such as screen replacements, keyboard repairs, and battery diagnostics."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 98,
+    "fields": {
+      "training": 1,
+      "parent": 29,
+      "hours": 2,
+      "title": "Laptop Screen Replacement and Repair",
+      "description": "Hands-on techniques for replacing cracked or faulty laptop screens, including choosing the right parts and ensuring proper installation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 99,
+    "fields": {
+      "training": 1,
+      "parent": 29,
+      "hours": 1,
+      "title": "Keyboard and Touchpad Repair",
+      "description": "Learn how to diagnose and repair faulty laptop keyboards and touchpads, including replacing key switches and resolving input issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 100,
+    "fields": {
+      "training": 1,
+      "parent": 29,
+      "hours": 1,
+      "title": "Laptop Battery Troubleshooting and Replacement",
+      "description": "Techniques for diagnosing and replacing faulty laptop batteries, understanding charging circuits and battery life optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 101,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Network Interface Card (NIC) Troubleshooting",
+      "description": "Learn how to diagnose and repair issues with network interface cards, including connectivity problems and driver issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 102,
+    "fields": {
+      "training": 1,
+      "parent": 33,
+      "hours": 1,
+      "title": "Ethernet and Wireless NIC Troubleshooting",
+      "description": "Techniques for diagnosing issues specific to Ethernet and wireless NICs, including signal interference and hardware failure."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 103,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Storage Device Repairs: RAID Systems",
+      "description": "Learn about RAID configurations, RAID failures, and the necessary steps for rebuilding or repairing RAID arrays."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 104,
+    "fields": {
+      "training": 1,
+      "parent": 35,
+      "hours": 2,
+      "title": "RAID Array Setup and Troubleshooting",
+      "description": "Hands-on experience in setting up RAID arrays, diagnosing issues, and performing data recovery from RAID 0, 1, and 5."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 105,
+    "fields": {
+      "training": 1,
+      "parent": 35,
+      "hours": 1,
+      "title": "Data Recovery from Failed RAID",
+      "description": "Techniques for recovering data from failed RAID arrays, including software tools and hardware techniques for RAID data recovery."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 106,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Power Surge and Lightning Protection",
+      "description": "Preventive measures and repairs to protect hardware from power surges and lightning strikes. Techniques for diagnosing and fixing damaged components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 107,
+    "fields": {
+      "training": 1,
+      "parent": 38,
+      "hours": 1,
+      "title": "Surge Protector and UPS Maintenance",
+      "description": "Best practices for maintaining surge protectors and uninterruptible power supplies (UPS), ensuring reliable power protection for hardware."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 108,
+    "fields": {
+      "training": 1,
+      "parent": 38,
+      "hours": 1,
+      "title": "Diagnosing Power Supply Failures after a Surge",
+      "description": "How to diagnose and repair power supplies that have been damaged by power surges, including identifying faulty capacitors and other components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 109,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "System Integration and Build Repair",
+      "description": "Learn how to integrate and troubleshoot a full computer system from scratch, including motherboard installation, cable management, and hardware testing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 110,
+    "fields": {
+      "training": 1,
+      "parent": 41,
+      "hours": 1,
+      "title": "Building a Custom PC: Step-by-Step",
+      "description": "Step-by-step guidance on assembling and wiring a custom PC build, ensuring all components are correctly installed and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 111,
+    "fields": {
+      "training": 1,
+      "parent": 41,
+      "hours": 2,
+      "title": "Troubleshooting System Failures",
+      "description": "Learn how to diagnose and repair system failures during integration, including issues with boot-up, hardware compatibility, and cooling."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 112,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Virtualization Hardware Requirements and Setup",
+      "description": "Learn the hardware requirements for setting up virtualization platforms like VMware or Hyper-V, and troubleshoot virtual hardware issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 113,
+    "fields": {
+      "training": 1,
+      "parent": 44,
+      "hours": 1,
+      "title": "Setting Up Virtual Machines on Host Hardware",
+      "description": "Hands-on experience in setting up and managing virtual machines on physical hardware, ensuring proper resource allocation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 114,
+    "fields": {
+      "training": 2,
+      "parent": 46,
+      "hours": 3,
+      "title": "PC Assembly and Wiring",
+      "description": "Assemble and wire all components of the PC, ensuring that each part is properly connected and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 115,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Introduction to Advanced Computer Hardware",
+      "description": "An overview of advanced hardware components, their roles in modern computing, and the evolution of computer technology."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 116,
+    "fields": {
+      "training": 2,
+      "parent": 1,
+      "hours": 2,
+      "title": "Motherboard Basics",
+      "description": "Introduction to the motherboard's components, layout, and how they work together to create a functioning computer."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 117,
+    "fields": {
+      "training": 2,
+      "parent": 1,
+      "hours": 2,
+      "title": "Motherboard Installation",
+      "description": "Step-by-step guide to installing a motherboard in a computer case, including handling and placement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 118,
+    "fields": {
+      "training": 2,
+      "parent": 1,
+      "hours": 1,
+      "title": "Understanding Chipsets",
+      "description": "An explanation of chipsets, their role in a computer system, and how to choose the right chipset for a build."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 119,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced CPU Technology and Architecture",
+      "description": "Understanding modern processor architectures, performance metrics, and multi-core processing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 120,
+    "fields": {
+      "training": 2,
+      "parent": 3,
+      "hours": 2,
+      "title": "Multi-Core Processing",
+      "description": "Deep dive into multi-core processors, their advantages, and how they handle parallel processing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 121,
+    "fields": {
+      "training": 2,
+      "parent": 3,
+      "hours": 1,
+      "title": "CPU Installation",
+      "description": "Step-by-step guide to installing a CPU onto the motherboard safely and effectively."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 122,
+    "fields": {
+      "training": 2,
+      "parent": 3,
+      "hours": 2,
+      "title": "Processor Cooling Solutions",
+      "description": "Study of different types of cooling solutions for CPUs, including air coolers, liquid cooling, and thermal paste application."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 123,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 2,
+      "title": "RAM and Storage Technologies",
+      "description": "Detailed study of memory technologies such as DDR4, DDR5, and storage solutions like SSDs and NVMe drives."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 124,
+    "fields": {
+      "training": 2,
+      "parent": 5,
+      "hours": 1,
+      "title": "RAM Installation and Troubleshooting",
+      "description": "Learn how to install RAM modules correctly and troubleshoot common memory issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 125,
+    "fields": {
+      "training": 2,
+      "parent": 5,
+      "hours": 2,
+      "title": "NVMe vs SATA SSDs",
+      "description": "Comparing NVMe and SATA SSDs, including their differences in speed, price, and application."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 126,
+    "fields": {
+      "training": 2,
+      "parent": 5,
+      "hours": 1,
+      "title": "RAID Configurations for Storage",
+      "description": "Introduction to RAID configurations for data redundancy, speed, and storage management."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 127,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 2,
+      "title": "Power Supply Units and Cooling Systems",
+      "description": "Learn about the different types of power supplies and their specifications, along with effective cooling methods."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 128,
+    "fields": {
+      "training": 2,
+      "parent": 8,
+      "hours": 1,
+      "title": "Choosing a PSU for High-End Builds",
+      "description": "Understanding wattage, efficiency ratings, and selecting the right PSU for power-hungry systems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 129,
+    "fields": {
+      "training": 2,
+      "parent": 8,
+      "hours": 1,
+      "title": "Cooling Systems Overview",
+      "description": "Overview of CPU cooling systems, including air cooling, water cooling, and hybrid solutions."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 130,
+    "fields": {
+      "training": 2,
+      "parent": 8,
+      "hours": 2,
+      "title": "Installing Liquid Cooling Solutions",
+      "description": "Step-by-step instructions on setting up and installing custom or pre-built liquid cooling systems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 131,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 2,
+      "title": "Graphics Cards and High-Performance GPUs",
+      "description": "Understanding the role of GPUs in gaming, rendering, and AI computations, and how to select and install them."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 132,
+    "fields": {
+      "training": 2,
+      "parent": 11,
+      "hours": 1,
+      "title": "GPU Installation",
+      "description": "Step-by-step guide on how to properly install a graphics card into the motherboard and configure drivers."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 133,
+    "fields": {
+      "training": 2,
+      "parent": 11,
+      "hours": 2,
+      "title": "Choosing the Right GPU for Gaming",
+      "description": "Guidelines for selecting the best GPU for gaming setups based on budget, performance, and features."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 134,
+    "fields": {
+      "training": 2,
+      "parent": 11,
+      "hours": 2,
+      "title": "Optimizing GPU Performance",
+      "description": "Techniques to tweak and optimize GPU settings for improved performance, including overclocking."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 135,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Building a High-Performance PC",
+      "description": "Step-by-step guide to assembling a custom PC with an emphasis on high-performance parts for gaming or workstations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 136,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 1,
+      "title": "PC Assembly Preparation",
+      "description": "Preparing all components and workspace for a smooth PC assembly process."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 137,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 2,
+      "title": "Assembling and Wiring the PC",
+      "description": "Detailed guide to assembling the components and connecting cables for a fully functional PC."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 138,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 1,
+      "title": "Testing and Troubleshooting the Build",
+      "description": "Testing the completed PC build and troubleshooting any issues with hardware or connectivity."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 139,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Troubleshooting and Diagnostics",
+      "description": "Learn how to identify and resolve complex hardware issues, including RAM, motherboard, and processor failures."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 140,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Identifying Hardware Failures",
+      "description": "How to diagnose hardware failures in various components like RAM, CPU, and motherboard."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 141,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Diagnostic Tools and Software",
+      "description": "Overview of the best diagnostic tools and software for testing hardware integrity."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 142,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Troubleshooting Memory Issues",
+      "description": "Methods to troubleshoot and resolve common RAM issues that could impact system performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 143,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Overclocking and Performance Tuning",
+      "description": "Understanding overclocking techniques for CPUs, GPUs, and RAM to maximize performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 144,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Overclocking CPU",
+      "description": "Learn techniques to safely overclock your CPU and push performance beyond the standard clock speeds."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 145,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Overclocking GPU",
+      "description": "Techniques for safely overclocking your graphics card for better gaming and rendering performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 146,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Optimizing RAM for Performance",
+      "description": "Steps to optimize and overclock RAM to improve overall system performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 147,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Firmware, BIOS, and UEFI",
+      "description": "Explore the functions of firmware, BIOS, and UEFI, and how to configure them for hardware optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 148,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "BIOS Configuration",
+      "description": "Step-by-step guide to configuring BIOS settings for hardware optimization and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 149,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "Updating Firmware",
+      "description": "Learn how to update firmware for various components to ensure the latest features and stability."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 150,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "UEFI vs BIOS",
+      "description": "Comparing the differences between UEFI and BIOS and their impact on system booting and configuration."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 151,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Assembling Custom Workstations",
+      "description": "Detailed instructions on assembling custom workstations for specialized tasks such as video editing, 3D rendering, or software development."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 152,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Selecting Components for Workstations",
+      "description": "How to choose the best components for building a high-performance workstation tailored to specific tasks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 153,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Installing Workstation Components",
+      "description": "Step-by-step guide for installing workstation components like CPUs, GPUs, and storage."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 154,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Configuring and Optimizing Workstation",
+      "description": "Instructions for setting up and optimizing the workstation for maximum productivity and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 155,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Networking Hardware Integration",
+      "description": "Understanding how to integrate and configure network hardware such as routers, switches, and network adapters within your PC setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 156,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Selecting Network Hardware",
+      "description": "Choosing the right network hardware based on your needs, such as routers and switches for home or enterprise networks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 157,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Setting Up Network Connections",
+      "description": "How to set up wired and wireless network connections between your PC and other devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 158,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Troubleshooting Network Issues",
+      "description": "Methods for diagnosing and solving common network connection problems in a PC setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 159,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Final Project: Assembling a Complete PC Build",
+      "description": "A hands-on project to assemble a fully functioning PC from scratch using the knowledge gained throughout the course."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 160,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 3,
+      "title": "PC Assembly and Wiring",
+      "description": "Assemble and wire all components of the PC, ensuring that each part is properly connected and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 161,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 1,
+      "title": "System Testing and Optimization",
+      "description": "Test the system to ensure all components are functioning correctly, followed by optimization for performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 162,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 1,
+      "title": "Final Review and Presentation",
+      "description": "Review the completed PC build, prepare a presentation, and submit the project."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 163,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Wireless Networking",
+      "description": "Overview of wireless networking concepts, types of wireless networks, and the key components that make up a wireless network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 164,
+    "fields": {
+      "training": 4,
+      "parent": 1,
+      "hours": 1,
+      "title": "Wireless Network Standards and Protocols",
+      "description": "Introduction to the different wireless standards (Wi-Fi, Bluetooth, Zigbee) and their applications. Overview of the frequency bands, channels, and the technologies that support these standards."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 165,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Setting Up Wireless Routers and Access Points",
+      "description": "Step-by-step guide to setting up wireless routers and access points, configuring SSID, encryption settings, and connecting devices to the network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 166,
+    "fields": {
+      "training": 4,
+      "parent": 3,
+      "hours": 1,
+      "title": "Router Configuration and Security Setup",
+      "description": "Learn how to configure routers for optimal performance, set up WPA2/WPA3 security protocols, and prevent unauthorized access."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 167,
+    "fields": {
+      "training": 4,
+      "parent": 3,
+      "hours": 2,
+      "title": "Access Point Placement and Optimization",
+      "description": "Best practices for access point placement in a wireless network, including signal coverage, reducing interference, and optimizing range and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 168,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Troubleshooting Wireless Connectivity Issues",
+      "description": "Techniques for diagnosing and troubleshooting common wireless connectivity problems, including weak signals, interference, and bandwidth limitations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 169,
+    "fields": {
+      "training": 4,
+      "parent": 6,
+      "hours": 1,
+      "title": "Interference and Signal Issues",
+      "description": "Learn to identify and resolve common sources of interference, such as other wireless networks, physical obstructions, and electronic devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 170,
+    "fields": {
+      "training": 4,
+      "parent": 6,
+      "hours": 1,
+      "title": "Bandwidth and Latency Optimization",
+      "description": "Learn how to optimize bandwidth, reduce latency, and improve the overall performance of your wireless network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 171,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Wireless Security Protocols",
+      "description": "In-depth study of wireless security protocols including WPA2, WPA3, WEP, and methods to secure wireless networks from threats like man-in-the-middle attacks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 172,
+    "fields": {
+      "training": 4,
+      "parent": 9,
+      "hours": 1,
+      "title": "Implementing WPA3 Security",
+      "description": "Hands-on training on how to implement WPA3 security on routers and access points, and the benefits over older security protocols."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 173,
+    "fields": {
+      "training": 4,
+      "parent": 9,
+      "hours": 1,
+      "title": "Wireless Network Monitoring and Auditing",
+      "description": "Learn how to monitor wireless networks for potential security breaches, performance issues, and unauthorized devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 174,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Wireless Network Configuration",
+      "description": "Advanced configuration techniques for complex wireless networks, including mesh networks and wireless backhaul setups."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 175,
+    "fields": {
+      "training": 4,
+      "parent": 12,
+      "hours": 1,
+      "title": "Mesh Network Setup and Troubleshooting",
+      "description": "Understand how mesh networks work, configure them properly, and troubleshoot common issues such as signal drops and performance degradation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 176,
+    "fields": {
+      "training": 4,
+      "parent": 12,
+      "hours": 2,
+      "title": "Wireless Backhaul Networks",
+      "description": "Techniques for setting up wireless backhaul networks to extend network coverage across larger areas, improving range and reliability."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 177,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Extending Wireless Network Range",
+      "description": "Techniques to extend the range of wireless networks, including the use of repeaters, range extenders, and other technologies."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 178,
+    "fields": {
+      "training": 4,
+      "parent": 15,
+      "hours": 1,
+      "title": "Using Wi-Fi Range Extenders",
+      "description": "Learn how to set up and configure Wi-Fi range extenders to increase the coverage of your wireless network in larger areas."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 179,
+    "fields": {
+      "training": 4,
+      "parent": 15,
+      "hours": 1,
+      "title": "Advanced Antenna Placement and Configuration",
+      "description": "Optimize antenna placement for maximizing wireless signal strength and coverage. Understand antenna types and their impact on signal quality."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 180,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Bluetooth and Zigbee Networking",
+      "description": "Learn about Bluetooth and Zigbee standards, their use in low-power, short-range communication, and configuring Bluetooth devices in a network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 181,
+    "fields": {
+      "training": 4,
+      "parent": 18,
+      "hours": 1,
+      "title": "Bluetooth Network Configuration and Troubleshooting",
+      "description": "Hands-on training in configuring Bluetooth devices for network communication, including troubleshooting pairing issues and signal interference."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 182,
+    "fields": {
+      "training": 4,
+      "parent": 18,
+      "hours": 2,
+      "title": "Zigbee Network Setup and Optimization",
+      "description": "Learn how to set up and optimize Zigbee networks, focusing on smart home applications and low-energy communication."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 183,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Server Architecture",
+      "description": "Overview of server architecture, including hardware components, server types, and the role of servers in enterprise environments."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 184,
+    "fields": {
+      "training": 6,
+      "parent": 1,
+      "hours": 1,
+      "title": "Understanding Server Hardware",
+      "description": "Learn about different server hardware components, including CPUs, memory, storage, and network interfaces. Selecting the right hardware for specific server needs."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 185,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Installing Server Operating Systems",
+      "description": "Step-by-step guide to installing server operating systems (Windows Server, Linux, etc.), including partitioning, file systems, and boot configurations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 186,
+    "fields": {
+      "training": 6,
+      "parent": 3,
+      "hours": 2,
+      "title": "Linux Server Installation and Setup",
+      "description": "Detailed instructions on installing and configuring Linux-based server operating systems, including CentOS, Ubuntu Server, and Red Hat."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 187,
+    "fields": {
+      "training": 6,
+      "parent": 3,
+      "hours": 1,
+      "title": "Windows Server Installation and Setup",
+      "description": "Instructions for installing and configuring Windows Server, including Active Directory, DNS, and DHCP services."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 188,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 2,
+      "title": "Server Network Configuration",
+      "description": "Configuring server network interfaces, IP addressing, and routing. Setting up network services such as DNS and NTP for synchronization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 189,
+    "fields": {
+      "training": 6,
+      "parent": 6,
+      "hours": 1,
+      "title": "Configuring Static and Dynamic IP Addressing",
+      "description": "Understanding and configuring static and dynamic IP addressing in server environments, including DHCP server setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 190,
+    "fields": {
+      "training": 6,
+      "parent": 6,
+      "hours": 1,
+      "title": "Setting Up DNS and NTP Services",
+      "description": "Hands-on training on configuring DNS and NTP services to ensure proper name resolution and time synchronization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 191,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Configuring and Managing File Servers",
+      "description": "Learn how to set up and manage file servers, including configuring shared folders, permissions, and network access control."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 192,
+    "fields": {
+      "training": 6,
+      "parent": 9,
+      "hours": 1,
+      "title": "Configuring File Sharing and Permissions",
+      "description": "Configuring file sharing options and setting up permissions to control access to files and folders on a file server."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 193,
+    "fields": {
+      "training": 6,
+      "parent": 9,
+      "hours": 2,
+      "title": "Advanced File Server Management",
+      "description": "Explore advanced topics such as configuring DFS (Distributed File System), managing network shares, and file auditing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 194,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Web Server Installation and Configuration",
+      "description": "Detailed instructions for installing and configuring web servers like Apache, Nginx, and IIS. Setting up virtual hosts and SSL configurations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 195,
+    "fields": {
+      "training": 6,
+      "parent": 12,
+      "hours": 2,
+      "title": "Setting Up Apache and Nginx Web Servers",
+      "description": "Learn how to configure Apache and Nginx web servers, including installing them, configuring virtual hosts, and managing web traffic."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 196,
+    "fields": {
+      "training": 6,
+      "parent": 12,
+      "hours": 1,
+      "title": "Configuring SSL for Secure Web Servers",
+      "description": "Learn to configure SSL certificates for secure communication on web servers, ensuring encrypted traffic for web applications."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 197,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Database Server Installation and Configuration",
+      "description": "Cover the setup and configuration of database servers, including MySQL, PostgreSQL, and SQL Server. Learn about data storage, indexing, and query optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 198,
+    "fields": {
+      "training": 6,
+      "parent": 15,
+      "hours": 1,
+      "title": "MySQL and PostgreSQL Setup",
+      "description": "Hands-on training on installing MySQL and PostgreSQL database servers, creating databases, and configuring users."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 199,
+    "fields": {
+      "training": 6,
+      "parent": 15,
+      "hours": 2,
+      "title": "SQL Server Setup and Configuration",
+      "description": "Learn how to install and configure Microsoft SQL Server, including database creation, security, and performance tuning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 200,
+    "fields": {
+      "training": 6,
+      "parent": null,
+      "hours": 3,
+      "title": "Server Performance Tuning and Optimization",
+      "description": "Learn how to optimize server performance, including adjusting system settings, managing system resources, and applying tuning techniques for specific server workloads."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 201,
+    "fields": {
+      "training": 6,
+      "parent": 18,
+      "hours": 1,
+      "title": "CPU and Memory Tuning",
+      "description": "Techniques for optimizing CPU and memory utilization to improve server performance and prevent bottlenecks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 202,
+    "fields": {
+      "training": 6,
+      "parent": 18,
+      "hours": 2,
+      "title": "Disk and Network Performance Optimization",
+      "description": "Learn how to optimize disk performance and network throughput to ensure that your server can handle high traffic loads and large datasets efficiently."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 203,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Hardware Components",
+      "description": "Overview of core hardware components such as the motherboard, CPU, RAM, and storage devices. Understanding their roles and interconnections."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 204,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Identifying and Diagnosing Hardware Failures",
+      "description": "Learn the methods for diagnosing common hardware failures, including issues with the motherboard, CPU, RAM, and storage devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 205,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Motherboard Repair and Replacement",
+      "description": "In-depth study of motherboard repairs, including identifying common faults, soldering techniques, and replacing faulty components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 206,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 1,
+      "title": "Understanding CPU Architecture",
+      "description": "A deep dive into CPU components, architecture, and functions. Learn how to assess CPU issues and repair or replace as necessary."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 207,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "RAM Troubleshooting and Replacement",
+      "description": "Learn the techniques for diagnosing RAM failures, testing memory modules, and replacing faulty RAM in various systems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 208,
+    "fields": {
+      "training": 1,
+      "parent": 5,
+      "hours": 2,
+      "title": "RAM Diagnostics Tools",
+      "description": "An overview of the best tools for testing and diagnosing RAM issues, including software and hardware-based solutions."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 209,
+    "fields": {
+      "training": 1,
+      "parent": 5,
+      "hours": 1,
+      "title": "Installing and Replacing RAM",
+      "description": "Step-by-step guide on installing new RAM modules, ensuring proper seating, and preventing common installation mistakes."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 210,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Storage Device Repair and Replacement",
+      "description": "Focus on diagnosing issues with hard drives, SSDs, and other storage devices. Techniques for repair, data recovery, and replacement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 211,
+    "fields": {
+      "training": 1,
+      "parent": 8,
+      "hours": 1,
+      "title": "Hard Drive Diagnostics",
+      "description": "Methods to diagnose hard drive issues, identify bad sectors, and recover data before performing repairs or replacements."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 212,
+    "fields": {
+      "training": 1,
+      "parent": 8,
+      "hours": 1,
+      "title": "SSD vs HDD: Troubleshooting Differences",
+      "description": "Learn the key differences between SSDs and HDDs and the specific methods to troubleshoot, repair, or replace each type."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 213,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Power Supply Testing and Replacement",
+      "description": "Understanding the role of power supply units (PSU) and how to test for faults, repair, or replace power supplies safely."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 214,
+    "fields": {
+      "training": 1,
+      "parent": 11,
+      "hours": 1,
+      "title": "Choosing the Right PSU for Repairs",
+      "description": "Learn the criteria for selecting a compatible PSU for different systems and how to ensure it meets the necessary wattage and efficiency standards."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 215,
+    "fields": {
+      "training": 1,
+      "parent": 11,
+      "hours": 1,
+      "title": "PSU Troubleshooting Techniques",
+      "description": "In-depth troubleshooting methods for power supply failures, including voltage checks, continuity tests, and component replacements."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 216,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Component-Level Repairs",
+      "description": "Learn how to repair and replace components at the individual level, such as capacitors, resistors, and other motherboard elements."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 217,
+    "fields": {
+      "training": 1,
+      "parent": 14,
+      "hours": 1,
+      "title": "Soldering and Reworking Components",
+      "description": "Techniques for soldering and desoldering components on the motherboard, including tools and safety precautions."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 218,
+    "fields": {
+      "training": 1,
+      "parent": 14,
+      "hours": 2,
+      "title": "Motherboard Component Replacement",
+      "description": "In-depth training on replacing faulty motherboard components like capacitors, chips, and resistors."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 219,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Peripheral Device Repairs",
+      "description": "Learn to diagnose and repair peripheral devices such as keyboards, mice, monitors, printers, and scanners."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 220,
+    "fields": {
+      "training": 1,
+      "parent": 17,
+      "hours": 1,
+      "title": "Printer and Scanner Troubleshooting",
+      "description": "Diagnostic techniques for identifying common faults in printers and scanners, followed by repair or component replacement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 221,
+    "fields": {
+      "training": 1,
+      "parent": 17,
+      "hours": 1,
+      "title": "Monitor Display Issues Repair",
+      "description": "How to repair common display issues with monitors, including screen flickering, dead pixels, and power failures."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 222,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Hardware Testing and Quality Assurance",
+      "description": "Learn the methods and tools for testing repaired hardware to ensure it meets the required standards and is functioning correctly."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 223,
+    "fields": {
+      "training": 1,
+      "parent": 20,
+      "hours": 1,
+      "title": "Testing Methods for Repaired Devices",
+      "description": "Introduction to the different types of hardware testing methods for devices that have undergone repair."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 224,
+    "fields": {
+      "training": 1,
+      "parent": 20,
+      "hours": 2,
+      "title": "Functional Testing for High-Performance Systems",
+      "description": "Learn to conduct stress tests and performance benchmarks to ensure that repaired systems meet the required specifications."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 225,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Final Project: Core Hardware Repair",
+      "description": "Hands-on project to apply the skills learned by repairing a faulty computer system, including motherboard, CPU, and other components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 226,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Understanding BIOS and Firmware",
+      "description": "Introduction to BIOS/UEFI and firmware settings, including troubleshooting boot issues and updating firmware."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 227,
+    "fields": {
+      "training": 1,
+      "parent": 24,
+      "hours": 1,
+      "title": "BIOS Diagnostics and Recovery",
+      "description": "Learn how to troubleshoot and recover from BIOS-related issues, including clearing CMOS and resetting the BIOS settings."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 228,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Graphics Card Repair and Replacement",
+      "description": "Techniques for diagnosing issues with graphics cards, including image distortion, overheating, and driver-related problems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 229,
+    "fields": {
+      "training": 1,
+      "parent": 26,
+      "hours": 1,
+      "title": "Troubleshooting GPU Overheating",
+      "description": "Understand common causes of GPU overheating and how to resolve them by cleaning, thermal paste application, and fan replacement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 230,
+    "fields": {
+      "training": 1,
+      "parent": 26,
+      "hours": 2,
+      "title": "GPU Repair and Reflow Techniques",
+      "description": "Learn how to reflow solder joints on GPUs and repair common hardware failures such as GPU chip damage."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 231,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Laptop Hardware Repair",
+      "description": "Specific techniques for diagnosing and repairing common laptop hardware issues such as screen replacements, keyboard repairs, and battery diagnostics."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 232,
+    "fields": {
+      "training": 1,
+      "parent": 29,
+      "hours": 2,
+      "title": "Laptop Screen Replacement and Repair",
+      "description": "Hands-on techniques for replacing cracked or faulty laptop screens, including choosing the right parts and ensuring proper installation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 233,
+    "fields": {
+      "training": 1,
+      "parent": 29,
+      "hours": 1,
+      "title": "Keyboard and Touchpad Repair",
+      "description": "Learn how to diagnose and repair faulty laptop keyboards and touchpads, including replacing key switches and resolving input issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 234,
+    "fields": {
+      "training": 1,
+      "parent": 29,
+      "hours": 1,
+      "title": "Laptop Battery Troubleshooting and Replacement",
+      "description": "Techniques for diagnosing and replacing faulty laptop batteries, understanding charging circuits and battery life optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 235,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Network Interface Card (NIC) Troubleshooting",
+      "description": "Learn how to diagnose and repair issues with network interface cards, including connectivity problems and driver issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 236,
+    "fields": {
+      "training": 1,
+      "parent": 33,
+      "hours": 1,
+      "title": "Ethernet and Wireless NIC Troubleshooting",
+      "description": "Techniques for diagnosing issues specific to Ethernet and wireless NICs, including signal interference and hardware failure."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 237,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Storage Device Repairs: RAID Systems",
+      "description": "Learn about RAID configurations, RAID failures, and the necessary steps for rebuilding or repairing RAID arrays."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 238,
+    "fields": {
+      "training": 1,
+      "parent": 35,
+      "hours": 2,
+      "title": "RAID Array Setup and Troubleshooting",
+      "description": "Hands-on experience in setting up RAID arrays, diagnosing issues, and performing data recovery from RAID 0, 1, and 5."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 239,
+    "fields": {
+      "training": 1,
+      "parent": 35,
+      "hours": 1,
+      "title": "Data Recovery from Failed RAID",
+      "description": "Techniques for recovering data from failed RAID arrays, including software tools and hardware techniques for RAID data recovery."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 240,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Power Surge and Lightning Protection",
+      "description": "Preventive measures and repairs to protect hardware from power surges and lightning strikes. Techniques for diagnosing and fixing damaged components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 241,
+    "fields": {
+      "training": 1,
+      "parent": 38,
+      "hours": 1,
+      "title": "Surge Protector and UPS Maintenance",
+      "description": "Best practices for maintaining surge protectors and uninterruptible power supplies (UPS), ensuring reliable power protection for hardware."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 242,
+    "fields": {
+      "training": 1,
+      "parent": 38,
+      "hours": 1,
+      "title": "Diagnosing Power Supply Failures after a Surge",
+      "description": "How to diagnose and repair power supplies that have been damaged by power surges, including identifying faulty capacitors and other components."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 243,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 3,
+      "title": "System Integration and Build Repair",
+      "description": "Learn how to integrate and troubleshoot a full computer system from scratch, including motherboard installation, cable management, and hardware testing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 244,
+    "fields": {
+      "training": 1,
+      "parent": 41,
+      "hours": 1,
+      "title": "Building a Custom PC: Step-by-Step",
+      "description": "Step-by-step guidance on assembling and wiring a custom PC build, ensuring all components are correctly installed and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 245,
+    "fields": {
+      "training": 1,
+      "parent": 41,
+      "hours": 2,
+      "title": "Troubleshooting System Failures",
+      "description": "Learn how to diagnose and repair system failures during integration, including issues with boot-up, hardware compatibility, and cooling."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 246,
+    "fields": {
+      "training": 1,
+      "parent": null,
+      "hours": 2,
+      "title": "Virtualization Hardware Requirements and Setup",
+      "description": "Learn the hardware requirements for setting up virtualization platforms like VMware or Hyper-V, and troubleshoot virtual hardware issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 247,
+    "fields": {
+      "training": 1,
+      "parent": 44,
+      "hours": 1,
+      "title": "Setting Up Virtual Machines on Host Hardware",
+      "description": "Hands-on experience in setting up and managing virtual machines on physical hardware, ensuring proper resource allocation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 248,
+    "fields": {
+      "training": 2,
+      "parent": 46,
+      "hours": 3,
+      "title": "PC Assembly and Wiring",
+      "description": "Assemble and wire all components of the PC, ensuring that each part is properly connected and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 249,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Introduction to Advanced Computer Hardware",
+      "description": "An overview of advanced hardware components, their roles in modern computing, and the evolution of computer technology."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 250,
+    "fields": {
+      "training": 2,
+      "parent": 1,
+      "hours": 2,
+      "title": "Motherboard Basics",
+      "description": "Introduction to the motherboard's components, layout, and how they work together to create a functioning computer."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 251,
+    "fields": {
+      "training": 2,
+      "parent": 1,
+      "hours": 2,
+      "title": "Motherboard Installation",
+      "description": "Step-by-step guide to installing a motherboard in a computer case, including handling and placement."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 252,
+    "fields": {
+      "training": 2,
+      "parent": 1,
+      "hours": 1,
+      "title": "Understanding Chipsets",
+      "description": "An explanation of chipsets, their role in a computer system, and how to choose the right chipset for a build."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 253,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced CPU Technology and Architecture",
+      "description": "Understanding modern processor architectures, performance metrics, and multi-core processing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 254,
+    "fields": {
+      "training": 2,
+      "parent": 3,
+      "hours": 2,
+      "title": "Multi-Core Processing",
+      "description": "Deep dive into multi-core processors, their advantages, and how they handle parallel processing."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 255,
+    "fields": {
+      "training": 2,
+      "parent": 3,
+      "hours": 1,
+      "title": "CPU Installation",
+      "description": "Step-by-step guide to installing a CPU onto the motherboard safely and effectively."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 256,
+    "fields": {
+      "training": 2,
+      "parent": 3,
+      "hours": 2,
+      "title": "Processor Cooling Solutions",
+      "description": "Study of different types of cooling solutions for CPUs, including air coolers, liquid cooling, and thermal paste application."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 257,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 2,
+      "title": "RAM and Storage Technologies",
+      "description": "Detailed study of memory technologies such as DDR4, DDR5, and storage solutions like SSDs and NVMe drives."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 258,
+    "fields": {
+      "training": 2,
+      "parent": 5,
+      "hours": 1,
+      "title": "RAM Installation and Troubleshooting",
+      "description": "Learn how to install RAM modules correctly and troubleshoot common memory issues."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 259,
+    "fields": {
+      "training": 2,
+      "parent": 5,
+      "hours": 2,
+      "title": "NVMe vs SATA SSDs",
+      "description": "Comparing NVMe and SATA SSDs, including their differences in speed, price, and application."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 260,
+    "fields": {
+      "training": 2,
+      "parent": 5,
+      "hours": 1,
+      "title": "RAID Configurations for Storage",
+      "description": "Introduction to RAID configurations for data redundancy, speed, and storage management."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 261,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 2,
+      "title": "Power Supply Units and Cooling Systems",
+      "description": "Learn about the different types of power supplies and their specifications, along with effective cooling methods."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 262,
+    "fields": {
+      "training": 2,
+      "parent": 8,
+      "hours": 1,
+      "title": "Choosing a PSU for High-End Builds",
+      "description": "Understanding wattage, efficiency ratings, and selecting the right PSU for power-hungry systems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 263,
+    "fields": {
+      "training": 2,
+      "parent": 8,
+      "hours": 1,
+      "title": "Cooling Systems Overview",
+      "description": "Overview of CPU cooling systems, including air cooling, water cooling, and hybrid solutions."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 264,
+    "fields": {
+      "training": 2,
+      "parent": 8,
+      "hours": 2,
+      "title": "Installing Liquid Cooling Solutions",
+      "description": "Step-by-step instructions on setting up and installing custom or pre-built liquid cooling systems."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 265,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 2,
+      "title": "Graphics Cards and High-Performance GPUs",
+      "description": "Understanding the role of GPUs in gaming, rendering, and AI computations, and how to select and install them."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 266,
+    "fields": {
+      "training": 2,
+      "parent": 11,
+      "hours": 1,
+      "title": "GPU Installation",
+      "description": "Step-by-step guide on how to properly install a graphics card into the motherboard and configure drivers."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 267,
+    "fields": {
+      "training": 2,
+      "parent": 11,
+      "hours": 2,
+      "title": "Choosing the Right GPU for Gaming",
+      "description": "Guidelines for selecting the best GPU for gaming setups based on budget, performance, and features."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 268,
+    "fields": {
+      "training": 2,
+      "parent": 11,
+      "hours": 2,
+      "title": "Optimizing GPU Performance",
+      "description": "Techniques to tweak and optimize GPU settings for improved performance, including overclocking."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 269,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Building a High-Performance PC",
+      "description": "Step-by-step guide to assembling a custom PC with an emphasis on high-performance parts for gaming or workstations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 270,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 1,
+      "title": "PC Assembly Preparation",
+      "description": "Preparing all components and workspace for a smooth PC assembly process."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 271,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 2,
+      "title": "Assembling and Wiring the PC",
+      "description": "Detailed guide to assembling the components and connecting cables for a fully functional PC."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 272,
+    "fields": {
+      "training": 2,
+      "parent": 14,
+      "hours": 1,
+      "title": "Testing and Troubleshooting the Build",
+      "description": "Testing the completed PC build and troubleshooting any issues with hardware or connectivity."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 273,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Troubleshooting and Diagnostics",
+      "description": "Learn how to identify and resolve complex hardware issues, including RAM, motherboard, and processor failures."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 274,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Identifying Hardware Failures",
+      "description": "How to diagnose hardware failures in various components like RAM, CPU, and motherboard."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 275,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Diagnostic Tools and Software",
+      "description": "Overview of the best diagnostic tools and software for testing hardware integrity."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 276,
+    "fields": {
+      "training": 2,
+      "parent": 17,
+      "hours": 1,
+      "title": "Troubleshooting Memory Issues",
+      "description": "Methods to troubleshoot and resolve common RAM issues that could impact system performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 277,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Overclocking and Performance Tuning",
+      "description": "Understanding overclocking techniques for CPUs, GPUs, and RAM to maximize performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 278,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Overclocking CPU",
+      "description": "Learn techniques to safely overclock your CPU and push performance beyond the standard clock speeds."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 279,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Overclocking GPU",
+      "description": "Techniques for safely overclocking your graphics card for better gaming and rendering performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 280,
+    "fields": {
+      "training": 2,
+      "parent": 20,
+      "hours": 1,
+      "title": "Optimizing RAM for Performance",
+      "description": "Steps to optimize and overclock RAM to improve overall system performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 281,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Firmware, BIOS, and UEFI",
+      "description": "Explore the functions of firmware, BIOS, and UEFI, and how to configure them for hardware optimization."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 282,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "BIOS Configuration",
+      "description": "Step-by-step guide to configuring BIOS settings for hardware optimization and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 283,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "Updating Firmware",
+      "description": "Learn how to update firmware for various components to ensure the latest features and stability."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 284,
+    "fields": {
+      "training": 2,
+      "parent": 23,
+      "hours": 1,
+      "title": "UEFI vs BIOS",
+      "description": "Comparing the differences between UEFI and BIOS and their impact on system booting and configuration."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 285,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Assembling Custom Workstations",
+      "description": "Detailed instructions on assembling custom workstations for specialized tasks such as video editing, 3D rendering, or software development."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 286,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Selecting Components for Workstations",
+      "description": "How to choose the best components for building a high-performance workstation tailored to specific tasks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 287,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Installing Workstation Components",
+      "description": "Step-by-step guide for installing workstation components like CPUs, GPUs, and storage."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 288,
+    "fields": {
+      "training": 2,
+      "parent": 26,
+      "hours": 1,
+      "title": "Configuring and Optimizing Workstation",
+      "description": "Instructions for setting up and optimizing the workstation for maximum productivity and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 289,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 1,
+      "title": "Networking Hardware Integration",
+      "description": "Understanding how to integrate and configure network hardware such as routers, switches, and network adapters within your PC setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 290,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Selecting Network Hardware",
+      "description": "Choosing the right network hardware based on your needs, such as routers and switches for home or enterprise networks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 291,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Setting Up Network Connections",
+      "description": "How to set up wired and wireless network connections between your PC and other devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 292,
+    "fields": {
+      "training": 2,
+      "parent": 29,
+      "hours": 1,
+      "title": "Troubleshooting Network Issues",
+      "description": "Methods for diagnosing and solving common network connection problems in a PC setup."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 293,
+    "fields": {
+      "training": 2,
+      "parent": null,
+      "hours": 3,
+      "title": "Final Project: Assembling a Complete PC Build",
+      "description": "A hands-on project to assemble a fully functioning PC from scratch using the knowledge gained throughout the course."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 294,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 3,
+      "title": "PC Assembly and Wiring",
+      "description": "Assemble and wire all components of the PC, ensuring that each part is properly connected and functioning."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 295,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 1,
+      "title": "System Testing and Optimization",
+      "description": "Test the system to ensure all components are functioning correctly, followed by optimization for performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 296,
+    "fields": {
+      "training": 2,
+      "parent": 32,
+      "hours": 1,
+      "title": "Final Review and Presentation",
+      "description": "Review the completed PC build, prepare a presentation, and submit the project."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 297,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Introduction to Wireless Networking",
+      "description": "Overview of wireless networking concepts, types of wireless networks, and the key components that make up a wireless network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 298,
+    "fields": {
+      "training": 4,
+      "parent": 1,
+      "hours": 1,
+      "title": "Wireless Network Standards and Protocols",
+      "description": "Introduction to the different wireless standards (Wi-Fi, Bluetooth, Zigbee) and their applications. Overview of the frequency bands, channels, and the technologies that support these standards."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 299,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Setting Up Wireless Routers and Access Points",
+      "description": "Step-by-step guide to setting up wireless routers and access points, configuring SSID, encryption settings, and connecting devices to the network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 300,
+    "fields": {
+      "training": 4,
+      "parent": 3,
+      "hours": 1,
+      "title": "Router Configuration and Security Setup",
+      "description": "Learn how to configure routers for optimal performance, set up WPA2/WPA3 security protocols, and prevent unauthorized access."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 301,
+    "fields": {
+      "training": 4,
+      "parent": 3,
+      "hours": 2,
+      "title": "Access Point Placement and Optimization",
+      "description": "Best practices for access point placement in a wireless network, including signal coverage, reducing interference, and optimizing range and performance."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 302,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Troubleshooting Wireless Connectivity Issues",
+      "description": "Techniques for diagnosing and troubleshooting common wireless connectivity problems, including weak signals, interference, and bandwidth limitations."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 303,
+    "fields": {
+      "training": 4,
+      "parent": 6,
+      "hours": 1,
+      "title": "Interference and Signal Issues",
+      "description": "Learn to identify and resolve common sources of interference, such as other wireless networks, physical obstructions, and electronic devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 304,
+    "fields": {
+      "training": 4,
+      "parent": 6,
+      "hours": 1,
+      "title": "Bandwidth and Latency Optimization",
+      "description": "Learn how to optimize bandwidth, reduce latency, and improve the overall performance of your wireless network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 305,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Wireless Security Protocols",
+      "description": "In-depth study of wireless security protocols including WPA2, WPA3, WEP, and methods to secure wireless networks from threats like man-in-the-middle attacks."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 306,
+    "fields": {
+      "training": 4,
+      "parent": 9,
+      "hours": 1,
+      "title": "Implementing WPA3 Security",
+      "description": "Hands-on training on how to implement WPA3 security on routers and access points, and the benefits over older security protocols."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 307,
+    "fields": {
+      "training": 4,
+      "parent": 9,
+      "hours": 1,
+      "title": "Wireless Network Monitoring and Auditing",
+      "description": "Learn how to monitor wireless networks for potential security breaches, performance issues, and unauthorized devices."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 308,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Advanced Wireless Network Configuration",
+      "description": "Advanced configuration techniques for complex wireless networks, including mesh networks and wireless backhaul setups."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 309,
+    "fields": {
+      "training": 4,
+      "parent": 12,
+      "hours": 1,
+      "title": "Mesh Network Setup and Troubleshooting",
+      "description": "Understand how mesh networks work, configure them properly, and troubleshoot common issues such as signal drops and performance degradation."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 310,
+    "fields": {
+      "training": 4,
+      "parent": 12,
+      "hours": 2,
+      "title": "Wireless Backhaul Networks",
+      "description": "Techniques for setting up wireless backhaul networks to extend network coverage across larger areas, improving range and reliability."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 311,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 2,
+      "title": "Extending Wireless Network Range",
+      "description": "Techniques to extend the range of wireless networks, including the use of repeaters, range extenders, and other technologies."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 312,
+    "fields": {
+      "training": 4,
+      "parent": 15,
+      "hours": 1,
+      "title": "Using Wi-Fi Range Extenders",
+      "description": "Learn how to set up and configure Wi-Fi range extenders to increase the coverage of your wireless network in larger areas."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 313,
+    "fields": {
+      "training": 4,
+      "parent": 15,
+      "hours": 1,
+      "title": "Advanced Antenna Placement and Configuration",
+      "description": "Optimize antenna placement for maximizing wireless signal strength and coverage. Understand antenna types and their impact on signal quality."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 314,
+    "fields": {
+      "training": 4,
+      "parent": null,
+      "hours": 3,
+      "title": "Bluetooth and Zigbee Networking",
+      "description": "Learn about Bluetooth and Zigbee standards, their use in low-power, short-range communication, and configuring Bluetooth devices in a network."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 315,
+    "fields": {
+      "training": 4,
+      "parent": 18,
+      "hours": 1,
+      "title": "Bluetooth Network Configuration and Troubleshooting",
+      "description": "Hands-on training in configuring Bluetooth devices for network communication, including troubleshooting pairing issues and signal interference."
+    }
+  },
+  {
+    "model": "trainings.trainingsyllabus",
+    "pk": 316,
+    "fields": {
+      "training": 4,
+      "parent": 18,
+      "hours": 2,
+      "title": "Zigbee Network Setup and Optimization",
+      "description": "Learn how to set up and optimize Zigbee networks, focusing on smart home applications and low-energy communication."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 1,
+    "fields": {
+      "training": 7,
+      "question": "What is the importance of Linux for network administration?",
+      "description": "Linux is widely used in network administration due to its stability, flexibility, and open-source nature. It allows administrators to configure network devices, troubleshoot network issues, and perform other critical tasks in a cost-effective way."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 2,
+    "fields": {
+      "training": 7,
+      "question": "How can I manage network interfaces in Linux?",
+      "description": "Network interfaces in Linux can be managed using command-line tools like `ifconfig` or `ip`. These tools allow administrators to configure IP addresses, network routes, and interface parameters."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 3,
+    "fields": {
+      "training": 7,
+      "question": "What is the role of routing in Linux networking?",
+      "description": "Routing in Linux involves configuring the system to forward network traffic between different networks. It can be configured using the `route` command or `ip route` commands."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 4,
+    "fields": {
+      "training": 7,
+      "question": "How can I troubleshoot network issues on Linux?",
+      "description": "Network issues in Linux can be diagnosed using various tools like `ping`, `traceroute`, `netstat`, `nslookup`, and `tcpdump`. These tools help to identify connectivity problems, routing issues, and DNS resolution failures."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 5,
+    "fields": {
+      "training": 7,
+      "question": "What firewall tools are used for network security in Linux?",
+      "description": "Linux offers several tools for network security, including `iptables` and `firewalld`. These tools are used to configure and manage firewall rules to control the traffic allowed to enter or leave the system."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 6,
+    "fields": {
+      "training": 6,
+      "question": "What is the first step in installing a server?",
+      "description": "The first step in installing a server is selecting the appropriate hardware and ensuring it meets the requirements for the server's role (e.g., file server, web server, etc.)."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 7,
+    "fields": {
+      "training": 6,
+      "question": "What are the common server operating systems used in enterprises?",
+      "description": "Common server operating systems include Linux distributions (Ubuntu Server, CentOS, Red Hat), and Windows Server editions. These operating systems offer robust security features and support for enterprise-level applications."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 8,
+    "fields": {
+      "training": 6,
+      "question": "How do I configure network settings on a server?",
+      "description": "Network settings on a server are configured by editing the network interface configuration files or using network configuration tools. Common tools include `ifconfig`, `nmcli` (for Linux), and the Network Settings panel in Windows Server."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 9,
+    "fields": {
+      "training": 6,
+      "question": "What is server performance tuning?",
+      "description": "Server performance tuning involves adjusting system parameters to optimize the server's efficiency. This can include CPU and memory optimization, managing disk I/O, and configuring network settings for better throughput."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 10,
+    "fields": {
+      "training": 6,
+      "question": "What tools can help with managing and monitoring a server?",
+      "description": "Tools like `top`, `htop`, `netstat`, `syslog`, and `Nginx` for web servers help administrators monitor server health and performance. Additionally, monitoring solutions like Nagios or Zabbix can provide real-time data on server status."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 11,
+    "fields": {
+      "training": 5,
+      "question": "What are the different types of wireless networks?",
+      "description": "The main types of wireless networks include Wi-Fi (IEEE 802.11 standards), Bluetooth, Zigbee, and LTE. These networks are used for short- to medium-range communication and have different protocols suited to specific use cases."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 12,
+    "fields": {
+      "training": 5,
+      "question": "How do I secure my wireless network?",
+      "description": "To secure your wireless network, you should enable WPA3 encryption, set a strong password, disable WPS, and periodically update your router's firmware. Using a firewall for added security is also recommended."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 13,
+    "fields": {
+      "training": 5,
+      "question": "What is the role of wireless access points?",
+      "description": "Wireless access points (WAPs) extend the range of wireless networks by connecting to wired networks and broadcasting Wi-Fi signals to allow devices to connect wirelessly."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 14,
+    "fields": {
+      "training": 5,
+      "question": "How can I troubleshoot wireless connectivity issues?",
+      "description": "Troubleshooting wireless connectivity involves checking signal strength, interference from other devices, verifying router settings, and ensuring the correct wireless standard is being used."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 15,
+    "fields": {
+      "training": 5,
+      "question": "How do I optimize the performance of my wireless network?",
+      "description": "Optimizing wireless network performance includes selecting the best Wi-Fi channels, using dual-band routers, minimizing interference, and placing the router in a central location."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 16,
+    "fields": {
+      "training": 4,
+      "question": "What is the difference between a firewall and an antivirus?",
+      "description": "A firewall controls the incoming and outgoing network traffic based on security rules, while antivirus software is designed to detect and remove malicious software from your system."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 17,
+    "fields": {
+      "training": 4,
+      "question": "How can I protect my network from attacks?",
+      "description": "You can protect your network by using firewalls, encryption, strong passwords, intrusion detection systems (IDS), and keeping software up to date to mitigate vulnerabilities."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 18,
+    "fields": {
+      "training": 4,
+      "question": "What is encryption and why is it important for network security?",
+      "description": "Encryption is the process of encoding data to prevent unauthorized access. It ensures that even if data is intercepted, it cannot be read without the decryption key."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 19,
+    "fields": {
+      "training": 4,
+      "question": "What are VPNs and how do they enhance network security?",
+      "description": "A Virtual Private Network (VPN) creates a secure and encrypted connection over a less secure network, like the internet, ensuring that sensitive data remains private."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 20,
+    "fields": {
+      "training": 4,
+      "question": "What is an intrusion detection system (IDS)?",
+      "description": "An Intrusion Detection System (IDS) monitors network traffic for suspicious activity and alerts administrators if a potential attack is detected."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 21,
+    "fields": {
+      "training": 3,
+      "question": "What is computer networking?",
+      "description": "Computer networking is the practice of connecting computers and other devices to share resources and communicate with each other."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 22,
+    "fields": {
+      "training": 3,
+      "question": "What are the types of computer networks?",
+      "description": "The main types of computer networks are LAN (Local Area Network), WAN (Wide Area Network), and MAN (Metropolitan Area Network), each serving different geographical scopes."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 23,
+    "fields": {
+      "training": 3,
+      "question": "What is a router and how does it work?",
+      "description": "A router is a device that forwards data packets between computer networks. It works by determining the best path for the data to travel to reach its destination."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 24,
+    "fields": {
+      "training": 3,
+      "question": "What is the OSI model?",
+      "description": "The OSI model is a conceptual framework used to understand network interactions in seven layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 25,
+    "fields": {
+      "training": 3,
+      "question": "What is an IP address?",
+      "description": "An IP address is a unique string of numbers that identifies a device on a network. It allows devices to locate and communicate with each other over a network."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 26,
+    "fields": {
+      "training": 2,
+      "question": "What is the difference between RAM and ROM?",
+      "description": "RAM (Random Access Memory) is temporary storage that is used by the computer while it is running. ROM (Read-Only Memory) is permanent storage that contains essential instructions for starting the computer."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 27,
+    "fields": {
+      "training": 2,
+      "question": "How does the CPU communicate with other components?",
+      "description": "The CPU communicates with other components through the system bus, which includes data, address, and control lines to transfer information between the CPU, RAM, and other peripherals."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 28,
+    "fields": {
+      "training": 2,
+      "question": "What is the role of the motherboard?",
+      "description": "The motherboard is the main circuit board that houses the CPU, memory, storage devices, and other essential components, and it allows them to communicate with each other."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 29,
+    "fields": {
+      "training": 2,
+      "question": "What tools are required for assembling a computer?",
+      "description": "To assemble a computer, you will need basic tools such as a screwdriver, anti-static wrist strap, thermal paste, and cable management accessories."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 30,
+    "fields": {
+      "training": 2,
+      "question": "How do I choose the right components for a custom PC build?",
+      "description": "Choosing the right components depends on the purpose of the PC, such as gaming, video editing, or office work. Key factors include CPU compatibility, RAM size, storage, GPU, and cooling solutions."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 31,
+    "fields": {
+      "training": 1,
+      "question": "What are the essential components of a computer system?",
+      "description": "A computer system includes components such as the CPU, motherboard, RAM, hard drive, power supply unit, and input/output devices."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 32,
+    "fields": {
+      "training": 1,
+      "question": "What is the function of the power supply unit?",
+      "description": "The power supply unit (PSU) converts electrical power from an outlet to a usable form for the internal components of the computer."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 33,
+    "fields": {
+      "training": 1,
+      "question": "How do I troubleshoot hardware issues?",
+      "description": "Hardware issues can be troubleshot by checking the connections, ensuring the hardware components are seated properly, and using diagnostic tools to test the components individually."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 34,
+    "fields": {
+      "training": 1,
+      "question": "What is the role of BIOS in a computer?",
+      "description": "BIOS (Basic Input/Output System) is firmware that initializes and tests hardware components during the boot-up process and provides a way for the operating system to interact with the hardware."
+    }
+  },
+  {
+    "model": "trainings.trainingfaq",
+    "pk": 35,
+    "fields": {
+      "training": 1,
+      "question": "What are common computer assembly mistakes?",
+      "description": "Common mistakes in computer assembly include improper handling of components, incorrect seating of hardware, forgetting to apply thermal paste, and poor cable management."
+    }
+  }
+]

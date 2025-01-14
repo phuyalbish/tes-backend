@@ -25,7 +25,7 @@ class Trainings(models.Model):
     start_date = models.DateTimeField(default=timezone.now)
     end_date = models.DateTimeField(default=timezone.now)
     level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default='Basic')
-    certificated = models.CharField(max_length=20, choices=LEVEL_CHOICES, default='Provided')
+    certificated = models.CharField(max_length=20, choices=CERTIFICATE_CHOICES, default='Provided')
     eligibility = models.CharField(max_length=100, blank=False, null=False, default="No Prior Knowledge Required")
     seats = models.IntegerField(default=0, null=False) 
     main_img = models.ImageField(upload_to=save_to_training_media, null=True, blank=True, default='/default/default_image.png')

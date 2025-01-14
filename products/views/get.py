@@ -3,6 +3,8 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.exceptions import NotFound
 from django.db.models import Count
+
+from django.db.models import Q
 from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer,  BrandSerializer
 from products.models import Products, Categories, ProductSpecifications, ProductImages, Brands
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
@@ -131,17 +133,19 @@ class MostProductCategoryListView(GenericsAllowAnyAPIView):
 
 class ProductSimilarListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
+    
     def get_queryset(self):
         product_slug = self.kwargs.get('product_slug')
         try:
             search_product = Products.objects.get(slug=product_slug)
         except Products.DoesNotExist:
-            return NotFound({"detail" : "No Product Found"})
+            return NotFound({"detail": "No Product Found"})
+        
         return (
             Products.objects
             .filter(
-                category=search_product.category, 
-                brand=search_product.brand)
+                Q(category=search_product.category) | Q(brand=search_product.brand)
+            )
             .exclude(pk=search_product.pk)
             .order_by('-created_at')[:4]
         )

@@ -1,0 +1,107 @@
+[
+  {
+    "model": "students.students",
+    "pk": 1,
+    "fields": {
+      "name": "Samantha Williams",
+      "email": "samantha.williams@email.com",
+      "phone": 9786543210,
+      "qualifications": "Software Engineer",
+      "education": "Masters in Computer Science",
+      "bio": "I specialize in building efficient and scalable systems. With a keen interest in algorithms and problem-solving, I am always eager to embrace new technologies and challenges.",
+      "profile_img": "student_images/c9fef7dc1f144200.jpg",
+      "is_hidden": false,
+      "is_verified": false,
+      "testimonial_heading": "A Transformational Experience in the Tech World",
+      "testimonial_body": "This opportunity has been life-changing. From learning about cutting-edge technologies to solving complex real-world problems, this has been a journey of immense growth and satisfaction.",
+      "created_by": 1,
+      "created_at": "2025-01-14T11:20:11Z",
+      "modified_by": 1,
+      "trainings": []
+    }
+  },
+  {
+    "model": "students.students",
+    "pk": 2,
+    "fields": {
+      "name": "Ravi Singh",
+      "email": "john.doe@email.com",
+      "phone": 9876543210,
+      "qualifications": "UX/UI Designer",
+      "education": "Bachelor's in Graphic Design",
+      "bio": "With a strong foundation in user-centered design principles, I strive to create seamless digital experiences that are both functional and aesthetically pleasing.",
+      "profile_img": "student_images/9a33069ad41e51b9.webp",
+      "is_hidden": false,
+      "is_verified": false,
+      "testimonial_heading": "Redefining User Experience for the Future",
+      "testimonial_body": "Through my design work, I've had the chance to shape how users interact with products and services. This role has taught me the power of simplicity and how impactful a thoughtful design can be.",
+      "created_by": 1,
+      "created_at": "2025-01-14T11:20:26Z",
+      "modified_by": 1,
+      "trainings": []
+    }
+  },
+  {
+    "model": "students.students",
+    "pk": 3,
+    "fields": {
+      "name": "Michael Brown",
+      "email": "michael.brown@email.com",
+      "phone": 9751234567,
+      "qualifications": "Data Scientist",
+      "education": "Masters in Data Science",
+      "bio": "I have a deep passion for data and analytics. Leveraging machine learning and statistical models to extract insights and drive business decisions is where my skills shine.",
+      "profile_img": "student_images/1e6f7830b8b27c95.png",
+      "is_hidden": false,
+      "is_verified": false,
+      "testimonial_heading": "Unveiling Insights Through Data",
+      "testimonial_body": "My work as a data scientist has not only helped companies uncover trends and patterns but also enabled them to make more informed and efficient decisions, ultimately leading to better business outcomes.",
+      "created_by": 1,
+      "created_at": "2025-01-14T11:20:32Z",
+      "modified_by": 1,
+      "trainings": []
+    }
+  },
+  {
+    "model": "students.students",
+    "pk": 4,
+    "fields": {
+      "name": "Emily Davis",
+      "email": "emily.davis@email.com",
+      "phone": 9812345678,
+      "qualifications": "Project Manager",
+      "education": "Masters in Business Administration",
+      "bio": "I bring a wealth of experience in managing cross-functional teams and driving successful project outcomes. My focus is always on delivering value to the customer while adhering to timelines and budgets.",
+      "profile_img": "student_images/87b94f68e9a6f4ec.jpeg",
+      "is_hidden": false,
+      "is_verified": false,
+      "testimonial_heading": "Driving Success Through Leadership and Collaboration",
+      "testimonial_body": "Managing projects has allowed me to hone my leadership and collaboration skills. Each project is an opportunity to inspire a team, overcome challenges, and deliver exceptional results.",
+      "created_by": 1,
+      "created_at": "2025-01-14T11:20:37Z",
+      "modified_by": 1,
+      "trainings": []
+    }
+  },
+  {
+    "model": "students.students",
+    "pk": 5,
+    "fields": {
+      "name": "David Lee",
+      "email": "david.lee@email.com",
+      "phone": 9756781234,
+      "qualifications": "Cloud Architect",
+      "education": "Bachelor's in Information Technology",
+      "bio": "My expertise lies in designing and deploying scalable cloud architectures. I aim to help businesses transform their infrastructure to be more agile, cost-effective, and resilient.",
+      "profile_img": "student_images/20263cf41ff4da0b.jpg",
+      "is_hidden": false,
+      "is_verified": false,
+      "testimonial_heading": "Empowering Businesses with Cloud Solutions",
+      "testimonial_body": "Cloud computing has revolutionized the way businesses operate. By adopting the cloud, companies can innovate faster, scale effortlessly, and remain competitive in the ever-evolving market.",
+      "created_by": 1,
+      "created_at": "2025-01-14T11:20:45Z",
+      "modified_by": 1,
+      "trainings": []
+    }
+  }
+]
