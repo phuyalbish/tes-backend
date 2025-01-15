@@ -70,7 +70,28 @@ class ProductShownListView(GenericsAllowAnyAPIView):
     search_fields = ('name')
     def get_queryset(self):
         return Products.shown.all()
-    
+
+class FilterProductListView(GenericsAllowAnyAPIView):
+    serializer_class = ProductSerializer
+    def get_queryset(self):
+        queryset = Products.objects.all()  # Start with all products
+
+        category = self.request.query_params.get('categories', None)
+        brand = self.request.query_params.get('brands', None)
+
+        q_objects = Q()
+
+        if category:
+            categories = [category.strip() for category in category.split(',')]
+            q_objects &= Q(category_id__in=categories)
+
+        if brand:
+            brands = [brand.strip() for brand in brand.split(',')]
+            q_objects &= Q(brand_id__in=brands)
+
+        queryset = queryset.filter(q_objects)
+
+        return queryset
 
 class ProductHiddenListView(GenericsAuthenticatedAPIView):
     serializer_class = ProductSerializer
