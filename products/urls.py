@@ -1,7 +1,7 @@
 from django.urls import path
 from products.views.create import ProductCreateView, CategoryCreateView, BrandCreateView, ProductSpecificationCreateView, ProductImageCreateView
 from products.views.edit import ProductUpdateView, CategoryUpdateView, BrandUpdateView, ProductSpecificationUpdateView, ProductImageUpdateView, ProductSalesDecreaseView, ProductSalesIncreaseView
-from products.views.get import ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryAllListView, BrandAllListView, CategoryDetailView, BrandDetailView, ProductSpecificationListView, ProductImageListView, ProductSimilarListView, ProductMostSellingListView, ProductDiscountedListView, MostProductCategoryListView, MostProductBrandListView
+from products.views.get import FilterProductListView, ProductAllListView, ProductDetailView, ProductHiddenListView, ProductShownListView, CategoryAllListView, BrandAllListView, CategoryDetailView, BrandDetailView, ProductSpecificationListView, ProductImageListView, ProductSimilarListView, ProductMostSellingListView, ProductDiscountedListView, MostProductCategoryListView, MostProductBrandListView
 from products.views.delete import ProductDeleteView, CategoryDeleteView, BrandDeleteView, ProductSpecificationDeleteView, ProductImageDeleteView
 from products.views.hide import ProductHideView
 from products.views.show import ProductShowView
@@ -15,7 +15,7 @@ urlpatterns = [
     path("product/hide/<int:product_id>/", ProductHideView.as_view(), name='products-hide'),
     path("product/show/<int:product_id>/", ProductShowView.as_view(), name='products-show'),
 
-
+    path("product/filter/", FilterProductListView.as_view(), name="products-filter"),
 
     path("product/increase/<int:product_id>/", ProductSalesIncreaseView.as_view(), name='products-increase'),
     path("product/decrease/<int:product_id>/", ProductSalesDecreaseView.as_view(), name='products-decrease'),
