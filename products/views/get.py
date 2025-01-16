@@ -79,19 +79,22 @@ class FilterProductListView(GenericsAllowAnyAPIView):
         category = self.request.query_params.get('categories', None)
         brand = self.request.query_params.get('brands', None)
 
-        q_objects = Q()
-
         if category:
             categories = [category.strip() for category in category.split(',')]
-            q_objects &= Q(category_id__in=categories)
+            category_queryset = queryset.filter(category_id__in=categories)
+        else:
+            category_queryset = queryset.none() 
 
         if brand:
             brands = [brand.strip() for brand in brand.split(',')]
-            q_objects &= Q(brand_id__in=brands)
+            brand_queryset = queryset.filter(brand_id__in=brands)
+        else:
+            brand_queryset = queryset.none() 
+        
+        
+        final_queryset = category_queryset.union(brand_queryset)
 
-        queryset = queryset.filter(q_objects)
-
-        return queryset
+        return final_queryset
 
 class ProductHiddenListView(GenericsAuthenticatedAPIView):
     serializer_class = ProductSerializer
