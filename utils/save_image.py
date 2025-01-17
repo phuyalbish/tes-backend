@@ -19,6 +19,10 @@ def save_to_category_media(instance, filename):
     unique_filename = generate_unique_filename(filename)
     return os.path.join("category_images", unique_filename)
 
+def save_to_basic_media(instance, filename):
+    unique_filename = generate_unique_filename(filename)
+    return os.path.join("basic_images", unique_filename)
+
 
 
 def save_to_product_media(instance, filename):
@@ -45,3 +49,14 @@ def save_to_student_media(instance, filename):
 def save_to_certification_media(instance, filename):
     unique_filename = generate_unique_filename(filename)
     return os.path.join("certification_images", unique_filename)
+
+
+
+def save_to_brand_media(instance, filename):
+    unique_filename = generate_unique_filename(filename)
+    return os.path.join("brand_images", unique_filename)
+
+
+def save_to_product_slide_media(instance, filename):
+    unique_filename = generate_unique_filename(filename)
+    return os.path.join("product_slide_images", unique_filename)

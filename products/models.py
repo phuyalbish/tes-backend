@@ -2,27 +2,34 @@ from django.db import models
 from django.utils import timezone
 
 from django.utils.text import slugify
-from utils.save_image import save_to_product_media, save_to_category_media
-from products.manager import AllProductManager, HiddenProductManager, ShownProductManager, CategoryManager
+from utils.save_image import save_to_product_media, save_to_category_media, save_to_brand_media
+from products.manager import AllProductManager, HiddenProductManager, ShownProductManager, CategoryManager, BrandManager
 
 class Categories(models.Model):
     name = models.CharField(max_length=100, blank=False, null=False)
-    slug = models.SlugField(unique=True, null=False, blank=True)
     back_img = models.ImageField(upload_to=save_to_category_media, null=True, blank=True, default='/default/default_image.png')
    
     objects = CategoryManager()
-
-
-    def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
-        super().save(*args, **kwargs)
 
     class Meta:
         db_table = "categories"
 
     def __str__(self):
         return f"{self.id}: {self.name}"
+
+
+class Brands(models.Model):
+    name = models.CharField(max_length=100, blank=False, null=False)
+    main_img = models.ImageField(upload_to=save_to_brand_media, null=True, blank=True, default='/default/default_image.png')
+
+    objects = BrandManager()
+    class Meta:
+        db_table = "product_brand"
+
+    def __str__(self):
+        return f"{self.id}: {self.name}"
+    
+    
 
 class Products(models.Model):
     STATUS_CHOICES = (
@@ -33,6 +40,8 @@ class Products(models.Model):
     name = models.CharField(max_length=100, blank=False, null=False)
     slug = models.SlugField(unique=True, null=False, blank=True)
     price = models.IntegerField(blank=False, null=False)
+    brand = models.ForeignKey(Brands, on_delete=models.SET_NULL, null=True, related_name="product_brands")
+    discount_percent = models.IntegerField(blank=False, default=0, null=False)
     stock = models.IntegerField(default=1)
     description = models.CharField(max_length=500, blank=False, null=False) 
     sales = models.IntegerField(default=0)
@@ -59,7 +68,7 @@ class Products(models.Model):
 
     def __str__(self):
         return f"{self.id}: {self.name}"
-    
+
 class ProductSpecifications(models.Model):
     product = models.ForeignKey(Products, on_delete=models.CASCADE, related_name="product_specifications")
     heading = models.CharField(max_length=100, blank=False, null=False)

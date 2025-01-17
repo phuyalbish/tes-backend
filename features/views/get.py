@@ -1,13 +1,23 @@
 from rest_framework import status
-from rest_framework.response import Response
-from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
 from core.permissions import  GenericsAllowAnyAPIView
 
-from features.serializers import FeatureSerializer
-from features.models import Features
+from features.serializers import FeatureSerializer, SlideImageSerializer, SlideProductImageSerializer
+from features.models import Features, SlideImage, SlideProductImage
 
 
 class ListAllFeatureView(GenericsAllowAnyAPIView):
     serializer_class = FeatureSerializer
     def get_queryset(self):
         return Features.objects.all()
+    
+
+class ListAllSlideImageView(GenericsAllowAnyAPIView):
+    serializer_class = SlideImageSerializer
+    def get_queryset(self):
+        return SlideImage.objects.all()
+    
+
+class ListAllSlideProductImageView(GenericsAllowAnyAPIView):
+    serializer_class = SlideProductImageSerializer
+    def get_queryset(self):
+        return SlideProductImage.objects.all()

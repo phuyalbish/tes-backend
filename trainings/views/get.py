@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import filters
 from django.db.models import Q
 from rest_framework.views import APIView
@@ -30,6 +31,17 @@ class TrainingIDView(AllowAnyAPIView):
         except:
             return Response({"detail" : "No Training Found"}, status=404)
         return Response(serializer.data["id"])
+
+class UpcomingTrainingView(AllowAnyAPIView):
+    def get(self, request):
+        try:
+            now = timezone.now()
+            data = Trainings.objects.filter(start_date__gt=now)
+            serializer = TrainingSerializer(data, many=True)
+        except Exception as e:
+            print(e)
+            return Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        return Response(data=serializer.data, status=status.HTTP_200_OK)
 
 
 class SearchListView(APIView):
@@ -67,6 +79,27 @@ class SearchListView(APIView):
 
         # Return the mixed results as a response
         return Response(all_results, status=status.HTTP_200_OK)
+
+class UpcomingTrainingView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+            now = timezone.now()
+            return Trainings.objects.filter(start_date__gt=now)
+
+class TrainingLevelView(AllowAnyAPIView):
+    def get(self, request):
+        return Response(Trainings.get_levels().keys(), status=status.HTTP_200_OK)
+    # pass
+
+class TrainingFilterLevelView(GenericsAllowAnyAPIView):
+    serializer_class = TrainingSerializer
+    def get_queryset(self):
+        level = self.request.query_params.get('levels', None)
+        level = [level.strip() for level in level.split(',')]
+        if level:
+            return Trainings.objects.filter(level__in=level)
+        return Trainings.objects.all()
+
 
 
 class TrainingAllListView(GenericsAllowAnyAPIView):

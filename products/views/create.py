@@ -1,8 +1,8 @@
 from rest_framework import status
 from rest_framework.response import Response
-from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer
+from products.serializers import ProductSerializer, CategorySerializer, ProductSpecificationSerializer, ProductImageSerializer, BrandSerializer
 from rest_framework.parsers import JSONParser, MultiPartParser, FormParser
-from products.models import Products, Categories, ProductSpecifications, ProductImages
+from products.models import Products, Categories, ProductSpecifications, ProductImages, Brands
 from core.permissions import  AuthenticatedAPIView
 
 class ProductCreateView(AuthenticatedAPIView):
@@ -60,6 +60,22 @@ class CategoryCreateView(AuthenticatedAPIView):
             return Response("Category name already used.", status=status.HTTP_400_BAD_REQUEST)
         except:
             serializer = CategorySerializer(data=request.data)
+            if serializer.is_valid():
+                serializer.save()
+                return Response(serializer.data)
+            else:
+                return Response(serializer.errors, status=422)
+
+            
+
+class BrandCreateView(AuthenticatedAPIView):
+    parser_classes = (JSONParser, MultiPartParser, FormParser)
+    def post(self, request):
+        try:
+            Brands.objects.get(name=request.data['name'])
+            return Response("Brand name already used.", status=status.HTTP_400_BAD_REQUEST)
+        except:
+            serializer = BrandSerializer(data=request.data)
             if serializer.is_valid():
                 serializer.save()
                 return Response(serializer.data)
