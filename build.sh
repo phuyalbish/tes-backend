@@ -3,10 +3,16 @@ pip3 install -r requirements.txt
 
 
 
-python3 manage.py collectstatic --noinput  
 python3 manage.py makemigrations
 
 python3 manage.py migrate
 
 python3 manage.py create_default_superuser
 
+python3 manage.py collectstatic --noinput  
+
+python3 manage.py loaddata fixtures/
+python3 manage.py loaddata fixtures/
+python3 manage.py loaddata fixtures/
+python3 manage.py loaddata fixtures/
+python3 manage.py loaddata fixtures/
