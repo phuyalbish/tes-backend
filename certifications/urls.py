@@ -5,9 +5,9 @@ from certifications.views.get import CertificationListView, CertificationDetailV
 from certifications.views.delete import CertificationDeleteView
 
 urlpatterns = [
-    path("certification/", CertificationListView.as_view(), name='certifications-list'),
-    path("certification/<int:certification_id>/", CertificationDetailView.as_view(), name='certifications-detail'),
-    path("certification/create/", CertificationCreateView.as_view(), name='certifications-create'),
-    path("certification/update/<int:certification_id>/", CertificationUpdateView.as_view(), name='certifications-update'),
-    path("certification/delete/<int:certification_id>/", CertificationDeleteView.as_view(), name='certifications-delete'),
+    # path("certificate/", CertificationListView.as_view(), name='certifications-list'),
+    path("certificate/<str:certificate_id>/", CertificationDetailView.as_view(), name='certifications-detail'),
+    path("certificate/create/", CertificationCreateView.as_view(), name='certifications-create'),
+    path("certificate/update/<int:id>/", CertificationUpdateView.as_view(), name='certifications-update'),
+    path("certificate/delete/<int:id>/", CertificationDeleteView.as_view(), name='certifications-delete'),
 ]

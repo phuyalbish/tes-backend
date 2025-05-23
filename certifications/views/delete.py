@@ -7,9 +7,9 @@ from core.permissions import  AuthenticatedAPIView
 
 class CertificationDeleteView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
-    def delete(self, request, certification_id):
+    def delete(self, request, id):
         try:
-            certification = Certifications.objects.get(id=certification_id)
+            certification = Certifications.objects.get(id=id)
         except Certifications.DoesNotExist:
             return Response({"msg": "Certification not found!"}, status=status.HTTP_404_NOT_FOUND)
 

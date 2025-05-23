@@ -4,11 +4,16 @@ from utils.save_image import save_to_student_media
 from students.manager import AllStudentManager, HiddenStudentManager, ShownStudentManager, VerifiedStudentManager, NotVerifiedStudentManager
 from trainings.models import Trainings
 
-
 class Students(models.Model):
+    GENDER_CHOICES = (
+        ('Male', 'Male'),
+        ('Female', 'Female'),
+    )
+
     name = models.CharField(max_length=100, blank=False, null=False)
     email = models.CharField(max_length=100, blank=False, null=False)
     phone = models.BigIntegerField(blank=False, null=False)
+    gender = models.CharField(max_length=6, choices=GENDER_CHOICES, default='Male')
     qualifications = models.CharField(max_length=100, blank=True, null=True)
     education = models.CharField(max_length=100, blank=True, null=True)
     bio = models.CharField(max_length=1000, blank=True, null=True)

@@ -5,9 +5,9 @@ from certifications.models import Certifications
 from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView, GenericsAuthenticatedAPIView
 
 class CertificationDetailView(AllowAnyAPIView):
-    def get(self, request, certification_id):
+    def get(self, request, certificate_id):
         try:
-            data = Certifications.objects.get(pk=certification_id)
+            data = Certifications.objects.get(certificate_id=certificate_id)
             serializer = CertificationSerializer(data, many=False)
         except:
             return Response({"detail" : "No Certification Found"}, status=404)
