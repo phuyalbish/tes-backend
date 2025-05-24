@@ -1,16 +1,29 @@
 from django.db import models
 from django.utils import timezone
-from utils.save_image import save_to_certification_media
+from core.models import BaseModel
 from certifications.manager import CertificationManager
 from students.models import Students
 from trainings.models import Trainings
+from utils.save_image import save_to_certification_media
 
 
-class Certifications(models.Model):
-    certificate_id = models.CharField(max_length=40, unique=True, blank=False, null=False)
-    student = models.ForeignKey(Students, on_delete=models.SET_NULL, null=True, related_name="certification_student")
-    training = models.ForeignKey(Trainings, on_delete=models.SET_NULL, null=True, related_name="certification_training")
-    created_at = models.DateTimeField(default=timezone.now)
+class Certifications(BaseModel):
+    certificate_id = models.CharField(
+        max_length=40, unique=True, blank=False, null=False
+    )
+    student = models.ForeignKey(
+        Students,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="certification_student",
+    )
+    training = models.ForeignKey(
+        Trainings,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="certification_training",
+    )
+    certified_at = models.DateTimeField(default=timezone.now)
 
     objects = CertificationManager()
 

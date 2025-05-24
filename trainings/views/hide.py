@@ -1,19 +1,20 @@
 from rest_framework import status
 from rest_framework.response import Response
-from trainings.serializers import TrainingSerializer
+
+from core.permissions import AuthenticatedAPIView
 from trainings.models import Trainings
-from core.permissions import  AuthenticatedAPIView
+from trainings.serializers import TrainingSerializer
+
 
 class TrainingHideView(AuthenticatedAPIView):
     def patch(self, request, training_id):
         try:
             training = Trainings.objects.get(id=training_id)
         except Trainings.DoesNotExist:
-            return Response({"msg": "Training not found!"}, status=status.HTTP_404_NOT_FOUND)
-        data = {
-            "modified_by" :request.user.id,
-            "is_hidden": True
-        }
+            return Response(
+                {"msg": "Training not found!"}, status=status.HTTP_404_NOT_FOUND
+            )
+        data = {"modified_by": request.user.id, "is_hidden": True}
         serializer = TrainingSerializer(instance=training, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()

@@ -1,8 +1,10 @@
 from rest_framework import filters, status
 from rest_framework.response import Response
-from offers.serializers import OfferSerializer
+
+from core.permissions import AllowAnyAPIView, GenericsAllowAnyAPIView
 from offers.models import Offers
-from core.permissions import  GenericsAllowAnyAPIView, AllowAnyAPIView
+from offers.serializers import OfferSerializer
+
 
 class OfferDetailView(AllowAnyAPIView):
     def get(self, request, offer_id):
@@ -10,37 +12,41 @@ class OfferDetailView(AllowAnyAPIView):
             data = Offers.objects.get(pk=offer_id)
             serializer = OfferSerializer(data, many=False)
         except:
-            return Response({"detail" : "No Offer Found"}, status=404)
+            return Response({"detail": "No Offer Found"}, status=404)
         return Response(serializer.data)
+
 
 class OfferAllListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = "name"
+
     def get_queryset(self):
         return Offers.objects.all()
-    
-          
+
+
 class OfferHomeListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = "name"
+
     def get_queryset(self):
         return Offers.home.all()
-    
+
 
 class OfferTrainingListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = "name"
+
     def get_queryset(self):
         return Offers.training.all()
-    
+
 
 class OfferProductListView(GenericsAllowAnyAPIView):
     serializer_class = OfferSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('name')
+    search_fields = "name"
+
     def get_queryset(self):
         return Offers.product.all()
-

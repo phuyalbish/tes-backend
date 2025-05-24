@@ -1,9 +1,11 @@
 from rest_framework import filters
 from rest_framework.response import Response
-from users.serializers import UserSerializer
-from users.models import Users
-from core.permissions import  AuthenticatedAPIView,  GenericsAdminAPIView, GenericsSuperAdminAPIView, AdminAPIView, SuperAdminAPIView
 
+from core.permissions import (AdminAPIView, AuthenticatedAPIView,
+                              GenericsAdminAPIView, GenericsSuperAdminAPIView,
+                              SuperAdminAPIView)
+from users.models import Users
+from users.serializers import UserSerializer
 
 
 class AdminDetailView(SuperAdminAPIView):
@@ -12,24 +14,24 @@ class AdminDetailView(SuperAdminAPIView):
             data = Users.admin.get(pk=user_id)
             serializer = UserSerializer(data, many=False)
         except:
-            return Response({"detail":"No Admin Found"}, status=404)
+            return Response({"detail": "No Admin Found"}, status=404)
         return Response(serializer.data)
-    
 
-        
 
 class AdminListView(GenericsSuperAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('fullname','email')
+    search_fields = ("fullname", "email")
+
     def get_queryset(self):
         return Users.admin.all()
-    
+
 
 class AdminDeletedListView(GenericsSuperAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('fullname','email')
+    search_fields = ("fullname", "email")
+
     def get_queryset(self):
         return Users.admindeleted.all()
 
@@ -37,10 +39,10 @@ class AdminDeletedListView(GenericsSuperAdminAPIView):
 class StaffListView(GenericsAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('fullname','email')
+    search_fields = ("fullname", "email")
+
     def get_queryset(self):
         return Users.staff.all()
-    
 
 
 class StaffDetailView(AdminAPIView):
@@ -50,16 +52,16 @@ class StaffDetailView(AdminAPIView):
             serializer = UserSerializer(data, many=False)
             return Response(serializer.data)
         except:
-            return Response({"detail":"No Staff Found"}, status=404)
-    
+            return Response({"detail": "No Staff Found"}, status=404)
+
 
 class StaffDeletedListView(GenericsAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ('fullname','email')
+    search_fields = ("fullname", "email")
+
     def get_queryset(self):
         return Users.staffdeleted.all()
-
 
 
 class UserDetailView(AuthenticatedAPIView):

@@ -1,4 +1,4 @@
-FROM python:3.13-slim-bookworm  AS dev
+FROM python:3.10.16-bookworm AS dev
 
 ARG DJANGO_ENV 
 
@@ -36,6 +36,24 @@ RUN poetry install
 COPY . .
 
 
-RUN chmod +x /backend/script.sh
+RUN chmod +x /backend/build.sh
 
-CMD /bin/sh -c /backend/script.sh
+
+
+CMD ["/bin/sh", "-c", "/backend/build.sh"]
+
+
+
+# To run and build Directly without using docker-compose 
+
+
+# To Build
+
+# docker build -t hellotrekers-backend-prod-image -f Dockerfile.production .
+
+# To Run
+# docker run -it --rm -e DJANGO_ENV=production  -p 8081:8081  --name hellotrekers-backend-prod   hellotrekers-backend-prod-image
+
+
+# From env file
+# docker run -it --rm --env-file .env  -p 8081:8081  --name hellotrekers-backend-prod  hellotrekers-backend-prod-image

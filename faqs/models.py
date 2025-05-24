@@ -1,7 +1,10 @@
 from django.db import models
 from django.utils import timezone
+
+from core.models import BaseModel
+
 # Create your models here.
-class FAQ(models.Model):
+class FAQ(BaseModel):
     question = models.TextField(blank=False, null=False)
     description = models.TextField(blank=False, null=False)
 
@@ -15,4 +18,3 @@ class FAQ(models.Model):
 
     class Meta:
         db_table = "faqs"
-

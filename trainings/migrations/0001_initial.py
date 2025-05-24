@@ -2,8 +2,9 @@
 
 import django.db.models.deletion
 import django.utils.timezone
-import utils.save_image
 from django.db import migrations, models
+
+import utils.save_image
 
 
 class Migration(migrations.Migration):

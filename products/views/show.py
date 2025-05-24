@@ -1,9 +1,9 @@
 from rest_framework import status
 from rest_framework.response import Response
-from products.serializers import ProductSerializer
-from products.models import Products
-from core.permissions import  AuthenticatedAPIView
 
+from core.permissions import AuthenticatedAPIView
+from products.models import Products
+from products.serializers import ProductSerializer
 
 
 class ProductShowView(AuthenticatedAPIView):
@@ -11,11 +11,10 @@ class ProductShowView(AuthenticatedAPIView):
         try:
             product = Products.objects.get(id=product_id)
         except Products.DoesNotExist:
-            return Response({"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND)
-        data = {
-            "modified_by" :request.user.id,
-            "is_hidden": False
-        }
+            return Response(
+                {"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND
+            )
+        data = {"modified_by": request.user.id, "is_hidden": False}
         serializer = ProductSerializer(instance=product, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()

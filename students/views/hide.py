@@ -1,19 +1,20 @@
 from rest_framework import status
 from rest_framework.response import Response
-from students.serializers import StudentSerializer
+
+from core.permissions import AuthenticatedAPIView
 from students.models import Students
-from core.permissions import  AuthenticatedAPIView
+from students.serializers import StudentSerializer
+
 
 class StudentHideView(AuthenticatedAPIView):
     def patch(self, request, student_id):
         try:
             student = Students.objects.get(id=student_id)
         except Students.DoesNotExist:
-            return Response({"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND)
-        data = {
-            "modified_by" :request.user.id,
-            "is_hidden": True
-        }
+            return Response(
+                {"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND
+            )
+        data = {"modified_by": request.user.id, "is_hidden": True}
         serializer = StudentSerializer(instance=student, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()
@@ -21,18 +22,15 @@ class StudentHideView(AuthenticatedAPIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-
-
 class StudentRemoveVerificationView(AuthenticatedAPIView):
     def patch(self, request, student_id):
         try:
             student = Students.objects.get(id=student_id)
         except Students.DoesNotExist:
-            return Response({"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND)
-        data = {
-            "modified_by" :request.user.id,
-            "is_verified": False
-        }
+            return Response(
+                {"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND
+            )
+        data = {"modified_by": request.user.id, "is_verified": False}
         serializer = StudentSerializer(instance=student, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()
