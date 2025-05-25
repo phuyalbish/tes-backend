@@ -9,7 +9,7 @@ from certifications.views.get import (CertificationDetailView,
 urlpatterns = [
     # path("certificate/", CertificationListView.as_view(), name='certifications-list'),
     path(
-        "certificate/<str:certificate_id>/",
+        "certificate/<str:name>/<str:certificate_id>/",
         CertificationDetailView.as_view(),
         name="certifications-detail",
     ),
