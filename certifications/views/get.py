@@ -1,5 +1,11 @@
 from rest_framework import filters
 from rest_framework.response import Response
+from django.http import FileResponse, Http404
+from django.conf import settings
+import os
+
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.encoding import smart_str
 
 from certifications.models import Certifications
 from certifications.serializers import CertificationSerializer
@@ -8,9 +14,9 @@ from core.permissions import (AllowAnyAPIView, GenericsAllowAnyAPIView,
 
 
 # class CertificationDetailView(AllowAnyAPIView):
-#     def get(self, request, certificate_id):
+#     def get(self, request, id):
 #         try:
-#             data = Certifications.objects.get(certificate_id=certificate_id)
+#             data = Certifications.objects.get(id=id)
 #             serializer = CertificationSerializer(data, many=False)
 #         except:
 #             return Response({"detail": "No Certification Found"}, status=404)
@@ -18,11 +24,27 @@ from core.permissions import (AllowAnyAPIView, GenericsAllowAnyAPIView,
 
 
 
+
+
+class CertificateDownloadView(AllowAnyAPIView):
+    def get(self, request, filename):
+        file_path = os.path.join(settings.MEDIA_ROOT, 'certification_images', filename)
+
+        if not os.path.exists(file_path):
+            raise Http404("Certificate not found")
+
+        response = FileResponse(open(file_path, 'rb'), content_type='image/png')
+        response['Content-Disposition'] = f'attachment; filename="{smart_str(filename)}"'
+        response['Access-Control-Allow-Origin'] = '*'
+        return response
+
+
+
 class CertificationDetailView(AllowAnyAPIView):
-    def get(self, request, name, certificate_id):
+    def get(self, request, name, id):
         try:
             data = Certifications.objects.get(
-                certificate_id=certificate_id,
+                id=id,
                 student__name__iexact=name
             )
             serializer = CertificationSerializer(data, many=False)

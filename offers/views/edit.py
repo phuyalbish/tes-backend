@@ -18,7 +18,6 @@ class OfferUpdateView(AuthenticatedAPIView):
                 {"msg": "Offer not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = OfferSerializer(instance=offer, data=request.data, partial=True)
 
         try:

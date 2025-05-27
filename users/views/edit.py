@@ -17,7 +17,6 @@ class ProfileUpdateView(AuthenticatedAPIView):
         except Users.DoesNotExist:
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
 
-        request.data["modified_by"] = request.user.id
         serializer = UserSerializer(instance=user, data=request.data, partial=True)
 
         try:
@@ -38,8 +37,6 @@ class StaffUpdateView(AdminAPIView):
             user = Users.staff.get(id=user_id)
         except Users.DoesNotExist:
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
-
-        request.data["modified_by"] = request.user.id
         serializer = UserSerializer(instance=user, data=request.data, partial=True)
 
         try:
@@ -63,7 +60,6 @@ class AdminUpdateView(SuperAdminAPIView):
         except Users.DoesNotExist:
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
 
-        request.data["modified_by"] = request.user.id
         serializer = UserSerializer(instance=user, data=request.data, partial=True)
 
         try:

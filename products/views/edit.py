@@ -21,7 +21,6 @@ class ProductUpdateView(AuthenticatedAPIView):
                 {"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = ProductSerializer(
             instance=product, data=request.data, partial=True
         )
@@ -46,7 +45,7 @@ class ProductSalesIncreaseView(AuthenticatedAPIView):
             return Response(
                 {"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND
             )
-        data = {"modified_by": request.user.id, "sales": product.sales + 1}
+        data = { "sales": product.sales + 1}
         serializer = ProductSerializer(instance=product, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()
@@ -63,7 +62,7 @@ class ProductSalesDecreaseView(AuthenticatedAPIView):
                 {"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND
             )
         if product.sales > 0:
-            data = {"modified_by": request.user.id, "sales": product.sales - 1}
+            data = { "sales": product.sales - 1}
             serializer = ProductSerializer(instance=product, data=data, partial=True)
             if serializer.is_valid():
                 serializer.save()
@@ -139,7 +138,6 @@ class CategoryUpdateView(AuthenticatedAPIView):
                 {"msg": "Category not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = CategorySerializer(
             instance=category, data=request.data, partial=True
         )
@@ -168,8 +166,6 @@ class BrandUpdateView(AuthenticatedAPIView):
             return Response(
                 {"msg": "Brand not found!"}, status=status.HTTP_404_NOT_FOUND
             )
-
-        request.data["modified_by"] = request.user.id
         serializer = BrandSerializer(instance=brand, data=request.data, partial=True)
 
         try:

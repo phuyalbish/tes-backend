@@ -24,8 +24,6 @@ class StudentCreateView(AuthenticatedAPIView):
                     "Phone number already used.", status=status.HTTP_400_BAD_REQUEST
                 )
             except:
-                request.data["created_by"] = request.user.id
-                request.data["modified_by"] = request.user.id
                 serializer = StudentSerializer(data=request.data)
                 if serializer.is_valid():
                     serializer.save()
@@ -48,18 +46,12 @@ class StudentCreateRegisterView(AllowAnyAPIView):
                     "Phone number already used.", status=status.HTTP_400_BAD_REQUEST
                 )
             except:
-
                 request.data["is_verified"] = False
                 request.data["is_hidden"] = True
                 request.data["testimonial_heading"] = ""
                 request.data["testimonial_body"] = ""
-                request.data["bio"] = ""
-                request.data["education"] = ""
-                request.data["qualifications"] = ""
+                request.data["qualifications_or_education"] = ""
                 request.data["testimonial_body"] = ""
-
-                request.data["created_by"] = request.user.id
-                request.data["modified_by"] = request.user.id
                 serializer = StudentSerializer(data=request.data)
                 if serializer.is_valid():
 

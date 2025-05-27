@@ -17,8 +17,6 @@ class OfferCreateView(AuthenticatedAPIView):
                 "Offer name already used.", status=status.HTTP_400_BAD_REQUEST
             )
         except:
-            request.data["created_by"] = request.user.id
-            request.data["modified_by"] = request.user.id
             serializer = OfferSerializer(data=request.data)
             if serializer.is_valid():
                 serializer.save()

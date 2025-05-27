@@ -32,10 +32,7 @@ class Offers(BaseModel):
     link_style = models.CharField(max_length=20, default="Route", choices=LINK_CHOICES)
     button_text = models.CharField(max_length=25, blank=False, null=False)
     button_link = models.CharField(max_length=200, blank=False, null=False)
-    created_by = models.IntegerField(null=True)
     deadline = models.DateTimeField(default=timezone.now)
-    created_at = models.DateTimeField(default=timezone.now)
-    modified_by = models.IntegerField(null=True)
 
     objects = AllOfferManager()
     home = HomeOfferManager()

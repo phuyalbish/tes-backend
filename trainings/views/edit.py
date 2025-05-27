@@ -21,7 +21,6 @@ class TrainingUpdateView(AuthenticatedAPIView):
                 {"msg": "Training not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = TrainingSerializer(
             instance=training, data=request.data, partial=True
         )

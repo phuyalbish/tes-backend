@@ -11,8 +11,6 @@ class CreateFeatureView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
 
     def post(self, request):
-        request.data["created_by"] = request.user.id
-        request.data["modified_by"] = request.user.id
         serializer = FeatureSerializer(data=request.data)
 
         if serializer.is_valid():
@@ -26,7 +24,6 @@ class CreateSlideImageView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
 
     def post(self, request):
-        request.data["created_by"] = request.user.id
         serializer = SlideImageSerializer(data=request.data)
 
         if serializer.is_valid():
@@ -40,7 +37,6 @@ class CreateSlideProductImageView(AuthenticatedAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
 
     def post(self, request):
-        request.data["created_by"] = request.user.id
         serializer = SlideProductImageSerializer(data=request.data)
 
         if serializer.is_valid():

@@ -18,7 +18,6 @@ class CertificationUpdateView(AuthenticatedAPIView):
                 {"msg": "Certification not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = CertificationSerializer(
             instance=certification, data=request.data, partial=True
         )

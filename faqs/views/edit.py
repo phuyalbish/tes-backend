@@ -15,8 +15,6 @@ class FAQUpdateView(AuthenticatedAPIView):
             faq = FAQ.objects.get(id=faq_id)
         except FAQ.DoesNotExist:
             return Response({"msg": "FAQ not found!"}, status=status.HTTP_404_NOT_FOUND)
-
-        request.data["modified_by"] = request.user.id
         serializer = FAQSerializer(instance=faq, data=request.data, partial=True)
 
         if serializer.is_valid():

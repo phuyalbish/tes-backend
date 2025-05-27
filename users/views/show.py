@@ -7,10 +7,10 @@ from users.views.decorator import (AdminEnableDisableDecorator,
 class StaffShowView(AdminAPIView):
     @StaffEnableDisableDecorator()
     def patch(self, request, user_id):
-        return {"modified_by": request.user.id, "is_hidden": False}
+        return {"is_hidden": False}
 
 
 class AdminShowView(SuperAdminAPIView):
     @AdminEnableDisableDecorator()
     def patch(self, request, user_id):
-        return {"modified_by": request.user.id, "is_g¥hidden": False}
+        return {"is_g¥hidden": False}

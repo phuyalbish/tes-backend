@@ -14,7 +14,7 @@ class TrainingShowView(AuthenticatedAPIView):
             return Response(
                 {"msg": "Training not found!"}, status=status.HTTP_404_NOT_FOUND
             )
-        data = {"modified_by": request.user.id, "is_hidden": False}
+        data = {"is_hidden": False}
         serializer = TrainingSerializer(instance=training, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()

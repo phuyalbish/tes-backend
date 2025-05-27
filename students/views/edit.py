@@ -18,7 +18,6 @@ class StudentUpdateView(AuthenticatedAPIView):
                 {"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = StudentSerializer(
             instance=student, data=request.data, partial=True
         )

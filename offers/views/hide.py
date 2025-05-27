@@ -16,7 +16,6 @@ class OfferHomeView(AuthenticatedAPIView):
                 {"msg": "Offer not found!"}, status=status.HTTP_404_NOT_FOUND
             )
         data = {
-            "modified_by": request.user.id,
             "shown_in_home_page": not offer.shown_in_home_page,
         }
         serializer = OfferSerializer(instance=offer, data=data, partial=True)
@@ -35,7 +34,6 @@ class OfferTrainingView(AuthenticatedAPIView):
                 {"msg": "Offer not found!"}, status=status.HTTP_404_NOT_FOUND
             )
         data = {
-            "modified_by": request.user.id,
             "shown_in_training_page": not offer.shown_in_training_page,
         }
         serializer = OfferSerializer(instance=offer, data=data, partial=True)
@@ -54,7 +52,6 @@ class OfferProductView(AuthenticatedAPIView):
                 {"msg": "Offer not found!"}, status=status.HTTP_404_NOT_FOUND
             )
         data = {
-            "modified_by": request.user.id,
             "shown_in_product_page": not offer.shown_in_product_page,
         }
         serializer = OfferSerializer(instance=offer, data=data, partial=True)
@@ -73,7 +70,6 @@ class OfferDisplayView(AuthenticatedAPIView):
                 {"msg": "Offer not found!"}, status=status.HTTP_404_NOT_FOUND
             )
         data = {
-            "modified_by": request.user.id,
             "display_id": generate_random_with_timestamp(),
         }
         serializer = OfferSerializer(instance=offer, data=data, partial=True)

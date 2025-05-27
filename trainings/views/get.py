@@ -213,6 +213,5 @@ class TrainingSimilarLevelListView(GenericsAllowAnyAPIView):
             return NotFound({"detail": "No Training Found"})
         return (
             Trainings.objects.filter(level=search_training.level)
-            .exclude(pk=search_training.pk)
-            .order_by("-created_at")[:4]
+            .exclude(pk=search_training.pk)[:4]
         )

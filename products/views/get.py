@@ -186,6 +186,5 @@ class ProductSimilarListView(GenericsAllowAnyAPIView):
             Products.objects.filter(
                 Q(category=search_product.category) | Q(brand=search_product.brand)
             )
-            .exclude(pk=search_product.pk)
-            .order_by("-created_at")[:4]
+            .exclude(pk=search_product.pk)[:4]
         )

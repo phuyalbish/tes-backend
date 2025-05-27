@@ -24,9 +24,6 @@ class Users(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True)
     is_deleted = models.BooleanField(default=False)
     is_hidden = models.BooleanField(default=False)
-    created_by = models.IntegerField(null=True)
-    created_at = models.DateTimeField(default=timezone.now)
-    modified_by = models.IntegerField(null=True)
 
     groups = models.ManyToManyField(Group, related_name="staff_permission", blank=True)
     user_permissions = models.ManyToManyField(

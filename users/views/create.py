@@ -13,8 +13,6 @@ class StaffCreateView(AdminAPIView):
             Users.objects.get(username=request.data["username"])
             return Response("username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
-            request.data["created_by"] = request.user.id
-            request.data["modified_by"] = request.user.id
             serializer = UserSerializer(data=request.data)
             if serializer.is_valid():
                 serializer.save()
@@ -31,8 +29,6 @@ class AdminCreateView(SuperAdminAPIView):
             Users.objects.get(username=request.data["username"])
             return Response("username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
-            request.data["created_by"] = request.user.id
-            request.data["modified_by"] = request.user.id
             request.data["is_staff"] = True
             serializer = UserSerializer(data=request.data)
             if serializer.is_valid():

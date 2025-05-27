@@ -26,7 +26,6 @@ class Trainings(BaseModel):
     price = models.IntegerField(default=0, null=False)
     slug = models.SlugField(unique=True, null=False, blank=True)
     start_date = models.DateTimeField(default=timezone.now)
-    end_date = models.DateTimeField(default=timezone.now)
     level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default="Basic")
     key_topics=models.CharField(max_length=150, blank=False, null=False, default="Default Topic")
     certificated = models.CharField(
@@ -43,9 +42,6 @@ class Trainings(BaseModel):
         default="/default/default_image.png",
     )
     is_hidden = models.BooleanField(default=False)
-    created_by = models.IntegerField(null=True)
-    created_at = models.DateTimeField(default=timezone.now)
-    modified_by = models.IntegerField(null=True)
 
     objects = AllTrainingManager()
     hidden = HiddenTrainingManager()

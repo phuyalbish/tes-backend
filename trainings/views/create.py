@@ -20,8 +20,6 @@ class TrainingCreateView(AuthenticatedAPIView):
                 "Training name already used.", status=status.HTTP_400_BAD_REQUEST
             )
         except:
-            request.data["created_by"] = request.user.id
-            request.data["modified_by"] = request.user.id
             serializer = TrainingSerializer(data=request.data)
             if serializer.is_valid():
                 serializer.save()

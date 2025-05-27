@@ -15,7 +15,7 @@ class StudentShowView(AuthenticatedAPIView):
             return Response(
                 {"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND
             )
-        data = {"modified_by": request.user.id, "is_hidden": False}
+        data = {"is_hidden": False}
         serializer = StudentSerializer(instance=student, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()
@@ -31,7 +31,7 @@ class StudentVerificationView(AuthenticatedAPIView):
             return Response(
                 {"msg": "Student not found!"}, status=status.HTTP_404_NOT_FOUND
             )
-        data = {"modified_by": request.user.id, "is_verified": True}
+        data = {"is_verified": True}
         serializer = StudentSerializer(instance=student, data=data, partial=True)
         if serializer.is_valid():
 

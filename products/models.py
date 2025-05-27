@@ -75,9 +75,6 @@ class Products(BaseModel):
         default="/default/default_image.png",
     )
     is_hidden = models.BooleanField(default=False)
-    created_by = models.IntegerField(null=True)
-    created_at = models.DateTimeField(default=timezone.now)
-    modified_by = models.IntegerField(null=True)
 
     objects = AllProductManager()
     hidden = HiddenProductManager()

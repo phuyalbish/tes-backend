@@ -14,7 +14,6 @@ class ProductShowView(AuthenticatedAPIView):
             return Response(
                 {"msg": "Product not found!"}, status=status.HTTP_404_NOT_FOUND
             )
-        data = {"modified_by": request.user.id, "is_hidden": False}
         serializer = ProductSerializer(instance=product, data=data, partial=True)
         if serializer.is_valid():
             serializer.save()

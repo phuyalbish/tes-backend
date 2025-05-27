@@ -18,7 +18,6 @@ class UpdateFeatureView(AuthenticatedAPIView):
                 {"msg": "Feature not found!"}, status=status.HTTP_404_NOT_FOUND
             )
 
-        request.data["modified_by"] = request.user.id
         serializer = FeatureSerializer(
             instance=feature, data=request.data, partial=True
         )

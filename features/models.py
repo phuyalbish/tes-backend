@@ -13,8 +13,6 @@ class SlideImage(BaseModel):
         default="/default/default_slide_image.png",
     )
     link = models.CharField(max_length=300, blank=True, null=True)
-    created_by = models.IntegerField(null=True)
-    created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
         db_table = "slide_image"
@@ -30,8 +28,6 @@ class SlideProductImage(BaseModel):
         blank=True,
         default="/default/default_slide_image.png",
     )
-    created_by = models.IntegerField(null=True)
-    created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
         db_table = "slide_product_image"
@@ -43,10 +39,6 @@ class SlideProductImage(BaseModel):
 class Features(BaseModel):
     name = models.CharField(max_length=100, blank=False, null=False)
     description = models.TextField(blank=False, null=False)
-
-    created_by = models.IntegerField(null=True)
-    created_at = models.DateTimeField(default=timezone.now)
-    modified_by = models.IntegerField(null=True)
 
     class Meta:
         db_table = "features"
