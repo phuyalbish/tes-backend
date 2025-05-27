@@ -10,16 +10,16 @@ from users.serializers import UserSerializer
 
 class LoginView(APIView):
     def post(self, request):
-        email = request.data.get("email")
+        username = request.data.get("username")
         password = request.data.get("password")
 
-        if not email or not password:
+        if not username or not password:
             return Response(
-                {"msg": "Both email and password field are required"},
+                {"msg": "Both username and password field are required"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        user = Users.objects.get(email=email)
+        user = Users.objects.get(username=username)
         if user == None:
             return Response(
                 {"msg": "User doesn't exist"}, status=status.HTTP_401_UNAUTHORIZED

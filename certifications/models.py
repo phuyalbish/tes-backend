@@ -23,6 +23,10 @@ class Certifications(BaseModel):
         null=True,
         related_name="certification_training",
     )
+    starting_at = models.DateTimeField(default=timezone.now)
+    ending_at = models.DateTimeField(default=timezone.now)
+
+
     certified_at = models.DateTimeField(default=timezone.now)
 
     objects = CertificationManager()

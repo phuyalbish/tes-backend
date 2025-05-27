@@ -1,7 +1,7 @@
 from django.contrib import admin
 
-from features.models import Features, SlideImage
+from features.models import Features, SlideImage, SlideProductImage
 
 admin.site.register(Features)
 admin.site.register(SlideImage)
-# Register your models here.
+admin.site.register(SlideProductImage)

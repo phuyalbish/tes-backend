@@ -10,7 +10,7 @@ from .manager import (AdminDeletedManager, AdminManager, StaffDeletedManager,
 
 
 class Users(AbstractBaseUser, PermissionsMixin):
-    email = models.CharField(max_length=50, null=False, unique=True)
+    username = models.CharField(max_length=50, null=False, unique=True)
     fullname = models.CharField(max_length=50)
     position = models.CharField(max_length=100)
     img_profile = models.ImageField(
@@ -39,10 +39,10 @@ class Users(AbstractBaseUser, PermissionsMixin):
     staffdeleted = StaffDeletedManager()
     admindeleted = AdminDeletedManager()
 
-    USERNAME_FIELD = "email"
+    USERNAME_FIELD = "username"
 
     def __str__(self):
-        return self.email
+        return self.username
 
     class Meta:
         db_table = "users"

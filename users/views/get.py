@@ -21,7 +21,7 @@ class AdminDetailView(SuperAdminAPIView):
 class AdminListView(GenericsSuperAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ("fullname", "email")
+    search_fields = ("fullname", "username")
 
     def get_queryset(self):
         return Users.admin.all()
@@ -30,7 +30,7 @@ class AdminListView(GenericsSuperAdminAPIView):
 class AdminDeletedListView(GenericsSuperAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ("fullname", "email")
+    search_fields = ("fullname", "username")
 
     def get_queryset(self):
         return Users.admindeleted.all()
@@ -39,7 +39,7 @@ class AdminDeletedListView(GenericsSuperAdminAPIView):
 class StaffListView(GenericsAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ("fullname", "email")
+    search_fields = ("fullname", "username")
 
     def get_queryset(self):
         return Users.staff.all()
@@ -58,7 +58,7 @@ class StaffDetailView(AdminAPIView):
 class StaffDeletedListView(GenericsAdminAPIView):
     serializer_class = UserSerializer
     filter_backends = (filters.SearchFilter,)
-    search_fields = ("fullname", "email")
+    search_fields = ("fullname", "username")
 
     def get_queryset(self):
         return Users.staffdeleted.all()

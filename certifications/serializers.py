@@ -13,7 +13,7 @@ class CertificationSerializer(serializers.ModelSerializer):
 
     def get_trainings(self, obj):
         if obj.training:
-            return {"name": obj.training.name, "duration": obj.training.duration}
+            return {"name": obj.training.name, "duration": obj.training.duration, "key_topics": obj.training.key_topics}
         return None
 
     def get_students(self, obj):

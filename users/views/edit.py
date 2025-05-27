@@ -21,8 +21,8 @@ class ProfileUpdateView(AuthenticatedAPIView):
         serializer = UserSerializer(instance=user, data=request.data, partial=True)
 
         try:
-            Users.objects.exclude(id=request.user.id).get(email=request.data["email"])
-            return Response("Email already used", status=status.HTTP_400_BAD_REQUEST)
+            Users.objects.exclude(id=request.user.id).get(username=request.data["username"])
+            return Response("Username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
             if serializer.is_valid():
                 serializer.save()
@@ -43,10 +43,10 @@ class StaffUpdateView(AdminAPIView):
         serializer = UserSerializer(instance=user, data=request.data, partial=True)
 
         try:
-            Users.objects.exclude(email=request.data["email"]).get(
-                email=request.data["email"]
+            Users.objects.exclude(username=request.data["username"]).get(
+                username=request.data["username"]
             )
-            return Response("Email already used", status=status.HTTP_400_BAD_REQUEST)
+            return Response("Username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
             if serializer.is_valid():
                 serializer.save()
@@ -67,10 +67,10 @@ class AdminUpdateView(SuperAdminAPIView):
         serializer = UserSerializer(instance=user, data=request.data, partial=True)
 
         try:
-            Users.objects.exclude(email=request.data["email"]).get(
-                email=request.data["email"]
+            Users.objects.exclude(username=request.data["username"]).get(
+                username=request.data["username"]
             )
-            return Response("Email already used", status=status.HTTP_400_BAD_REQUEST)
+            return Response("Username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
             if serializer.is_valid():
                 serializer.save()

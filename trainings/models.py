@@ -28,6 +28,7 @@ class Trainings(BaseModel):
     start_date = models.DateTimeField(default=timezone.now)
     end_date = models.DateTimeField(default=timezone.now)
     level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default="Basic")
+    key_topics=models.CharField(max_length=150, blank=False, null=False, default="Default Topic")
     certificated = models.CharField(
         max_length=20, choices=CERTIFICATE_CHOICES, default="Provided"
     )

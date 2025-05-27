@@ -10,8 +10,8 @@ from users.serializers import UserSerializer
 class StaffCreateView(AdminAPIView):
     def post(self, request):
         try:
-            Users.objects.get(email=request.data["email"])
-            return Response("Email already used", status=status.HTTP_400_BAD_REQUEST)
+            Users.objects.get(username=request.data["username"])
+            return Response("username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
             request.data["created_by"] = request.user.id
             request.data["modified_by"] = request.user.id
@@ -28,8 +28,8 @@ class AdminCreateView(SuperAdminAPIView):
 
     def post(self, request):
         try:
-            Users.objects.get(email=request.data["email"])
-            return Response("Email already used", status=status.HTTP_400_BAD_REQUEST)
+            Users.objects.get(username=request.data["username"])
+            return Response("username already used", status=status.HTTP_400_BAD_REQUEST)
         except:
             request.data["created_by"] = request.user.id
             request.data["modified_by"] = request.user.id
