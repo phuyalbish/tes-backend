@@ -27,14 +27,14 @@ from core.permissions import (AllowAnyAPIView, GenericsAllowAnyAPIView,
 
 
 class CertificateDownloadView(AllowAnyAPIView):
-    def get(self, request, filename):
+    def get(self, request, filename, displayname):
         file_path = os.path.join(settings.MEDIA_ROOT, 'certification_images', filename)
 
         if not os.path.exists(file_path):
             raise Http404("Certificate not found")
 
         response = FileResponse(open(file_path, 'rb'), content_type='image/png')
-        response['Content-Disposition'] = f'attachment; filename="{smart_str(filename)}"'
+        response['Content-Disposition'] = f'attachment; filename="{smart_str(displayname)}"'
         response['Access-Control-Allow-Origin'] = '*'
         return response
 

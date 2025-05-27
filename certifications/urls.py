@@ -27,5 +27,5 @@ urlpatterns = [
         CertificationDeleteView.as_view(),
         name="certifications-delete",
     ),
-    path('download/certificate/<str:filename>/', CertificateDownloadView.as_view(), name='download_certificate')
+    path('download/certificate/<str:filename>/<str:displayname>', CertificateDownloadView.as_view(), name='download_certificate')
 ]
