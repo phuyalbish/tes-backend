@@ -50,6 +50,10 @@ jobs:
           --exclude='.DS_Store' \
           --exclude='node_modules/' \
           --exclude='media/' \
+          --exclude='tmp/' \
+          --exclude='.htaccess' \
+          --exclude='passenger_wsgi.py' \
+          --exclude='public/' \
           ./ \
           ${{ secrets.SSH_USERNAME }}@${{ secrets.SERVER_IP }}:/home/${{ secrets.SSH_USERNAME }}/technoesbknd/
 
