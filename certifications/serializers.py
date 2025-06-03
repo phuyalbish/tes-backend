@@ -22,7 +22,7 @@ class CertificationSerializer(serializers.ModelSerializer):
                 "name": obj.student.name,
                 "gender": obj.student.gender,
                 "profile": (
-                    obj.student.profile_img.url if obj.student.profile_img else None
+                    obj.student.image.url if obj.student.image else None
                 ),
             }
         return None

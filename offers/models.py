@@ -16,7 +16,7 @@ class Offers(BaseModel):
     )
     heading = models.CharField(max_length=100, blank=False, null=False)
     sub_heading = models.CharField(max_length=300, blank=False, null=False)
-    banner_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_offer_media,
         null=True,
         blank=True,

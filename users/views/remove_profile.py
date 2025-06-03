@@ -17,21 +17,21 @@ class ProfileImageRemoveView(AuthenticatedAPIView):
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
         try:
             if (
-                user.img_profile
-                and user.img_profile != "uploads/default/defaultUser.jpg"
+                user.image
+                and user.image != "uploads/default/defaultUser.jpg"
             ):
-                current_img_path = user.img_profile.path
-                if os.path.exists(current_img_path):
-                    os.remove(current_img_path)
-                user.img_profile = "uploads/default/defaultUser.jpg"
+                current_image_path = user.image.path
+                if os.path.exists(current_image_path):
+                    os.remove(current_image_path)
+                user.image = "uploads/default/defaultUser.jpg"
                 user.save()
                 return Response(
                     {"message": "Profile image deleted and updated successfully."},
                     status=status.HTTP_204_NO_CONTENT,
                 )
             else:
-                if not user.img_profile:
-                    user.img_profile = "uploads/default/defaultUser.jpg"
+                if not user.image:
+                    user.image = "uploads/default/defaultUser.jpg"
                     user.save()
                     return Response(
                         {

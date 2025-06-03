@@ -21,7 +21,7 @@ class TrainingSearchSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Trainings
-        fields = ["id", "name", "slug", "description", "main_img", "type"]
+        fields = ["id", "name", "slug", "description", "image", "type"]
 
     def get_type(self, obj):
         return "Training"

@@ -5,6 +5,10 @@ This is the base settings.py where both production and development enviromnent s
 import os
 from pathlib import Path
 
+import cloudinary
+import cloudinary.api
+import cloudinary.uploader
+
 import environ
 
 from core.config import REFRESH_LIFETIME, TOKEN_LIFETIME
@@ -158,11 +162,11 @@ SIMPLE_JWT = {
 }
 
 
-# cloudinary.config(
-#     cloud_name=env("CLOUDINARY_CLOUD_NAME"),
-#     api_key=env("CLOUDINARY_API_NAME"),
-#     api_secret=env("CLOUDINARY_API_SECRET"),
-# )
+cloudinary.config(
+    cloud_name=env("CLOUDINARY_CLOUD_NAME"),
+    api_key=env("CLOUDINARY_API_NAME"),
+    api_secret=env("CLOUDINARY_API_SECRET"),
+)
 
 
 

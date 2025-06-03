@@ -18,19 +18,19 @@ class CoverImageRemoveView(AuthenticatedAPIView):
             return Response({"msg": "User not found"}, status=status.HTTP_404_NOT_FOUND)
 
         try:
-            if user.img_cover and user.img_cover != "default/cover.jpeg":
-                current_img_path = user.img_cover.path
-                if os.path.exists(current_img_path):
-                    os.remove(current_img_path)
-                user.img_cover = "default/cover.jpeg"
+            if user.image and user.image != "default/cover.jpeg":
+                current_image_path = user.image.path
+                if os.path.exists(current_image_path):
+                    os.remove(current_image_path)
+                user.image = "default/cover.jpeg"
                 user.save()
                 return Response(
                     {"message": "Cover image deleted and updated successfully."},
                     status=status.HTTP_204_NO_CONTENT,
                 )
             else:
-                if not user.img_cover:
-                    user.img_cover = "default/cover.jpeg"
+                if not user.image:
+                    user.image = "default/cover.jpeg"
                     user.save()
                     return Response(
                         {

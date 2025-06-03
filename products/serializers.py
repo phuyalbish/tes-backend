@@ -54,7 +54,7 @@ class ProductSearchSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Products
-        fields = ["id", "name", "slug", "description", "main_img", "type"]
+        fields = ["id", "name", "slug", "description", "image", "type"]
 
     def get_type(self, obj):
         return "Product"

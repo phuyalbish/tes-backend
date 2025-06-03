@@ -35,7 +35,7 @@ class Trainings(BaseModel):
         max_length=100, blank=False, null=False, default="No Prior Knowledge Required"
     )
     seats = models.IntegerField(default=0, null=False)
-    main_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_training_media,
         null=True,
         blank=True,
@@ -68,7 +68,7 @@ class TrainingImages(BaseModel):
         Trainings, on_delete=models.CASCADE, related_name="training_images"
     )
     caption = models.CharField(max_length=200, blank=False, null=False)
-    other_images = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_training_media,
         null=True,
         blank=True,

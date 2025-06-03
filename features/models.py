@@ -6,7 +6,7 @@ from utils.save_image import save_to_basic_media, save_to_product_slide_media
 
 
 class SlideImage(BaseModel):
-    main_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_basic_media,
         null=True,
         blank=True,
@@ -22,7 +22,7 @@ class SlideImage(BaseModel):
 
 
 class SlideProductImage(BaseModel):
-    main_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_product_slide_media,
         null=True,
         blank=True,

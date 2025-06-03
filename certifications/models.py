@@ -18,7 +18,7 @@ class Certifications(BaseModel):
     id = models.CharField(primary_key=True, 
         max_length=10, unique=True, blank=False, null=False, editable=False
     )
-    certificate_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_certification_media,
         null=True,
         blank=True,

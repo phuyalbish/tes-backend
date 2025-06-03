@@ -11,7 +11,7 @@ from utils.save_image import (save_to_brand_media, save_to_category_media,
 
 class Categories(BaseModel):
     name = models.CharField(max_length=100, blank=False, null=False)
-    back_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_category_media,
         null=True,
         blank=True,
@@ -29,7 +29,7 @@ class Categories(BaseModel):
 
 class Brands(BaseModel):
     name = models.CharField(max_length=100, blank=False, null=False)
-    main_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_brand_media,
         null=True,
         blank=True,
@@ -68,7 +68,7 @@ class Products(BaseModel):
         null=True,
         related_name="product_categories",
     )
-    main_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_product_media,
         null=True,
         blank=True,
@@ -111,7 +111,7 @@ class ProductImages(BaseModel):
         Products, on_delete=models.CASCADE, related_name="product_images"
     )
     caption = models.CharField(max_length=200, blank=False, null=False)
-    img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_product_media,
         null=True,
         blank=True,

@@ -13,7 +13,7 @@ class Users(AbstractBaseUser, PermissionsMixin):
     username = models.CharField(max_length=50, null=False, unique=True)
     fullname = models.CharField(max_length=50)
     position = models.CharField(max_length=100)
-    img_profile = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_user_media,
         null=True,
         blank=True,

@@ -20,7 +20,7 @@ class Students(BaseModel):
     phone = models.BigIntegerField(blank=False, null=False)
     gender = models.CharField(max_length=6, choices=GENDER_CHOICES, default="Male")
     qualifications_or_education = models.CharField(max_length=100, blank=True, null=True)
-    profile_img = models.ImageField(
+    image = models.ImageField(
         upload_to=save_to_student_media,
         null=True,
         blank=True,
