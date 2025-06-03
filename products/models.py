@@ -1,23 +1,14 @@
 from django.db import models
-from django.utils import timezone
 from django.utils.text import slugify
 
 from core.models import BaseModel
 from products.manager import (AllProductManager, BrandManager, CategoryManager,
                               HiddenProductManager, ShownProductManager)
-from utils.save_image import (save_to_brand_media, save_to_category_media,
-                              save_to_product_media)
+from cloudinary.uploader import destroy
+from core.mixins import CloudinaryImageProcessingMixin
 
-
-class Categories(BaseModel):
+class Categories(CloudinaryImageProcessingMixin, BaseModel):
     name = models.CharField(max_length=100, blank=False, null=False)
-    image = models.ImageField(
-        upload_to=save_to_category_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
-
     objects = CategoryManager()
 
     class Meta:
@@ -26,16 +17,14 @@ class Categories(BaseModel):
     def __str__(self):
         return f"{self.id}: {self.name}"
 
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)
 
-class Brands(BaseModel):
+
+class Brands(CloudinaryImageProcessingMixin, BaseModel):
     name = models.CharField(max_length=100, blank=False, null=False)
-    image = models.ImageField(
-        upload_to=save_to_brand_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
-
     objects = BrandManager()
 
     class Meta:
@@ -44,8 +33,13 @@ class Brands(BaseModel):
     def __str__(self):
         return f"{self.id}: {self.name}"
 
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)
 
-class Products(BaseModel):
+
+class Products(CloudinaryImageProcessingMixin, BaseModel):
     STATUS_CHOICES = (
         ("Out of Stock", "Out of Stock"),
         ("Available", "Available"),
@@ -68,12 +62,7 @@ class Products(BaseModel):
         null=True,
         related_name="product_categories",
     )
-    image = models.ImageField(
-        upload_to=save_to_product_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
+
     is_hidden = models.BooleanField(default=False)
 
     objects = AllProductManager()
@@ -91,6 +80,12 @@ class Products(BaseModel):
     def __str__(self):
         return f"{self.id}: {self.name}"
 
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)
+
+
 
 class ProductSpecifications(BaseModel):
     product = models.ForeignKey(
@@ -106,20 +101,20 @@ class ProductSpecifications(BaseModel):
         return f"{self.id}: {self.heading} for {self.product}"
 
 
-class ProductImages(BaseModel):
+class ProductImages(CloudinaryImageProcessingMixin, BaseModel):
     product = models.ForeignKey(
         Products, on_delete=models.CASCADE, related_name="product_images"
     )
     caption = models.CharField(max_length=200, blank=False, null=False)
-    image = models.ImageField(
-        upload_to=save_to_product_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
+ 
 
     class Meta:
         db_table = "product_images"
 
     def __str__(self):
         return f"{self.id}: {self.product}"
+
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)

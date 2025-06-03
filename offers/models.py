@@ -5,10 +5,10 @@ from core.models import BaseModel
 from offers.manager import (AllOfferManager, HomeOfferManager,
                             ProductOfferManager, TrainingOfferManager)
 from utils.generate_random_number import generate_random_with_timestamp
-from utils.save_image import save_to_offer_media
+from cloudinary.uploader import destroy
+from core.mixins import CloudinaryImageProcessingMixin
 
-
-class Offers(BaseModel):
+class Offers(CloudinaryImageProcessingMixin, BaseModel):
     LINK_CHOICES = (
         ("Href", "Href"),
         ("Route", "Route"),
@@ -16,12 +16,7 @@ class Offers(BaseModel):
     )
     heading = models.CharField(max_length=100, blank=False, null=False)
     sub_heading = models.CharField(max_length=300, blank=False, null=False)
-    image = models.ImageField(
-        upload_to=save_to_offer_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
+
     shown_in_home_page = models.BooleanField(default=True)
     shown_in_product_page = models.BooleanField(default=False)
     shown_in_training_page = models.BooleanField(default=False)
@@ -44,3 +39,8 @@ class Offers(BaseModel):
 
     def __str__(self):
         return f"{self.id}: {self.heading}"
+
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)

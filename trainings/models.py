@@ -5,10 +5,11 @@ from django.utils.text import slugify
 from core.models import BaseModel
 from trainings.manager import (AllTrainingManager, HiddenTrainingManager,
                                ShownTrainingManager)
-from utils.save_image import save_to_training_media
 
+from cloudinary.uploader import destroy
+from core.mixins import CloudinaryImageProcessingMixin
 
-class Trainings(BaseModel):
+class Trainings(CloudinaryImageProcessingMixin, BaseModel):
     LEVEL_CHOICES = (
         ("Basic", "Basic"),
         ("Intermediate", "Intermediate"),
@@ -35,12 +36,6 @@ class Trainings(BaseModel):
         max_length=100, blank=False, null=False, default="No Prior Knowledge Required"
     )
     seats = models.IntegerField(default=0, null=False)
-    image = models.ImageField(
-        upload_to=save_to_training_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
     is_hidden = models.BooleanField(default=False)
 
     objects = AllTrainingManager()
@@ -58,25 +53,29 @@ class Trainings(BaseModel):
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
 
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)
+
     @classmethod
     def get_levels(self):
         return dict(self.LEVEL_CHOICES)
 
 
-class TrainingImages(BaseModel):
+class TrainingImages(CloudinaryImageProcessingMixin, BaseModel):
     training = models.ForeignKey(
         Trainings, on_delete=models.CASCADE, related_name="training_images"
     )
     caption = models.CharField(max_length=200, blank=False, null=False)
-    image = models.ImageField(
-        upload_to=save_to_training_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
 
     class Meta:
         db_table = "training_images"
+
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)
 
     def __str__(self):
         return f"{self.id}: {self.training}"

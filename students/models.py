@@ -1,15 +1,15 @@
 from django.db import models
-from django.utils import timezone
 
 from core.models import BaseModel
 from students.manager import (AllStudentManager, HiddenStudentManager,
                               NotVerifiedStudentManager, ShownStudentManager,
                               VerifiedStudentManager)
 from trainings.models import Trainings
-from utils.save_image import save_to_student_media
+from cloudinary.uploader import destroy
+from core.mixins import CloudinaryImageProcessingMixin
 
 
-class Students(BaseModel):
+class Students(CloudinaryImageProcessingMixin, BaseModel):
     GENDER_CHOICES = (
         ("Male", "Male"),
         ("Female", "Female"),
@@ -20,12 +20,6 @@ class Students(BaseModel):
     phone = models.BigIntegerField(blank=False, null=False)
     gender = models.CharField(max_length=6, choices=GENDER_CHOICES, default="Male")
     qualifications_or_education = models.CharField(max_length=100, blank=True, null=True)
-    image = models.ImageField(
-        upload_to=save_to_student_media,
-        null=True,
-        blank=True,
-        default="/default/default_image.png",
-    )
     is_hidden = models.BooleanField(default=True)
     is_verified = models.BooleanField(default=False)
     testimonial_heading = models.CharField(max_length=200, blank=True, null=True)
@@ -44,3 +38,8 @@ class Students(BaseModel):
 
     def __str__(self):
         return f"{self.id}: {self.name}"
+
+    def delete(self, *args, **kwargs):
+        if self.image:
+            destroy(self.image.public_id)
+        super().delete(*args, **kwargs)

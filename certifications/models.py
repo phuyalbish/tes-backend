@@ -5,7 +5,8 @@ from certifications.manager import CertificationManager
 from django.core.exceptions import ValidationError
 from students.models import Students
 from trainings.models import Trainings
-from utils.save_image import save_to_certification_media
+from cloudinary.uploader import destroy
+from core.mixins import CloudinaryImageProcessingMixin
 
 import string
 import random
@@ -14,14 +15,9 @@ def generate_short_id(length=8):
     characters = string.ascii_uppercase + string.digits
     return ''.join(random.choices(characters, k=length))
 
-class Certifications(BaseModel):
+class Certifications(CloudinaryImageProcessingMixin, BaseModel):
     id = models.CharField(primary_key=True, 
         max_length=10, unique=True, blank=False, null=False, editable=False
-    )
-    image = models.ImageField(
-        upload_to=save_to_certification_media,
-        null=True,
-        blank=True,
     )
     student = models.ForeignKey(
         Students,
