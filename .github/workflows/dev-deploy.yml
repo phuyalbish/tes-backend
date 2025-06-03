@@ -59,6 +59,7 @@ jobs:
         ssh -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_ed25519 ${{ secrets.SSH_USERNAME }}@${{ secrets.SERVER_IP }} << 'EOF'
           source /home/${{ secrets.SSH_USERNAME }}/virtualenv/technoesbknd/3.10/bin/activate
           cd /home/${{ secrets.SSH_USERNAME }}/technoesbknd
+          pip install -r requirements.txt
           python manage.py makemigrations --noinput
           python manage.py migrate --noinput
           python manage.py collectstatic --noinput
