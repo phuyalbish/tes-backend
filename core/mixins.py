@@ -3,6 +3,7 @@ from cloudinary.uploader import destroy, upload
 from django.db import models
 from utils.save_image import convert_image_to_webp, generate_unique_filename
 
+from django import forms
 
 class HomeImageProcessingMixin(models.Model):
     image = models.ImageField(upload_to="default/", null=True, blank=True)
@@ -35,19 +36,26 @@ class HomeImageProcessingMixin(models.Model):
 
         super().save(*args, **kwargs)
 
-
+from django.core.exceptions import ObjectDoesNotExist
+from cloudinary.uploader import upload, destroy
+from cloudinary.models import CloudinaryField
+from django.db import models
 
 class CloudinaryImageProcessingMixin(models.Model):
-    image = CloudinaryField("image")
+    image = CloudinaryField("image", null=True, blank=True)
 
     class Meta:
         abstract = True
 
     def save(self, *args, **kwargs):
+        old_image = None
+
         if self.pk:
-            old = self.__class__.objects.get(pk=self.pk)
-            if old.image and self.image != old.image:
-                destroy(old.image.public_id)
+            try:
+                old_instance = self.__class__.objects.get(pk=self.pk)
+                old_image = old_instance.image
+            except ObjectDoesNotExist:
+                pass
 
         if hasattr(self.image, "file"):
             model_name = self.__class__.__name__.lower()
@@ -59,4 +67,17 @@ class CloudinaryImageProcessingMixin(models.Model):
             )
             self.image = uploaded["public_id"]
 
+            if old_image and old_image.public_id != self.image:
+                destroy(old_image.public_id)
+
         super().save(*args, **kwargs)
+
+
+class ImageSizeValidationMixin:
+    MAX_IMAGE_SIZE = 9 * 1024 * 1024
+
+    def clean_image(self):
+        image = self.cleaned_data.get("image")
+        if image and image.size > self.MAX_IMAGE_SIZE:
+            raise forms.ValidationError("Image file size exceeds the maximum allowed size of 9 MB.")
+        return image

@@ -27,6 +27,7 @@ class Trainings(CloudinaryImageProcessingMixin, BaseModel):
     price = models.IntegerField(default=0, null=False)
     slug = models.SlugField(unique=True, null=False, blank=True)
     start_date = models.DateTimeField(default=timezone.now)
+    show_date = models.BooleanField(default=False)
     level = models.CharField(max_length=20, choices=LEVEL_CHOICES, default="Basic")
     key_topics=models.CharField(max_length=150, blank=False, null=False, default="Default Topic")
     certificated = models.CharField(

@@ -1,5 +1,10 @@
 from django.contrib import admin
 
 from students.models import Students
+from students.forms import StudentForm
 
-admin.site.register(Students)
+
+
+@admin.register(Students)
+class StidentAdmin(admin.ModelAdmin):
+    form = StudentForm
