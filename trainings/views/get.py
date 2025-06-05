@@ -23,7 +23,7 @@ from trainings.serializers import (TrainingFAQSerializer,
 class TrainingDetailView(AllowAnyAPIView):
     def get(self, request, training_slug):
         try:
-            data = Trainings.objects.get(slug=training_slug)
+            data = Trainings.shown.get(slug=training_slug)
             serializer = TrainingSerializer(data, many=False)
         except:
             return Response({"detail": "No Training Found"}, status=404)
@@ -33,7 +33,7 @@ class TrainingDetailView(AllowAnyAPIView):
 class TrainingIDView(AllowAnyAPIView):
     def get(self, request, training_slug):
         try:
-            data = Trainings.objects.get(slug=training_slug)
+            data = Trainings.shown.get(slug=training_slug)
             serializer = TrainingSerializer(data, many=False)
         except:
             return Response({"detail": "No Training Found"}, status=404)
@@ -44,7 +44,7 @@ class UpcomingTrainingView(AllowAnyAPIView):
     def get(self, request):
         try:
             now = timezone.now()
-            data = Trainings.objects.filter(start_date__gt=now)
+            data = Trainings.shown.filter(start_date__gt=now)
             serializer = TrainingSerializer(data, many=True)
         except Exception as e:
             print(e)
@@ -55,19 +55,18 @@ class UpcomingTrainingView(AllowAnyAPIView):
 class SearchListView(APIView):
 
     def get(self, request, search_name):
-        # First filter: Get Trainings and Products where name starts with the search term
-        trainings_results_start = Trainings.objects.filter(
+        trainings_results_start = Trainings.shown.filter(
             Q(name__istartswith=search_name)
         )
-        products_results_start = Products.objects.filter(
+        products_results_start = Products.shown.filter(
             Q(name__istartswith=search_name)
         )
 
-        trainings_results_contain = Trainings.objects.filter(
+        trainings_results_contain = Trainings.shown.filter(
             Q(name__icontains=search_name)
         ).exclude(id__in=trainings_results_start.values("id"))
 
-        products_results_contain = Products.objects.filter(
+        products_results_contain = Products.shown.filter(
             Q(name__icontains=search_name)
         ).exclude(id__in=products_results_start.values("id"))
 
@@ -103,7 +102,7 @@ class UpcomingTrainingView(GenericsAllowAnyAPIView):
 
     def get_queryset(self):
         now = timezone.now()
-        return Trainings.objects.filter(start_date__gt=now)
+        return Trainings.shown.filter(start_date__gt=now)
 
 
 class TrainingLevelView(AllowAnyAPIView):
@@ -120,8 +119,8 @@ class TrainingFilterLevelView(GenericsAllowAnyAPIView):
         level = self.request.query_params.get("levels", None)
         level = [level.strip() for level in level.split(",")]
         if level:
-            return Trainings.objects.filter(level__in=level)
-        return Trainings.objects.all()
+            return Trainings.shown.filter(level__in=level)
+        return Trainings.shown.all()
 
 
 class TrainingAllListView(GenericsAllowAnyAPIView):

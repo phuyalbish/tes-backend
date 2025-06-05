@@ -15,7 +15,7 @@ from products.serializers import (BrandSerializer, CategorySerializer,
 class ProductDetailView(AllowAnyAPIView):
     def get(self, request, product_slug):
         try:
-            data = Products.objects.get(slug=product_slug)
+            data = Products.shown.get(slug=product_slug)
             serializer = ProductSerializer(data, many=False)
         except:
             return Response({"detail": "No Product Found"}, status=404)
@@ -62,14 +62,14 @@ class ProductMostSellingListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
 
     def get_queryset(self):
-        return Products.objects.all().order_by("-sales")[:5]
+        return Products.shown.all().order_by("-sales")[:5]
 
 
 class ProductDiscountedListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
 
     def get_queryset(self):
-        return Products.objects.all().order_by("-discount_percent")[:5]
+        return Products.shown.all().order_by("-discount_percent")[:5]
 
 
 class ProductShownListView(GenericsAllowAnyAPIView):
@@ -85,7 +85,7 @@ class FilterProductListView(GenericsAllowAnyAPIView):
     serializer_class = ProductSerializer
 
     def get_queryset(self):
-        queryset = Products.objects.all()  # Start with all products
+        queryset = Products.shown.all()  # Start with all products
 
         category = self.request.query_params.get("categories", None)
         brand = self.request.query_params.get("brands", None)
@@ -178,12 +178,12 @@ class ProductSimilarListView(GenericsAllowAnyAPIView):
     def get_queryset(self):
         product_slug = self.kwargs.get("product_slug")
         try:
-            search_product = Products.objects.get(slug=product_slug)
+            search_product = Products.shown.get(slug=product_slug)
         except Products.DoesNotExist:
             return NotFound({"detail": "No Product Found"})
 
         return (
-            Products.objects.filter(
+            Products.shown.filter(
                 Q(category=search_product.category) | Q(brand=search_product.brand)
             )
             .exclude(pk=search_product.pk)[:4]
