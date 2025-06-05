@@ -3,6 +3,9 @@ from rest_framework.response import Response
 from django.http import FileResponse, Http404
 from django.conf import settings
 import os
+from django.utils.text import slugify
+from rest_framework.response import Response
+from rest_framework import status
 
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.encoding import smart_str
@@ -24,15 +27,12 @@ from core.permissions import (AllowAnyAPIView, GenericsAllowAnyAPIView,
 
 
 
-
-
 class CertificateDownloadView(AllowAnyAPIView):
-    def get(self, request, filename, displayname):
+    def get(self, _, filename, displayname):
         file_path = os.path.join(settings.MEDIA_ROOT, 'certification_images', filename)
 
         if not os.path.exists(file_path):
             raise Http404("Certificate not found")
-
         response = FileResponse(open(file_path, 'rb'), content_type='image/png')
         response['Content-Disposition'] = f'attachment; filename="{smart_str(displayname)}"'
         response['Access-Control-Allow-Origin'] = '*'
@@ -41,16 +41,23 @@ class CertificateDownloadView(AllowAnyAPIView):
 
 
 class CertificationDetailView(AllowAnyAPIView):
-    def get(self, request, name, id):
+
+    def get(self, _, name, id):
+        normalized_name = slugify(name)
+
         try:
-            data = Certifications.objects.get(
-                id=id,
-                student__name__iexact=name
-            )
+            data = Certifications.objects.get(id=id)
+            if slugify(data.student.name) != normalized_name:
+                return Response({"detail": "No Certification Found"}, status=status.HTTP_404_NOT_FOUND)
+
             serializer = CertificationSerializer(data, many=False)
             return Response(serializer.data)
+
         except Certifications.DoesNotExist:
-            return Response({"detail": "No Certification Found"}, status=404)
+            return Response({"detail": "No Certification Found"}, status=status.HTTP_404_NOT_FOUND)
+
+
+
 
 class CertificationListView(GenericsAllowAnyAPIView):
     serializer_class = CertificationSerializer
