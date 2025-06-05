@@ -161,6 +161,8 @@ SIMPLE_JWT = {
     # "TOKEN_OBTAIN_SERIALIZER": "customUser.serializers.CustomTokenObtainPairView"
 }
 
+CLOUDINARY_CLOUD_NAME=env("CLOUDINARY_CLOUD_NAME")
+
 
 cloudinary.config(
     cloud_name=env("CLOUDINARY_CLOUD_NAME"),
