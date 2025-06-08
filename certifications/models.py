@@ -21,13 +21,13 @@ class Certifications(CloudinaryImageProcessingMixin, BaseModel):
     )
     student = models.ForeignKey(
         Students,
-        on_delete=models.SET_NULL,
+        on_delete=models.CASCADE,
         null=True,
         related_name="certification_student",
     )
     training = models.ForeignKey(
         Trainings,
-        on_delete=models.SET_NULL,
+        on_delete=models.CASCADE,
         null=True,
         related_name="certification_training",
     )
