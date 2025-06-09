@@ -4,8 +4,6 @@ from cloudinary.uploader import destroy
 from core.mixins import CloudinaryImageProcessingMixin
 
 class SlideImage(CloudinaryImageProcessingMixin, BaseModel):
-    link = models.CharField(max_length=300, blank=True, null=True)
-
     class Meta:
         db_table = "slide_image"
 
