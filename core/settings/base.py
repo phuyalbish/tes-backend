@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "features",
     "survey",
     "inquiry",
+    "visits",
 ]
 
 MIDDLEWARE = [

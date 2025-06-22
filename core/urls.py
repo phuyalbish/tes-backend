@@ -31,6 +31,7 @@ urlpatterns = [
     path("api/", include("features.urls")),
     path("api/", include("survey.urls")),
     path("api/", include("inquiry.urls")),
+    path("api/", include("visits.urls")),
 ]
 
 
