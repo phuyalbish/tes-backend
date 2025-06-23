@@ -1,5 +1,5 @@
 from django.contrib import admin
 
-from visits.models import VisitCount
+from visits.models import Visit
 
-admin.site.register(VisitCount)
+admin.site.register(Visit)

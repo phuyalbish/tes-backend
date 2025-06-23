@@ -1,6 +1,7 @@
 from django.urls import path
-from .views import increment_visit
+from visits.views import VisitCreateOrUpdateView, VisitGetView
 
 urlpatterns = [
-    path("visit-count/", increment_visit, name="increment-visit"),
+    path("visit-count/", VisitCreateOrUpdateView.as_view(), name="visit-count"),
+    path("visit-count/get/", VisitGetView.as_view(), name="visit-count-get"),
 ]
