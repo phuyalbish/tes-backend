@@ -21,13 +21,24 @@ class CreateInquiryView(AllowAnyAPIView):
             service = serializer.data.get("service", "")
             detail = serializer.data.get("project_detail", "")
             consultation_message_received_mail(
-                    email,
-                    f"""
-Hey {first_name}, Namaste,
-Thank you for reaching out. We truly value your interest and will be in touch with you very shortly.
-""".strip(),
-                    f"New Inquiry,\n\nName: {name}\nEmail: {email}\nPhone: {phone}\nService: {service}\n\nMessage: {detail}",
-                )
+                email,
+                f"""Hey {first_name}, Namaste 🙏
+
+            Thank you for reaching out to us. We've received your inquiry regarding **{service}**, and we genuinely appreciate your interest.
+
+            Our team will get in touch with you shortly to assist you further.
+
+            Warm regards,  
+            Dinesh  Bote
+            Founder, Techno Electronic Solution
+            """.strip(),
+                f"""📥 New Inquiry Received
+
+            Name: {name}  
+            Email: {email}  
+            Phone: {phone}  
+            Service Interested: {service}  
+            Message: {detail}
+            """,
+            )
             return Response(serializer.data, status=status.HTTP_200_OK)
-        else:
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
