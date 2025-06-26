@@ -9,9 +9,9 @@ def mailer(subject, message, to):
 
 def consultation_message_received_mail(sender, message, htmessage):
     mailer(
-        f"Inquiry Mmessage from {sender}",
+        f"Inquiry Message from {sender}",
         htmessage,
-        ["mrvishope@gmail.com", "electechno7@gmail.com"],
+        ["mrvishope@gmail.com","electechno7@gmail.com"],
     )
     mailer(
     "A Message from Dinesh, Founder of Techno Electronic Solution",

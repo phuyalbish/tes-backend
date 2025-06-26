@@ -24,21 +24,21 @@ class CreateInquiryView(AllowAnyAPIView):
                 email,
                 f"""Hey {first_name}, Namaste 🙏
 
-            Thank you for reaching out to us. We've received your inquiry regarding **{service}**, and we genuinely appreciate your interest.
+Thank you for reaching out to us. We've received your inquiry regarding **{service}**, and we genuinely appreciate your interest.
 
-            Our team will get in touch with you shortly to assist you further.
+Our team will get in touch with you shortly to assist you further.
 
-            Warm regards,  
-            Dinesh  Bote
-            Founder, Techno Electronic Solution
-            """.strip(),
+Warm regards,  
+Dinesh  Bote
+Founder, Techno Electronic Solution
+""".strip(),
                 f"""📥 New Inquiry Received
 
-            Name: {name}  
-            Email: {email}  
-            Phone: {phone}  
-            Service Interested: {service}  
-            Message: {detail}
-            """,
+Name: {name}  
+Email: {email}  
+Phone: {phone}  
+Service Interested: {service}  
+Message: {detail}
+""",
             )
             return Response(serializer.data, status=status.HTTP_200_OK)

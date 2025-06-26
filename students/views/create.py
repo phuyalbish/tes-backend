@@ -64,18 +64,18 @@ class StudentCreateRegisterView(AllowAnyAPIView):
                     email,
                     f"""Hey {first_name}, Namaste 🙏
 
-                Thank you for reaching out to us. We've received your form, and we truly appreciate your interest. One of our team members will be in touch with you very shortly.
+Thank you for reaching out to us. We've received your form, and we truly appreciate your interest. One of our team members will be in touch with you very shortly.
 
-                Warm regards,  
-                Dinesh  Bote
-                Founder, Techno Electronic Solution
-                """.strip(),
+Warm regards,  
+Dinesh  Bote
+Founder, Techno Electronic Solution
+""".strip(),
                     f"""📥 New Student Form Submitted
 
-                Name: {name}  
-                Email: {email}  
-                Phone: {phone}
-                """,
+Name: {name}  
+Email: {email}  
+Phone: {phone}
+""",
                 )
                 return Response("Registered Successfully")
 
