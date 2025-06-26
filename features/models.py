@@ -4,11 +4,13 @@ from cloudinary.uploader import destroy
 from core.mixins import CloudinaryImageProcessingMixin
 
 class SlideImage(CloudinaryImageProcessingMixin, BaseModel):
+    priority = models.IntegerField(blank=False, null=False)
     class Meta:
         db_table = "slide_image"
+        ordering = ['priority']
 
     def __str__(self):
-        return f"{self.id}"
+        return f"{self.priority}"
 
     def delete(self, *args, **kwargs):
         if self.image:
@@ -17,11 +19,13 @@ class SlideImage(CloudinaryImageProcessingMixin, BaseModel):
 
 
 class SlideProductImage(CloudinaryImageProcessingMixin, BaseModel):
+    priority = models.IntegerField(blank=False, null=False)
     class Meta:
         db_table = "slide_product_image"
+        ordering = ['priority']
 
     def __str__(self):
-        return f"{self.id}"
+        return f"{self.priority}"
 
     def delete(self, *args, **kwargs):
         if self.image:
