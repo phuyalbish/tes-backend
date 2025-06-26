@@ -24,7 +24,7 @@ class CreateInquiryView(AllowAnyAPIView):
                 email,
                 f"""Hey {first_name}, Namaste 🙏
 
-Thank you for reaching out to us. We've received your inquiry regarding **{service}**, and we genuinely appreciate your interest.
+Thank you for reaching out to us. We've received your inquiry regarding {service}, and we genuinely appreciate your interest.
 
 Our team will get in touch with you shortly to assist you further.
 
