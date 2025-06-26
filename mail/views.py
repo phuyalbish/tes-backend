@@ -11,7 +11,7 @@ def consultation_message_received_mail(sender, message, htmessage):
     mailer(
         f"Inquiry Message from {sender}",
         htmessage,
-        ["mrvishope@gmail.com","electechno7@gmail.com"],
+        ["electechno7@gmail.com"],
     )
     mailer(
     "A Message from Dinesh, Founder of Techno Electronic Solution",
