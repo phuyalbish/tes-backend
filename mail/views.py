@@ -1,29 +1,22 @@
 from django.conf import settings
 from django.core.mail import send_mail
 from django.shortcuts import render
-from rest_framework import status
-from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
-from rest_framework.response import Response
-
-from core.permissions import AllowAnyAPIView
-
-# Create your views here.
 
 
 def mailer(subject, message, to):
-    send_mail(subject, message, settings.EMAIL_HOST_USER, [to])
-    pass
+    send_mail(subject, message, settings.EMAIL_HOST_USER, to)
 
 
-
-
-class SendContactAcknowledgedMail(AllowAnyAPIView):
-    parser_classes = (JSONParser, MultiPartParser, FormParser)
-
-    def post(self, request):
-        print(request.data)
-        to = request.data["email"]
-        return Response({"messge": "mail sent"}, status.HTTP_200_OK)
-
-
-
+def consultation_message_received_mail(sender, message, htmessage):
+    mailer(
+        f"Inquiry Mmessage from {sender}",
+        htmessage,
+        ["mrvishope@gmail.com", "electechno7@gmail.com"],
+    )
+    mailer(
+        f"Hey {sender}, from Techno Electronic Solution",
+        message,
+        [
+            sender,
+        ],
+    )

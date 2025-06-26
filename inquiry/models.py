@@ -5,6 +5,7 @@ from core.models import BaseModel
 class Inquiry(BaseModel):
     name = models.CharField(max_length=50)
     email = models.EmailField(max_length=100)
+    phone = models.BigIntegerField()
     service = models.CharField(max_length=100)
     project_detail = models.TextField()
 

@@ -26,4 +26,4 @@ print(ENVIRONMENT)
 if ENVIRONMENT == "development":
     from .development import *
 else:
-    from .production import *
+    from .development import *
