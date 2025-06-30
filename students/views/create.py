@@ -51,8 +51,6 @@ class StudentCreateRegisterView(AllowAnyAPIView):
                 request.data["is_hidden"] = True
                 request.data["testimonial_heading"] = ""
                 request.data["testimonial_body"] = ""
-                request.data["qualifications_or_education"] = ""
-                request.data["testimonial_body"] = ""
                 serializer = StudentSerializer(data=request.data)
                 if serializer.is_valid():
                     serializer.save()
