@@ -21,7 +21,6 @@ DJANGO_ENV = os.environ.get("DJANGO_ENV")
 
 
 ENVIRONMENT = env("DJANGO_ENV")
-print(ENVIRONMENT)
 
 if ENVIRONMENT == "development":
     from .development import *

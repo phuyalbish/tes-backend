@@ -47,7 +47,6 @@ class UpcomingTrainingView(AllowAnyAPIView):
             data = Trainings.shown.filter(start_date__gt=now)
             serializer = TrainingSerializer(data, many=True)
         except Exception as e:
-            print(e)
             return Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         return Response(data=serializer.data, status=status.HTTP_200_OK)
 

@@ -37,7 +37,6 @@ class StudentCreateRegisterView(AllowAnyAPIView):
     parser_classes = (JSONParser, MultiPartParser, FormParser)
 
     def post(self, request):
-        print("It is triggering this code")
         try:
             Students.objects.get(email=request.data["email"])
             return Response("Email  already used.", status=status.HTTP_400_BAD_REQUEST)
