@@ -1,6 +1,6 @@
 from django.urls import path
 
-from students.views.create import StudentCreateRegisterView, StudentCreateView
+from students.views.create import StudentCreateRegisterView, StudentCreateView, StudentRegisterView
 from students.views.delete import StudentDeleteView
 from students.views.edit import StudentUpdateView
 from students.views.get import (StudentAllListView, StudentDetailView,
@@ -34,6 +34,11 @@ urlpatterns = [
         "student/create/register/",
         StudentCreateRegisterView.as_view(),
         name="students-create-register",
+    ),
+    path(
+        "student/register/",
+        StudentRegisterView.as_view(),
+        name="students-register",
     ),
     path(
         "student/update/<int:student_id>/",

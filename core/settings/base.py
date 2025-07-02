@@ -25,6 +25,9 @@ environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
 SECRET_KEY = env("SECRET_KEY", default="django-insecure-key")
 
 
+
+TES_SECRET_KEY = env("TES_SECRET_KEY", default="TESISAWESOME")
+
 CORS_ALLOW_METHODS = (
     "DELETE",
     "GET",
